@@ -18,7 +18,10 @@ Route::get('/thank-you', [SiteController::class, 'thankYou'])->name('thank-you')
 Route::get('/packages', [PackageController::class, 'index'])->name('packages.index');
 Route::get('/packages/{slug}', [PackageController::class, 'show'])->name('packages.show');
 Route::get('/tours/{slug}', [CatalogController::class, 'tourType'])->name('tours.show');
+Route::get('/destinations', [SiteController::class, 'destinations'])->name('destinations.index');
 Route::get('/destinations/{slug}', [CatalogController::class, 'destination'])->name('destinations.show');
+Route::get('/faqs', [SiteController::class, 'faqs'])->name('faqs');
+Route::get('/testimonials', [SiteController::class, 'testimonials'])->name('testimonials');
 
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');

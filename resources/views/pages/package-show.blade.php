@@ -1,27 +1,26 @@
 @extends('layouts.app')
 
 @section('content')
-<section class="bg-surface pb-4 pt-8">
-    <div class="container-x">
-        @include('partials.breadcrumbs', ['seo' => $seo])
-        <p class="eyebrow mt-4">{{ $package->tourType?->name }} &middot; {{ $package->destination?->name }}</p>
-        <h1 class="!text-4xl sm:!text-5xl">{{ $package->title }}</h1>
-        <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-brand">
-            <li class="flex items-center gap-1.5"><x-icon name="clock" class="h-4 w-4" /> {{ $package->days() }} days / {{ $package->nights }} nights</li>
-            <li class="flex items-center gap-1.5"><x-icon name="map" class="h-4 w-4" /> {{ $package->destination?->name }}</li>
-            <li>@if($package->priceLabel())From <strong class="font-serif text-xl">{{ $package->priceLabel() }}</strong>@else<strong>Request a quote</strong>@endif</li>
-        </ul>
-    </div>
-</section>
+<x-page-hero :eyebrow="trim(($package->tourType?->name).' · '.($package->destination?->name), ' ·')" :title="$package->title" :image="$package->featured_image ?: 'img/gbt-hero.webp'" :alt="$package->featured_image_alt ?: $package->title">
+    <dl class="mx-auto mt-8 grid max-w-xl grid-cols-3 border-y border-accent/50 py-4 text-center">
+        <div><dt class="font-display text-[10px] font-semibold uppercase tracking-[0.2em] text-accent">Duration</dt><dd class="mt-1 font-serif text-3xl">{{ $package->days() }} <span class="text-base">days</span></dd></div>
+        <div class="border-x border-accent/50"><dt class="font-display text-[10px] font-semibold uppercase tracking-[0.2em] text-accent">Price</dt><dd class="mt-1 font-serif text-3xl">{{ $package->priceLabel() ?: 'On request' }}</dd></div>
+        <div><dt class="font-display text-[10px] font-semibold uppercase tracking-[0.2em] text-accent">People going</dt><dd class="mt-1 font-serif text-3xl">{{ $package->people_going ?: '–' }}</dd></div>
+    </dl>
+</x-page-hero>
+<div class="bg-surface py-3"><div class="container-x">@include('partials.breadcrumbs', ['seo' => $seo])</div></div>
 
 <div class="container-x grid gap-10 py-10 lg:grid-cols-[1fr_26rem]">
     <div class="min-w-0 space-y-10">
-        <x-picture :src="$package->featured_image ?: 'img/england.webp'" :alt="$package->featured_image_alt ?: $package->title" :eager="true" sizes="(min-width:1024px) 60vw, 100vw" class="aspect-[3/2] w-full rounded-xl object-cover" />
+        @if($package->route)
+            <section aria-label="Route"><p class="eyebrow">Package Itinerary</p>
+                <p class="font-serif text-2xl text-brand">{{ str_replace('>', ' → ', $package->route) }}</p></section>
+        @endif
 
         @if($package->images->isNotEmpty())
             <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 @foreach($package->images as $img)
-                    <x-picture :src="$img->path" :alt="$img->alt" sizes="(min-width:640px) 20vw, 50vw" class="aspect-[3/2] w-full rounded-lg object-cover" />
+                    <x-picture :src="$img->path" :alt="$img->alt" sizes="(min-width:640px) 20vw, 50vw" class="aspect-[3/2] w-full object-cover" />
                 @endforeach
             </div>
         @endif
@@ -69,10 +68,10 @@
 
     {{-- Quote / question forms: both send this package's ID and name with the enquiry --}}
     <aside class="lg:sticky lg:top-24 lg:self-start" aria-label="Enquire about this trip" id="enquire">
-        <div class="rounded-2xl border-4 border-accent bg-white p-5 shadow-card sm:p-6" x-data="{ tab: 'quote' }">
-            <div class="mb-4 grid grid-cols-2 rounded-lg bg-surface-alt p-1 text-sm font-semibold" role="tablist">
-                <button type="button" role="tab" :aria-selected="tab === 'quote'" class="min-h-11 rounded-md" :class="tab === 'quote' ? 'bg-white text-brand shadow' : 'text-ink'" @click="tab = 'quote'">Get a Quote</button>
-                <button type="button" role="tab" :aria-selected="tab === 'question'" class="min-h-11 rounded-md" :class="tab === 'question' ? 'bg-white text-brand shadow' : 'text-ink'" @click="tab = 'question'">Ask Us a Question</button>
+        <div class="border-4 border-highlight bg-white p-5 shadow-card sm:p-6" x-data="{ tab: 'quote' }">
+            <div class="mb-4 grid grid-cols-2 bg-surface-alt p-1 text-sm font-semibold" role="tablist">
+                <button type="button" role="tab" :aria-selected="tab === 'quote'" class="min-h-11" :class="tab === 'quote' ? 'bg-white text-brand shadow' : 'text-ink'" @click="tab = 'quote'">Get a Quote</button>
+                <button type="button" role="tab" :aria-selected="tab === 'question'" class="min-h-11" :class="tab === 'question' ? 'bg-white text-brand shadow' : 'text-ink'" @click="tab = 'question'">Ask Us a Question</button>
             </div>
             <div x-show="tab === 'quote'" role="tabpanel">
                 <h2 class="mb-1 !text-2xl">Get a free quote</h2>

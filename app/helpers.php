@@ -74,11 +74,13 @@ if (! function_exists('asset_img')) {
 if (! function_exists('picture_info')) {
     /**
      * Responsive WebP info for an image path, by naming convention: name.webp (largest) + name-{400,600,800,1000}.webp.
-     * Returns ['w','h','srcset'] or null when the file is missing. Cached until the file changes.
+     * Returns ['w','h','srcset'] or null when the file is missing.
+     * Only RELATIVE paths and sizes are cached (until the file changes); URLs are built per request so a host or
+     * scheme change can never leave stale absolute URLs in the cache.
      */
     function picture_info(string $src): ?array
     {
-        return \Illuminate\Support\Facades\Cache::rememberForever('picture.'.md5($src).filemtime_safe($src), function () use ($src) {
+        $raw = \Illuminate\Support\Facades\Cache::rememberForever('picture.v2.'.md5($src).filemtime_safe($src), function () use ($src) {
             $isUpload = str_starts_with($src, 'uploads/');
             $abs = $isUpload ? storage_path('app/public/'.$src) : public_path($src);
             if (! is_file($abs)) {
@@ -90,13 +92,22 @@ if (! function_exists('picture_info')) {
             foreach (\App\Services\ImageProcessor::VARIANTS as $width) {
                 $f = $isUpload ? storage_path('app/public/'.$base.'-'.$width.'.webp') : public_path($base.'-'.$width.'.webp');
                 if (is_file($f)) {
-                    $set[] = asset_img($base.'-'.$width.'.webp').' '.$width.'w';
+                    $set[] = [$base.'-'.$width.'.webp', $width];
                 }
             }
-            $set[] = asset_img($src).' '.$w.'w';
+            $set[] = [$src, $w];
 
-            return ['w' => $w, 'h' => $h, 'srcset' => implode(', ', $set)];
+            return ['w' => $w, 'h' => $h, 'set' => $set];
         });
+
+        if (! $raw) {
+            return null;
+        }
+
+        return [
+            'w' => $raw['w'], 'h' => $raw['h'],
+            'srcset' => implode(', ', array_map(fn ($v) => asset_img($v[0]).' '.$v[1].'w', $raw['set'])),
+        ];
     }
 }
 

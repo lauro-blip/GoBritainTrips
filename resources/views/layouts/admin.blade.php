@@ -12,7 +12,7 @@
     $nav = [
         'Overview' => [['admin.dashboard', 'Dashboard'], ['admin.enquiries.index', 'Enquiries']],
         'Content' => [['admin.packages.index', 'Packages'], ['admin.tour-types.index', 'Tour types'], ['admin.destinations.index', 'Destinations'],
-            ['admin.quiz.index', 'Quiz'], ['admin.pages.index', 'Pages'], ['admin.testimonials.index', 'Testimonials'], ['admin.faqs.index', 'FAQs'], ['admin.blog.index', 'Blog'], ['admin.media.index', 'Media']],
+            ['admin.quiz.index', 'Quiz'], ['admin.pages.index', 'Pages'], ['admin.home-items.index', 'Home blocks'], ['admin.testimonials.index', 'Testimonials'], ['admin.faqs.index', 'FAQs'], ['admin.blog.index', 'Blog'], ['admin.media.index', 'Media']],
         'Site' => [['admin.settings.edit', 'Site settings'], ['admin.users.index', 'Admin users']],
     ];
 @endphp

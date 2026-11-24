@@ -4,7 +4,7 @@
     $map = $steps->mapWithKeys(fn ($s) => [$s->key => $s->activeOptions->pluck('label', 'value')->all()])->all();
 @endphp
 {{-- Hero quiz. Steps and options come from the database (admin > Quiz). Without JavaScript only the final contact form shows. --}}
-<div x-data="quiz(@js($keys), @js($map))" x-ref="card" class="rounded-2xl border-4 border-accent bg-white p-5 text-ink shadow-card sm:p-6" id="quiz">
+<div x-data="quiz(@js($keys), @js($map))" x-ref="card" class="border-4 border-highlight bg-white p-5 text-ink shadow-card sm:p-6" id="quiz">
     <p class="text-center text-sm font-bold uppercase tracking-[0.2em] text-brand">Start your adventure</p>
 
     <div class="mt-3 h-2 overflow-hidden rounded-full bg-surface-alt" role="progressbar" aria-label="Quiz progress" :aria-valuenow="progress" aria-valuemin="0" aria-valuemax="100">

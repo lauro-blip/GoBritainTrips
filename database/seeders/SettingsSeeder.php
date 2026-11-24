@@ -26,13 +26,14 @@ class SettingsSeeder extends Seeder
             'gtm_id' => '',
             'recaptcha_site_key' => '',               // blank = use .env value
             'recaptcha_secret_key' => '',
-            'footer_text' => 'Tailor-made trips through England and Wales.',
+            'footer_text' => 'Tailor-made journeys across Britain, shaped around your interests, pace, and the places you long to see.',
+            'rating_score' => '4.9/5',
             'modal_heading' => 'Fill out this form and get your free quote',
             'default_meta_title' => 'Go Britain Trips | England & Wales Tours',
             'default_meta_description' => 'Self drive, chauffeur driven and coach tours of England and Wales, planned around you. Request your free quote today.',
             'logo' => '',
-            'favicon' => '',
-            'default_og_image' => 'img/hero.webp',
+            'favicon' => 'img/favicon.webp',
+            'default_og_image' => 'img/gbt-hero.webp',
         ];
         foreach ($defaults as $k => $v) {
             if (! Setting::whereKey($k)->exists()) {

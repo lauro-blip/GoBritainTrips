@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DestinationController;
 use App\Http\Controllers\Admin\EnquiryController;
 use App\Http\Controllers\Admin\FaqController;
+use App\Http\Controllers\Admin\HomeItemController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\PackageController;
 use App\Http\Controllers\Admin\PackageImageController;
@@ -45,6 +46,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             'faqs' => [FaqController::class, false],
             'testimonials' => [TestimonialController::class, false],
             'blog' => [BlogPostController::class, true],
+            'home-items' => [HomeItemController::class, false],
         ];
         foreach ($crud as $uri => [$controller, $duplicate]) {
             Route::get($uri, [$controller, 'index'])->name("$uri.index");

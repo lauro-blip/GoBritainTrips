@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Destination;
 use App\Models\Faq;
+use App\Models\HomeItem;
 use App\Models\Package;
 use App\Models\Page;
 use App\Models\QuizStep;
@@ -21,10 +23,10 @@ class SiteController extends Controller
             $page->seo_title ?: setting('default_meta_title'),
             $page->meta_description ?: setting('default_meta_description'),
             [
-                'canonical' => url('/'),
+                'canonical' => url('/'),   // paginated package lists share the home canonical
                 'image' => $page->og_image ?: null,
                 'noindex' => (bool) $page->noindex,
-                'preload' => 'img/hero.webp',
+                'preload' => 'img/gbt-hero.webp',
                 'schemas' => [$this->faqSchema($faqs)],
             ]
         );
@@ -32,8 +34,14 @@ class SiteController extends Controller
         return view('pages.home', [
             'seo' => $seo, 'page' => $page, 'faqs' => $faqs,
             'tourTypes' => TourType::active()->get(),
-            'packages' => Package::published()->where('is_featured', true)->with(['tourType', 'destination'])->take(6)->get(),
-            'testimonials' => Testimonial::active()->take(3)->get(),
+            'destinations' => Destination::active()->withCount(['packages' => fn ($q) => $q->where('is_published', true)])->get(),
+            'packages' => Package::published()->with(['tourType', 'destination'])->paginate(6)->withQueryString()->fragment('journeys'),
+            'places' => HomeItem::forGroup('place'),
+            'experiences' => HomeItem::forGroup('experience'),
+            'gallery' => HomeItem::forGroup('gallery'),
+            'stats' => HomeItem::forGroup('stat'),
+            'partners' => HomeItem::forGroup('partner'),
+            'testimonials' => Testimonial::active()->get(),
             'quizSteps' => QuizStep::forQuiz(),
         ]);
     }
@@ -56,6 +64,39 @@ class SiteController extends Controller
     public function privacy()
     {
         return $this->simple('privacy', 'Privacy Policy', 'pages.legal');
+    }
+
+    public function faqs()
+    {
+        $faqs = Faq::active()->get();
+
+        return view('pages.faqs', [
+            'faqs' => $faqs,
+            'seo' => Seo::make('FAQs | '.setting('brand_name'), 'Answers to common questions about planning your Britain trip: tailor-made itineraries, travel styles, bookings and practical details.', [
+                'schemas' => [$this->faqSchema($faqs)],
+                'breadcrumbs' => [['name' => 'Home', 'url' => url('/')], ['name' => 'FAQs', 'url' => route('faqs')]],
+            ]),
+        ]);
+    }
+
+    public function testimonials()
+    {
+        return view('pages.testimonials', [
+            'testimonials' => Testimonial::active()->get(),
+            'seo' => Seo::make('Traveller Testimonials | '.setting('brand_name'), 'Read about the places, people and experiences that made our travellers\' time across Britain special.', [
+                'breadcrumbs' => [['name' => 'Home', 'url' => url('/')], ['name' => 'Testimonials', 'url' => route('testimonials')]],
+            ]),
+        ]);
+    }
+
+    public function destinations()
+    {
+        return view('pages.destinations', [
+            'destinations' => Destination::active()->withCount(['packages' => fn ($q) => $q->where('is_published', true)])->get(),
+            'seo' => Seo::make('Destinations: England & Wales | '.setting('brand_name'), 'Explore England and Wales with tailor-made self drive, chauffeur driven and coach tours.', [
+                'breadcrumbs' => [['name' => 'Home', 'url' => url('/')], ['name' => 'Destinations', 'url' => route('destinations.index')]],
+            ]),
+        ]);
     }
 
     public function thankYou()

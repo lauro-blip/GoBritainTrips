@@ -33,14 +33,18 @@ Local DB `gobritaintrips`, user `root`, empty password. Admin login comes from `
 5. **Tracking**: `gt_first` (once) and `gt_last` (when UTM/click IDs present) cookies, 30 days. Stored on the enquiry as `tracking_first` / `tracking_last` and sent to GHL as `... First` / `... Last` custom fields. First-touch fields are never overwritten for a returning contact.
 6. **GHL is OFF** whenever `GHL_API_TOKEN` or `GHL_LOCATION_ID` is empty (checked in `GhlClient::enabled()`); the PIT lives only in `.env`. Sync is a queued job, never blocks the enquiry; status/ID stored on the enquiry; retry from admin. Field names are defined ONLY in `Ghl/GhlFields.php` and matched by exact name in GHL.
 7. **Tests must never reach live services**: `phpunit.xml` force-blanks GHL values and sets fake reCAPTCHA keys; HTTP is faked.
-8. **No invented facts.** Unknown business facts are `[CONFIRM: ...]` / `[SAMPLE]` / `[PLACEHOLDER]` and listed in `docs/reference/CONTENT_TO_CONFIRM.md`. Sample packages have no prices on purpose.
-9. **Images**: only free-for-commercial-use (Pexels/Unsplash/own); recorded in `IMAGE_CREDITS.md`. Convention: `name.webp` + `name-{400,600,800,1000}.webp`; seeded images in `public/img`, uploads in `storage/app/public/uploads`. Alt text is mandatory for uploaded images.
+8. **Look and content mirror gobritaintrips.com** (the owner's live site): home page sections, package data (28 packages in `database/seeders/data/packages.json`), claims, testimonials and images were copied at the owner's request. Copied is not verified: see `docs/reference/CONTENT_TO_CONFIRM.md`. Unknown facts are still `[CONFIRM: ...]`; never invent new ones.
+9. **Images**: seeded images in `public/img` (`gbt-*` copied from the live site, three Pexels tour-type photos; credits and the licence caveat in `IMAGE_CREDITS.md`). Convention: `name.webp` + `name-{400,600,800,1000}.webp`; uploads in `storage/app/public/uploads`. Alt text is mandatory for uploaded images.
+11. **Enquiry buttons** are plain `<button data-enquiry data-topic="..." data-package="ID">` handled by ONE delegated listener in `app.js` (no Alpine per button: it keeps TBT low). The modal form then sends `package_id` and `form_name=package_quote`.
+12. **Home page blocks** (featured places, experiences, gallery, story stats, partner logos) live in `home_items` (admin > Home blocks); section headings/text are `pages.content` JSON (admin > Pages > Home). Packages on the home page are paginated 6 per page (`?page=N`, canonical stays `/`).
 10. `thank-you` is noindex and fires dataLayer `generate_lead` once (flashed session event). Form JS pushes `enquiry_submit`.
 
 ## Conventions
 Server-rendered Blade, one `<h1>` per page, SEO data via `App\Support\Seo` passed as `$seo`. Colours/fonts only via Tailwind tokens, never hard-coded. Keep JS small. Admin: plain Tailwind forms, no JS frameworks. Write a feature test for any new form/rule.
 
 ## Gotchas
+- **Performance**: XAMPP ships with OPcache OFF (`;zend_extension=opcache` in php.ini): enable it for realistic speed (TTFB ~1.3s to ~0.5s). Use `CACHE_STORE=file` (not `database`: every `<x-picture>` reads the cache). Below-the-fold sections use `.cv-auto` (content-visibility); skip it on sections whose contrast Lighthouse mis-measures. Keep `picture_info()` caching RELATIVE paths only.
+- Eloquent: don't name a model method the same as an attribute (e.g. `HomeItem::forGroup`, not `group`).
 - Tailwind v4: you cannot `@apply` a custom class; use utilities.
 - `public/robots.txt` must not exist (the route serves it). Don't re-add Laravel's default.
 - Editing seeders does not change an existing DB (they never overwrite admin edits): edit in admin or `migrate:fresh --seed` locally.

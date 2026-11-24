@@ -7,6 +7,8 @@ Generic steps for a shared cPanel host with PHP 8.2+, MySQL and cron. Adjust pat
 - A MySQL database and user (cPanel > MySQL Databases). Note host (usually `localhost`), name, user, password.
 - SSL certificate active (AutoSSL / Let's Encrypt) for https://gobritaintrips.com.
 
+> Make sure **OPcache is enabled** for the domain (cPanel > Select PHP Version > Extensions: `opcache`): it roughly halves response time.
+
 ## 1. Build locally (the server does not need Node)
 ```
 composer install --no-dev --optimize-autoloader
@@ -28,6 +30,7 @@ APP_URL=https://gobritaintrips.com
 DB_HOST=localhost  DB_DATABASE=...  DB_USERNAME=...  DB_PASSWORD=...
 SESSION_SECURE_COOKIE=true
 QUEUE_CONNECTION=database
+CACHE_STORE=file
 MAIL_MAILER=smtp  MAIL_HOST=...  MAIL_PORT=587  MAIL_USERNAME=...  MAIL_PASSWORD=...  MAIL_FROM_ADDRESS=info@gobritaintrips.com
 RECAPTCHA_SITE_KEY=<real v2 checkbox key>   RECAPTCHA_SECRET_KEY=<real secret>
 GHL_API_TOKEN=<PIT>   GHL_LOCATION_ID=<sub-account id>      # leave blank to keep CRM sync off

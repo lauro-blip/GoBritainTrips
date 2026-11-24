@@ -2,7 +2,7 @@
 
 @section('content')
 <section class="relative isolate overflow-hidden bg-brand text-white on-dark">
-    <x-picture :src="$entity->image ?: 'img/hero.webp'" :alt="$entity->image_alt ?: $entity->name" :eager="true" class="absolute inset-0 -z-20 h-full w-full object-cover" />
+    <x-picture :src="$entity->image ?: 'img/gbt-hero.webp'" :alt="$entity->image_alt ?: $entity->name" :eager="true" class="absolute inset-0 -z-20 h-full w-full object-cover" />
     <div class="absolute inset-0 -z-10 bg-gradient-to-r from-brand-dark/90 via-brand-dark/70 to-brand-dark/40" aria-hidden="true"></div>
     <div class="container-x grid items-center gap-10 py-12 lg:grid-cols-2 lg:py-16">
         <div>
@@ -22,7 +22,7 @@
     <div class="container-x">
         <x-section-heading :title="'Our '.$entity->name.' trips'" />
         @if($packages->isEmpty())
-            <p class="text-center">No trips are listed here yet. <button type="button" class="link" x-data @click="$dispatch('open-enquiry', { topic: 'I am interested in {{ $entity->name }}.' })">Tell us what you want</button>.</p>
+            <p class="text-center">No trips are listed here yet. <button type="button" class="link" data-enquiry data-topic="I am interested in {{ $entity->name }}.">Tell us what you want</button>.</p>
         @else
             <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">@foreach($packages as $p)<x-package-card :package="$p" />@endforeach</div>
         @endif

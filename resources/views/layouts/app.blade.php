@@ -20,12 +20,19 @@
 @if($gtm)<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ $gtm }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>@endif
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-[100] focus:rounded focus:bg-white focus:p-3">Skip to main content</a>
 
-@include('partials.header')
+@include('partials.topbar')
+{{-- The home page puts the header inside its hero (transparent overlay), so it opts out here --}}
+@if(! \Illuminate\Support\Facades\View::hasSection('no_header'))
+    @include('partials.header')
+@endif
 
 <main id="main">
     @yield('content')
 </main>
 
+@if(! \Illuminate\Support\Facades\View::hasSection('no_cta'))
+    @include('partials.cta')
+@endif
 @include('partials.footer')
 @include('partials.enquiry-modal')
 @stack('scripts')

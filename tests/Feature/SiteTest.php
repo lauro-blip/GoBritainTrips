@@ -37,7 +37,7 @@ class SiteTest extends TestCase
 
     public function test_public_pages_render_with_one_h1(): void
     {
-        foreach (['/', '/packages', '/packages/classic-england-self-drive', '/tours/self-drive', '/destinations/wales', '/about', '/contact', '/terms-and-conditions', '/privacy-policy', '/blog'] as $url) {
+        foreach (['/', '/packages', '/packages/from-stonehenge-to-st-ives-a-7-day-chauffeur-journey', '/tours/self-drive', '/destinations/wales', '/destinations', '/faqs', '/testimonials', '/about', '/contact', '/terms-and-conditions', '/privacy-policy', '/blog'] as $url) {
             $html = $this->get($url)->assertOk()->getContent();
             $this->assertSame(1, substr_count($html, '<h1'), "$url should have exactly one h1");
             $this->assertStringContainsString('rel="canonical"', $html);
@@ -55,5 +55,25 @@ class SiteTest extends TestCase
         $html = $this->get('/contact')->getContent();
         $this->assertStringContainsString('Consent is not a condition of purchase.', $html);
         $this->assertStringContainsString('Reply STOP to unsubscribe or HELP for assistance.', $html);
+    }
+    public function test_home_page_shows_live_site_content_and_paginates_packages(): void
+    {
+        $html = $this->get("/")->assertOk()->getContent();
+        foreach (["Spirit Of Britain", "Journeys Worth The Crossing", "A Land Of Timeless Charm.", "A Closer Look At Britain", "Discover Britain Your Way", "Why Choose Britain Trips", "Beyond The Postcard", "A Legacy Of British Journeys", "Our Partners"] as $text) {
+            $this->assertStringContainsString($text, $html, "home should contain: $text");
+        }
+        $this->assertStringContainsString("From Stonehenge To St Ives", $html);
+        $this->assertStringContainsString("Get a quote", $html);
+        $this->assertStringContainsString("application/ld+json", $html);
+
+        $this->assertSame(28, \App\Models\Package::count());
+        $page2 = $this->get("/?page=2")->assertOk()->getContent();
+        $this->assertStringNotContainsString("From Stonehenge To St Ives: A 7-Day", $page2);
+    }
+
+    public function test_package_page_has_itinerary_and_struck_through_price(): void
+    {
+        $this->get("/packages/from-stonehenge-to-st-ives-a-7-day-chauffeur-journey")->assertOk()
+            ->assertSee("Day 2: Stonehenge", false)->assertSee(",099", false)->assertSee("People going", false);
     }
 }

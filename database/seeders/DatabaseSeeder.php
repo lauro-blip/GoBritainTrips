@@ -11,6 +11,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             SettingsSeeder::class,
             CatalogSeeder::class,      // tour types, destinations, sample packages
+            HomeItemsSeeder::class,
             QuizSeeder::class,
             PagesSeeder::class,        // pages, FAQs, testimonials, blog starter
             AdminSeeder::class,

@@ -7,14 +7,18 @@ use App\Models\Package;
 use App\Models\TourType;
 use Illuminate\Database\Seeder;
 
+/**
+ * Tour types, destinations and the packages copied from the live site (gobritaintrips.com):
+ * titles, days/nights, prices, summaries, routes and day-by-day itineraries are in data/packages.json.
+ */
 class CatalogSeeder extends Seeder
 {
     public function run(): void
     {
         $types = [
-            ['Self Drive', 'self-drive', 'car', 'Drive at your own pace with a planned route, booked stays and local tips.', 'img/self-drive.webp', 'A car on a quiet country road'],
-            ['Chauffeur Driven', 'chauffeur-driven', 'chauffeur', 'Sit back while a local driver-guide takes care of the roads and the stories.', 'img/chauffeur.webp', 'A scenic road through rolling hills'],
-            ['Coach Tours', 'coach-tours', 'coach', 'Travel with a small group on a guided coach itinerary with the logistics handled.', 'img/coach.webp', 'A historic town street'],
+            ['Self Drive', 'self-drive', 'car', 'Drive at your own pace with a planned route, booked stays and local tips.', 'img/self-drive.webp', 'A quiet road winding through hills'],
+            ['Chauffeur Driven', 'chauffeur-driven', 'chauffeur', 'Relax as your private chauffeur handles all the driving while you explore.', 'img/chauffeur.webp', 'A winding road between stone walls in the British hills'],
+            ['Coach Tours', 'coach-tours', 'coach', 'Travel with a small group on a guided coach itinerary with the logistics handled.', 'img/coach.webp', 'Honey-coloured stone houses in a Cotswold village'],
         ];
         foreach ($types as $i => [$name, $slug, $icon, $short, $img, $alt]) {
             TourType::updateOrCreate(['slug' => $slug], [
@@ -27,12 +31,13 @@ class CatalogSeeder extends Seeder
         }
 
         $dests = [
-            ['England', 'england', 'Castles, cathedrals, villages and coastline from London to Cornwall.', 'img/england.webp', 'A stone village in the English countryside'],
-            ['Wales', 'wales', 'Mountains, coastline and some of the finest castles in Europe.', 'img/wales.webp', 'A rugged Welsh coastline'],
+            ['England', 'england', 'Royal Heritage', 'Apr - Oct', 'London • The Cotswolds • Stonehenge • Oxford', 'Castles, cathedrals, villages and coastline from London to Cornwall.', 'img/gbt-dest-england.webp', 'Big Ben and the Houses of Parliament at sunrise'],
+            ['Wales', 'wales', 'Coast & Castles', 'Apr - Oct', 'Eryri • Conwy Castle • Pembrokeshire Coast • Cardiff', 'Mountains, coastline and some of the finest castles in Europe.', 'img/gbt-dest-wales.webp', 'Conwy Castle above the harbour at sunrise'],
         ];
-        foreach ($dests as $i => [$name, $slug, $short, $img, $alt]) {
+        foreach ($dests as $i => [$name, $slug, $tag, $season, $line, $short, $img, $alt]) {
             Destination::updateOrCreate(['slug' => $slug], [
-                'name' => $name, 'short_description' => $short, 'image' => $img, 'image_alt' => $alt,
+                'name' => $name, 'tagline' => $tag, 'best_season' => $season, 'highlights_line' => $line,
+                'short_description' => $short, 'image' => $img, 'image_alt' => $alt,
                 'description' => "<p>[CONFIRM: write destination copy for {$name}.]</p>",
                 'seo_title' => "{$name} Tours | Go Britain Trips",
                 'meta_description' => "Tailor-made {$name} tours: self drive, chauffeur driven and coach. Request a free quote.",
@@ -40,37 +45,25 @@ class CatalogSeeder extends Seeder
             ]);
         }
 
-        // SAMPLE packages. No prices are invented: price_from stays null until real data is entered.
         $t = TourType::pluck('id', 'slug');
         $d = Destination::pluck('id', 'slug');
-        $samples = [
-            ['Classic England Self Drive', 'england', 'self-drive', 7, 'img/england.webp'],
-            ['Wales Castles & Coast Self Drive', 'wales', 'self-drive', 7, 'img/wales.webp'],
-            ['England Chauffeur Journey', 'england', 'chauffeur-driven', 7, 'img/chauffeur.webp'],
-            ['Wales Chauffeur Adventure', 'wales', 'chauffeur-driven', 8, 'img/wales.webp'],
-            ['England Highlights by Coach', 'england', 'coach-tours', 6, 'img/coach.webp'],
-            ['England & Wales Grand Coach Tour', 'wales', 'coach-tours', 9, 'img/england.webp'],
-        ];
-        foreach ($samples as $i => [$title, $dest, $type, $nights, $img]) {
-            $full = "[SAMPLE] {$title}";
-            Package::updateOrCreate(['slug' => \Illuminate\Support\Str::slug($title)], [
-                'title' => $full,
-                'tour_type_id' => $t[$type], 'destination_id' => $d[$dest],
-                'nights' => $nights, 'price_from' => null, 'currency' => 'USD',
-                'summary' => '[SAMPLE] Placeholder summary. Replace with the real package description.',
-                'description' => '<p>[SAMPLE] Placeholder description. Replace this in the admin under Packages.</p>',
-                'highlights' => ['[SAMPLE] Highlight one', '[SAMPLE] Highlight two', '[SAMPLE] Highlight three'],
-                'itinerary' => [
-                    ['title' => 'Day 1', 'body' => '[SAMPLE] Arrival and first night.'],
-                    ['title' => 'Day 2', 'body' => '[SAMPLE] Placeholder itinerary day.'],
-                ],
-                'inclusions' => ['[SAMPLE] Accommodation', '[SAMPLE] Local support'],
-                'exclusions' => ['[SAMPLE] International flights'],
-                'faqs' => [['question' => '[SAMPLE] Can this trip be changed?', 'answer' => '[SAMPLE] Placeholder answer.']],
-                'featured_image' => $img, 'featured_image_alt' => "Sample photo for {$title}",
-                'seo_title' => "{$title} | Go Britain Trips",
-                'meta_description' => "{$title}: a ".($nights + 1)."-day trip. Request a free quote.",
-                'is_published' => true, 'is_featured' => true, 'is_sample' => true, 'sort_order' => $i,
+        $packages = json_decode(file_get_contents(__DIR__.'/data/packages.json'), true);
+
+        foreach ($packages as $p) {
+            $summary = $p['summary'] ?: null;
+            Package::updateOrCreate(['slug' => $p['slug']], [
+                'title' => $p['title'],
+                'tour_type_id' => $t[$p['tour_type']], 'destination_id' => $d[$p['destination']],
+                'nights' => $p['nights'], 'days_override' => null,
+                'price_from' => $p['price'], 'price_was' => $p['price_was'], 'currency' => 'USD', 'people_going' => $p['people_going'],
+                'summary' => $summary, 'route' => $p['route'],
+                'description' => $p['intro'] ? '<p>'.e($p['intro']).'</p>' : null,
+                'highlights' => null,
+                'itinerary' => $p['itinerary'] ?: null,
+                'featured_image' => $p['image'], 'featured_image_alt' => $p['title'],
+                'seo_title' => $p['title'].' | Go Britain Trips',
+                'meta_description' => \Illuminate\Support\Str::limit(strip_tags((string) $summary), 155),
+                'is_published' => true, 'is_featured' => true, 'is_sample' => false, 'sort_order' => $p['sort_order'],
             ]);
         }
     }

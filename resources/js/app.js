@@ -34,6 +34,15 @@ window.renderCaptcha = async function (el) {
     }
 };
 
+/* Any element with data-enquiry opens the enquiry modal (optional data-topic / data-package).
+ * One delegated listener instead of an Alpine component per button keeps the page light. */
+document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-enquiry]');
+    if (!el) return;
+    e.preventDefault();
+    window.dispatchEvent(new CustomEvent('open-enquiry', { detail: { topic: el.dataset.topic || '', packageId: el.dataset.package || '' } }));
+});
+
 function pushEvent(payload) {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push(payload);

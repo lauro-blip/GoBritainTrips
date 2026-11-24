@@ -14,6 +14,7 @@ class PagesSeeder extends Seeder
         $this->pages();
 
         if (! Faq::exists()) {
+            // The live site's FAQ page is Lorem ipsum, so these are real starter answers to confirm.
             $faqs = [
                 ['Which kinds of trip can I choose?', 'We plan self drive, chauffeur driven and coach tours of England and Wales. Tell us which style appeals and we will shape a quote around it.'],
                 ['How do I get a quote?', 'Answer the short questions at the top of the page or use any "Get a Quote" button. A travel specialist will contact you with a tailored quote.'],
@@ -28,12 +29,14 @@ class PagesSeeder extends Seeder
         }
 
         if (! Testimonial::exists()) {
+            // Copied from the live site (home slider + testimonials page). Verify they are real and permissioned.
             foreach ([
-                ['[PLACEHOLDER] Traveller name', '[PLACEHOLDER] Location', '[PLACEHOLDER REVIEW] Replace with a real, permissioned customer review before this page goes live.'],
-                ['[PLACEHOLDER] Traveller name', '[PLACEHOLDER] Location', '[PLACEHOLDER REVIEW] Replace with a real, permissioned customer review before this page goes live.'],
-                ['[PLACEHOLDER] Traveller name', '[PLACEHOLDER] Location', '[PLACEHOLDER REVIEW] Replace with a real, permissioned customer review before this page goes live.'],
+                ['Hannah & Tom', 'June 2026', 'They Knew Which Pub Had The Fire Lit And Which Footpath Would Be Quiet. It Felt Like Travelling With Old Friends Who Live There.'],
+                ['Emily R.', '3 days ago', 'Every detail was thoughtfully arranged, making it easy to enjoy Edinburgh’s historic streets and the stunning Highland scenery. It was a trip we’ll always remember.'],
+                ['James and Olivia M.', '5 days ago', 'We loved the charming villages, beautiful countryside, and relaxed pace. The itinerary gave us time to enjoy each place without feeling rushed.'],
+                ['Michael D.', '7 days ago', 'Wales exceeded our expectations. The castles, mountain views, and welcoming little towns made every stop feel special. We would happily return.'],
             ] as $i => [$n, $l, $q]) {
-                Testimonial::create(['name' => $n, 'location' => $l, 'quote' => $q, 'is_placeholder' => true, 'sort_order' => $i]);
+                Testimonial::create(['name' => $n, 'location' => $l, 'quote' => $q, 'is_placeholder' => false, 'sort_order' => $i]);
             }
         }
     }
@@ -41,37 +44,70 @@ class PagesSeeder extends Seeder
     private function pages(): void
     {
         $home = [
-            'hero_title' => 'Uncover the Timeless Spirit of Britain',
-            'hero_subtitle' => 'Tailor-made self drive, chauffeur driven and coach tours of England and Wales, planned around you.',
-            'badge_1' => 'Best Price Guarantee [CONFIRM]',
-            'badge_2' => 'Local Experts',
-            'badge_3' => '[CONFIRM: reviews badge]',
-            'why_title' => 'Why travellers choose us',
-            'why_items' => "Tailor-made, never off the shelf|Every trip is shaped around your dates, pace and interests.\nLocal knowledge|Routes, stays and tips from people who know England and Wales.\nOne point of contact|A travel specialist looks after you from first quote to return home.\nFree, no-obligation quotes [CONFIRM]|Tell us what you want and we come back with a clear plan.",
-            'types_title' => 'Choose how you want to travel',
-            'packages_title' => 'Featured trips',
-            'how_title' => 'How it works',
-            'how_items' => "Tell us your plans|Answer a few quick questions about when, where and how you want to travel.\nGet your tailored quote|A specialist builds a trip around you and sends a clear quote.\nTravel with confidence|Relax while we look after the details of your journey.",
-            'testimonials_title' => 'What travellers say',
-            'faq_title' => 'Frequently asked questions',
-            'cta_title' => 'Ready to start planning your trip?',
-            'cta_text' => 'It takes less than 30 seconds to tell us what you have in mind.',
+            'hero_title' => 'Uncover The Timeless',
+            'hero_title_em' => 'Spirit Of Britain',
+            'hero_subtitle' => 'From grand country estates and storied castles to coastal villages and the wild beauty of the Highlands, discover a Britain shaped by character, culture, and remarkable places.',
+            'badge_1' => 'Free. No Obligation',
+            'badge_2' => 'Your Data Stays Private',
+            'badge_3' => 'Support All The Way',
+            'hero_places' => "London\nThe Cotswolds\nLake District\nCornwall\nBath\nYork\nCardiff\nOxford\nSnowdonia\nCambridge\nStonehenge\nJurassic Coast",
+            'journeys_eyebrow' => 'Signature Journeys',
+            'journeys_title' => 'Journeys Worth The Crossing',
+            'journeys_text' => 'From iconic landmarks and historic towns to breathtaking coastlines and countryside escapes, discover thoughtfully planned journeys that reveal the very best of Britain and beyond.',
+            'dest_eyebrow' => 'The British Isles',
+            'dest_title' => 'A Land Of Timeless Charm.',
+            'dest_text' => 'Distinctive places, rich heritage, and unforgettable moments woven into every journey.',
+            'types_eyebrow' => 'Tour Types',
+            'types_title' => 'Choose How You Want To Travel',
+            'types_text' => 'Self drive, chauffeur driven or coach: every style, planned around you.',
+            'places_eyebrow' => 'Featured Places',
+            'places_title' => 'A Closer Look At Britain',
+            'places_text' => 'From storied streets and historic landmarks to peaceful villages and sweeping coastlines, discover the places that give Britain its distinctive character.',
+            'places_list_label' => 'Six Places We Know Best',
+            'exp_eyebrow' => 'Experiences',
+            'exp_title' => 'Discover Britain Your Way',
+            'exp_text' => 'Some travelers start with a place. Others start with a passion. Browse Britain by what you love to do, from castle walls to country lanes, and we’ll match it with the perfect destination.',
+            'why_eyebrow' => 'Our Difference',
+            'why_title' => 'Why Choose Britain Trips',
+            'why_text' => 'Personalised journeys, thoughtful details, and genuine local insight make every trip across Britain feel uniquely yours.',
+            'why_items' => "Local UK expertise|Our planners know the back roads, the quiet hours and the right village for lunch.|users|4|Nations Covered\nTailor-made itineraries|Start from a Signature Journey or a blank page. Every route fits your pace and interests.|map|100+|Journeys\nHandpicked stays|Castles, country houses and boutique hotels, chosen for comfort, character and location.|diamond|4|Nations Covered\nLocal UK expertise|Our planners know the back roads, the quiet hours and the right village for lunch.|headset|24h|Quote Turnaround",
+            'how_eyebrow' => 'How It Works',
+            'how_title' => 'Your Britain Journey Starts Here',
+            'how_text' => 'Personalised trips, thoughtfully planned around the places and experiences you love.',
+            'how_items' => "Choose Your Destinations|Select the cities, historic landmarks, and scenic regions you’d love to visit across Britain.\nShare Your Travel Plans|Tell us your travel dates, group size, interests, and preferred experiences.\nGet Your Personalised Quote|We’ll create a tailored itinerary that matches your preferences and send you a quote for your Britain trip.",
+            'gallery_eyebrow' => 'A Visual Journey',
+            'gallery_title' => 'Beyond The Postcard',
+            'gallery_text' => 'A glimpse of Britain beyond the familiar, from quiet village lanes and historic architecture to wild coastlines and landscapes worth taking the longer way for.',
+            'story_eyebrow' => 'Our Story',
+            'story_title' => 'A Legacy Of British Journeys',
+            'story_text' => 'From our early beginnings to the journeys we create today, every milestone reflects our commitment to thoughtful planning, personal service, and meaningful travel across Britain.',
+            'partners_eyebrow' => 'Our Trusted Global Travel Partners',
+            'partners_title' => 'Our Partners',
+            'partners_text' => 'Specialist travel brands, each an expert in its own region, working together to craft journeys worth remembering.',
+            'faq_eyebrow' => 'FAQ',
+            'faq_title' => 'Frequently Asked Questions',
+            'cta_title' => 'Ready For Your Own British Adventure?',
+            'cta_text' => 'Let\'s make it remarkable.',
         ];
         $this->page('home', 'Home', ['content' => $home,
             'seo_title' => 'England & Wales Tours: Self Drive, Chauffeur & Coach | Go Britain Trips',
             'meta_description' => 'Tailor-made England and Wales tours. Self drive, chauffeur driven or coach. Answer a few quick questions and get a free quote.']);
 
         $this->page('about', 'About Us', [
+            'content' => ['hero_title' => 'Go Britain Trips', 'hero_text' => 'We create personalised journeys through Britain’s historic cities, charming villages, and remarkable landscapes, shaped around your travel style.'],
             'body' => '<p>[CONFIRM: write the Go Britain Trips story: who you are, how long you have operated, and what makes your trips different. Do not add statistics or awards until verified.]</p>',
             'seo_title' => 'About Go Britain Trips', 'meta_description' => 'About Go Britain Trips and how we plan tailor-made tours of England and Wales.']);
 
         $this->page('contact', 'Contact Us', [
+            'content' => ['hero_title' => 'Your Britain Journey Starts Here', 'hero_text' => 'Tell us what you have in mind, and we’ll help shape a Britain trip around your interests, pace, and travel style.'],
             'body' => '<p>Tell us about the trip you have in mind and a travel specialist will get back to you.</p>',
             'seo_title' => 'Contact Go Britain Trips', 'meta_description' => 'Contact Go Britain Trips to plan your England and Wales tour and request a free quote.']);
 
-        $notice = '<p><strong>STARTER TEMPLATE: not legal advice. Have a qualified professional review and adapt before launch.</strong> Replace every [CONFIRM] item.</p>';
+        $notice = '<p><strong>STARTER TEMPLATE: not legal advice. Have a qualified professional review and adapt before launch.</strong> Replace every [CONFIRM] item. (The live site\'s Terms page is placeholder Lorem ipsum, so this is new starter text.)</p>';
 
-        $this->page('terms', 'Terms and Conditions', ['seo_title' => 'Terms and Conditions | Go Britain Trips', 'meta_description' => 'Terms and conditions for using this website and booking with Go Britain Trips.',
+        $this->page('terms', 'Terms and Conditions', [
+            'content' => ['hero_title' => 'Clear Details, Confident Travel', 'hero_text' => 'Find the essential terms and conditions for booking with Go Britain Trips, including the details that help you plan your journey with clarity and confidence.'],
+            'seo_title' => 'Terms and Conditions | Go Britain Trips', 'meta_description' => 'Terms and conditions for using this website and booking with Go Britain Trips.',
             'body' => $notice.'<h2>1. About these terms</h2><p>These terms apply to your use of this website and to enquiries made to {company}. [CONFIRM: registered company details.]</p>
 <h2>2. Enquiries and quotes</h2><p>Submitting an enquiry does not create a booking. Quotes are subject to availability and the terms stated in the quote. [CONFIRM: validity period.]</p>
 <h2>3. Bookings, payments and cancellations</h2><p>[CONFIRM: deposit, balance, cancellation and amendment terms.]</p>
@@ -80,7 +116,9 @@ class PagesSeeder extends Seeder
 <h2>6. Governing law</h2><p>[CONFIRM: governing law and jurisdiction.]</p>
 <h2>7. Contact</h2><p>Questions about these terms: see the contact details in the footer of this website.</p>']);
 
-        $this->page('privacy', 'Privacy Policy', ['seo_title' => 'Privacy Policy | Go Britain Trips', 'meta_description' => 'How Go Britain Trips collects, uses and protects your personal data.',
+        $this->page('privacy', 'Privacy Policy', [
+            'content' => ['hero_title' => 'Your Information, Protected', 'hero_text' => 'Learn how Go Britain Trips collects, uses, and protects your personal information when you plan your journey with us.'],
+            'seo_title' => 'Privacy Policy | Go Britain Trips', 'meta_description' => 'How Go Britain Trips collects, uses and protects your personal data.',
             'body' => $notice.'<h2>1. Who we are</h2><p>{company} is responsible for your personal data. [CONFIRM: registered address and data protection contact.]</p>
 <h2>2. What we collect</h2><p>Name, email, phone number, travel preferences, and your enquiry answers; technical data such as IP address, browser and the page you submitted from; and marketing source data (UTM parameters and ad click IDs).</p>
 <h2>3. Why we use it</h2><p>To respond to your enquiry, prepare quotes, contact you about your trip (including by SMS where you consented), keep records of your consent, and measure our advertising.</p>

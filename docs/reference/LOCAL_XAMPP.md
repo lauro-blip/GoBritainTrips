@@ -71,7 +71,11 @@ php artisan test
 ```
 Uses in-memory SQLite (`pdo_sqlite` must be enabled) and never contacts GoHighLevel or Google. If you ran `config:cache`, run `php artisan optimize:clear` first.
 
-## 7. Troubleshooting
+## 7. Make it fast locally (OPcache)
+XAMPP ships with PHP's OPcache **off**, which makes every Laravel request recompile the framework (about 1.3s to first byte here, about 0.5s with it on). In `C:
+mpp\php\php.ini` remove the `;` from `zend_extension=opcache` and `opcache.enable=1`, then restart Apache. Real hosts have OPcache on. Also keep `CACHE_STORE=file` in `.env` (the default in `.env.example`).
+
+## 8. Troubleshooting
 | Problem | Fix |
 |---|---|
 | Apache will not start: port 80/443 in use | Another app (IIS, Skype, World Wide Web Publishing) is using it. Stop it, or change `Listen 80` in `httpd.conf`. Use `php artisan serve` instead. |

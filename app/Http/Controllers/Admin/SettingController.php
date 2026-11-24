@@ -12,7 +12,7 @@ class SettingController extends Controller
     private const TEXT = [
         'brand_name', 'company_name', 'tagline', 'email', 'phone', 'phone_tel', 'address', 'opening_hours',
         'notification_emails', 'social_facebook', 'social_instagram', 'social_youtube', 'gtm_id',
-        'footer_text', 'modal_heading', 'default_meta_title', 'default_meta_description',
+        'footer_text', 'rating_score', 'modal_heading', 'default_meta_title', 'default_meta_description',
     ];
     private const IMAGES = ['logo', 'favicon', 'default_og_image'];
 

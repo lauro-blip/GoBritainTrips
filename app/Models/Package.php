@@ -20,15 +20,26 @@ class Package extends Model
 
     public function scopePublished($q) { return $q->where('is_published', true)->orderBy('sort_order'); }
 
-    public function days(): int { return $this->nights + 1; }
+    public function days(): int { return $this->days_override ?: $this->nights + 1; }
+
+    public static function money(float|int|string|null $amount, string $currency = 'USD'): ?string
+    {
+        if (! $amount) {
+            return null;
+        }
+        $symbol = ['USD' => '$', 'GBP' => '£', 'EUR' => '€'][$currency] ?? ($currency.' ');
+
+        return $symbol.number_format((float) $amount);
+    }
 
     public function priceLabel(): ?string
     {
-        if (! $this->price_from) {
-            return null;
-        }
-        $symbol = ['USD' => '$', 'GBP' => '£', 'EUR' => '€'][$this->currency] ?? ($this->currency.' ');
+        return self::money($this->price_from, $this->currency);
+    }
 
-        return $symbol.number_format((float) $this->price_from);
+    /** The struck-through "FROM" price (shown only when higher than the current price). */
+    public function priceWasLabel(): ?string
+    {
+        return ($this->price_was && $this->price_was > $this->price_from) ? number_format((float) $this->price_was) : null;
     }
 }

@@ -6,6 +6,7 @@
     'uid' => null,              // unique id prefix when the same form appears twice on a page
     'quiz' => false,            // inside the hero quiz: add the quiz answers as hidden fields
     'quizKeys' => [],
+    'bindPackage' => false,     // modal: package_id / form_name come from the parent Alpine scope (packageId)
 ])
 @php
     $form = $uid ?: $formName.($package ? '-'.$package->id : '');
@@ -14,7 +15,7 @@
 @endphp
 {{-- ONE form component for every enquiry form: same fields, consent, reCAPTCHA and endpoint. --}}
 <div x-data="enquiryForm('{{ $formName }}')" class="enquiry-form" @focusin.once="window.renderCaptcha($el.querySelector('.captcha-slot'))">
-    <div x-show="success" x-cloak role="status" class="rounded-lg bg-success/10 p-6 text-center text-success">
+    <div x-show="success" x-cloak role="status" class="bg-success/10 p-6 text-center text-success">
         <x-icon name="check" class="mx-auto mb-2 h-10 w-10" />
         <p class="text-lg font-semibold">Thank you! Your enquiry has been sent.</p>
         <p>Taking you to the next step&hellip;</p>
@@ -22,8 +23,13 @@
 
     <form method="POST" action="{{ route('enquiry.store') }}" x-show="!success" @submit.prevent="submit" novalidate class="space-y-4" aria-label="Enquiry form">
         @csrf
-        <input type="hidden" name="form_name" value="{{ $formName }}">
-        @if($package)<input type="hidden" name="package_id" value="{{ $package->id }}">@endif
+        @if($bindPackage)
+            <input type="hidden" name="form_name" :value="packageId ? 'package_quote' : '{{ $formName }}'">
+            <input type="hidden" name="package_id" :value="packageId">
+        @else
+            <input type="hidden" name="form_name" value="{{ $formName }}">
+            @if($package)<input type="hidden" name="package_id" value="{{ $package->id }}">@endif
+        @endif
 
         @if($quiz)
             @foreach($quizKeys as $key)
@@ -37,9 +43,9 @@
             <label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
         </div>
 
-        <p x-show="formError" x-text="formError" x-cloak class="rounded-md bg-danger/10 p-3 text-sm font-semibold text-danger" role="alert"></p>
+        <p x-show="formError" x-text="formError" x-cloak class="bg-danger/10 p-3 text-sm font-semibold text-danger" role="alert"></p>
         @if($submitted && $errors->any())
-            <p class="rounded-md bg-danger/10 p-3 text-sm font-semibold text-danger" role="alert">Please check the highlighted fields.</p>
+            <p class="bg-danger/10 p-3 text-sm font-semibold text-danger" role="alert">Please check the highlighted fields.</p>
         @endif
 
         <div class="grid gap-4 sm:grid-cols-2">

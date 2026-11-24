@@ -20,8 +20,12 @@ Add or edit trips. Fill in the title, tour type, destination, nights, and a "fro
 - **Main image**: upload JPG/PNG/WebP (up to 8MB). It is resized and turned into WebP automatically. **Alt text is required**: describe the picture ("Stone cottages in a Cotswold village").
 - **Gallery images** appear on a saved package: add, reorder with the arrows, edit alt text, remove.
 - **Published** controls whether it is on the site. **Featured** shows it on the home page. **Sample data** marks placeholders. Untick it for real packages.
+- **Price** and the optional struck-through **From** price (shown only when higher), the **People going** number, and the **Route line** appear on the package card and page. Packages are shown 6 per page on the home page, 12 per page on the Packages page.
 - **Duplicate** copies a package (as unpublished) so you can adapt it. Use the arrows on the list to change the order.
 - **SEO title / meta description** control how it looks in Google. About 55 and 155 characters.
+
+## Home blocks
+The repeating blocks on the home page, grouped by section: **Featured places** (the six places with map, grid reference, details and photos), **Experiences** (cards with journeys/season/reviews), **Gallery** ("Beyond the postcard"), **Story stats** (the four numbers) and **Partner logos**. Pick the section, fill in the fields that section uses (the form explains them), and use the arrows to reorder within a section. Only publish numbers you can back up. The headings and paragraphs around these blocks are edited under **Pages > Home**.
 
 ## Tour types and Destinations
 These lists feed the menu, home page cards, the Packages filters and landing pages (`/tours/self-drive`, `/destinations/wales`). Untick **Active** to hide one.

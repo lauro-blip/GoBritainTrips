@@ -11,7 +11,7 @@
 - [x] Mobile first; no horizontal scroll at 360/768/1280 (checked in a real browser on all public pages); WCAG AA colour contrast; `prefers-reduced-motion` respected.
 
 ## Before launch: you must do
-- [ ] Replace every item in `CONTENT_TO_CONFIRM.md` (phone, claims, packages, copy, legal pages, reviews).
+- [ ] Work through `CONTENT_TO_CONFIRM.md` (phone, address, claims copied from the live site, errors on the live site, legal pages, reviews) and confirm the image licences in `IMAGE_CREDITS.md`.
 - [ ] Real **logo** and **favicon** uploaded (Site settings); real package photos where possible.
 - [ ] Production `.env`: `APP_ENV=production`, `APP_DEBUG=false`, real `APP_URL` (https), real reCAPTCHA keys, mail, GHL, strong admin password; blank `ADMIN_SEED_PASSWORD` after first login.
 - [ ] Legal pages reviewed by a qualified professional; consent text approved.
@@ -25,5 +25,5 @@
 - [ ] Decide whether the old WordPress site at the same domain is being replaced; set up 301 redirects for any URLs worth keeping. (The live site currently uses several brand names: "Go English Tours", "Go Britain Tours": use one.)
 - [ ] Cookie/consent banner decision for tracking cookies (UK/EU visitors).
 
-## Measured during the build (local, mobile emulation, production caches, Apache with gzip)
-Home: performance 95, accessibility 100, best practices 100, SEO 100. Package page: 92 / 100 / 100 / 100. Contact: 99 / 100 / 100 / 100. These were local runs: re-measure on the live host.
+## Measured during the build (local, mobile emulation, production caches, Apache with gzip and OPcache)
+Performance / accessibility / best practices / SEO: **Home 92 / 100 / 100 / 100** (3 consecutive runs), Package page 94 / 100 / 100 / 100, Packages list 92 / 98 / 100 / 100, Contact 97 / 100 / 100 / 100, About 96 / 100 / 100 / 100, FAQs 96 / 100 / 100 / 100. Lighthouse results vary a few points run to run on a loaded PC (one home run dipped to 85). These were local runs: re-measure on the live host. Below-the-fold sections use `content-visibility: auto`; a delegated click handler replaces per-button Alpine components.

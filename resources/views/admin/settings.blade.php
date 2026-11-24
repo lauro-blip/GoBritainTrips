@@ -13,6 +13,7 @@
         {!! $input('company_name', 'Legal company name', 'Used in the SMS consent text on every form and in the legal pages. Check with your legal adviser.') !!}
         <div class="sm:col-span-2">{!! $input('tagline', 'Tagline') !!}</div>
         <div class="sm:col-span-2">{!! $input('footer_text', 'Footer text') !!}</div>
+        {!! $input('rating_score', 'Google rating shown on the site (e.g. 4.9/5)', 'Only show a rating you can verify.') !!}
         <div class="sm:col-span-2">{!! $input('modal_heading', 'Enquiry pop-up heading') !!}</div>
     </section>
 

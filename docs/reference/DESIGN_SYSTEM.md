@@ -5,21 +5,25 @@ Hand-crafted with Tailwind v4. **All tokens live in one place: the `@theme` bloc
 ## Tokens (current brand: taken from gobritaintrips.com)
 | Token | Value | Use |
 |---|---|---|
-| `--color-brand` / `brand-dark` / `brand-soft` | #1B2C44 / #121F30 / #2F4052 | headings, header top bar, footer, dark buttons |
-| `--color-accent` / `accent-light` | #C9A75C / #E0CA96 | primary buttons, borders, highlights, quiz card border |
+| `--color-brand` / `brand-dark` / `brand-soft` / `slate` | #1B2C44 / #142338 / #243251 / #3A485E | headings, header, footer, navy sections, "why us" cards, "our story" band |
+| `--color-cta` / `cta-dark` | #C8102E / #A30D25 | **red call-to-action buttons** (sampled from the live site) |
+| `--color-highlight` | #F19738 | orange: hero italic phrase, stars, quiz card border, focus on dark |
+| `--color-accent` / `accent-light` | #C9A75C / #E0CA96 | gold rules, numerals and labels on dark |
 | `--color-accent-dark` | #AA9565 | decoration only (fails AA for text) |
 | `--color-accent-ink` | #7A6530 | gold **text** on white/cream (AA) |
-| `--color-surface` / `surface-alt` | #FAF7F0 / #F1EADD | alternating section backgrounds |
+| `--color-surface` / `surface-alt` / `cream` | #FAF7F0 / #F1EADD / #F5F1E8 | section backgrounds; package cards use `surface-alt` |
 | `--color-ink` | #3C4045 | body text |
-| `--color-success` | #215339 | links, success states, ticks |
+| `--color-success` | #215339 | eyebrow dots/labels, links, ticks |
 | `--color-danger` | #B42318 | errors |
-| `--font-sans` / `--font-serif` | Inter Variable / Cormorant Garamond Variable | body / headings |
-| `--radius-card`, `--shadow-card`, `--breakpoint-xs` | | cards, small-phone breakpoint |
+| `--font-sans` / `--font-serif` / `--font-display` | Inter / Cormorant Garamond / Montserrat | body / headings / nav + buttons + small caps labels |
+| `--shadow-card`, `--breakpoint-xs` | | card shadow, small-phone breakpoint |
+
+Corners are **square** everywhere (as on the live site); `rounded-full` only for dots/icons. Headings are written in Title Case in the content.
 
 Use them as Tailwind utilities: `bg-brand`, `text-accent-ink`, `border-accent`, `font-serif`, `shadow-card`.
 
 ## Components (`resources/views/components/`)
-`x-button` (variants: primary, dark, outline, outline-light; `size="lg"`), `x-section-heading` (eyebrow, title, subtitle, id), `x-package-card`, `x-picture` (responsive WebP, lazy, width/height), `x-icon` (inline SVG set, includes quiz icons and flags), `x-faq-item` (native `<details>`), `x-field` (labelled input/select/textarea with inline error), `x-enquiry-form` (the shared lead form), `x-quiz-card` (hero quiz). The pop-up modal is `partials/enquiry-modal.blade.php` (open with `$dispatch('open-enquiry', {topic: '...'})`).
+`x-page-hero` (inner-page banner), `x-button` (variants: primary = red, dark, outline, outline-light; `size="lg"`), `x-section-heading` (eyebrow, title, subtitle, id, dark), `x-package-card` (sand card, struck-through price, More info + Get a quote), `x-picture` (responsive WebP, lazy, width/height), `x-icon` (inline SVG set, includes quiz icons and flags), `x-faq-item` (native `<details>`), `x-field` (labelled input/select/textarea with inline error), `x-enquiry-form` (the shared lead form), `x-quiz-card` (hero quiz). The pop-up modal is `partials/enquiry-modal.blade.php` (open with `$dispatch('open-enquiry', {topic: '...'})`).
 CSS classes in `@layer components`: `.btn`, `.btn-*`, `.field-input`, `.field-label`, `.field-error`, `.tile`, `.card`, `.eyebrow`, `.link`, `.container-x`, `.section`, `.prose-content`.
 
 ## Layout rules

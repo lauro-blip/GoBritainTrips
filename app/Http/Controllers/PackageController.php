@@ -20,7 +20,7 @@ class PackageController extends Controller
         $destination && $query->where('destination_id', $destination->id);
 
         return view('pages.packages-index', [
-            'packages' => $query->get(),
+            'packages' => $query->paginate(12)->withQueryString(),
             'tourTypes' => TourType::active()->get(),
             'destinations' => Destination::active()->get(),
             'activeType' => $type, 'activeDestination' => $destination,
