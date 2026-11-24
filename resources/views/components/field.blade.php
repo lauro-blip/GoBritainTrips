@@ -1,0 +1,28 @@
+@props(['name', 'label', 'form', 'type' => 'text', 'required' => false, 'options' => null, 'placeholder' => null, 'autocomplete' => null, 'rows' => 3, 'value' => null, 'old' => false])
+@php
+    $id = $form.'-'.$name;
+    // Server errors/old input only for the form that was actually submitted (non-JS fallback).
+    $serverError = $old ? $errors->first($name) : null;
+    $current = $old ? old($name, $value) : $value;
+    $describedBy = $id.'-error';
+@endphp
+<div {{ $attributes->only('class') }}>
+    <label for="{{ $id }}" class="field-label">{{ $label }}@if($required) <span aria-hidden="true">*</span><span class="sr-only">(required)</span>@endif</label>
+    @if($type === 'select')
+        <select id="{{ $id }}" name="{{ $name }}" class="field-input" @required($required) aria-describedby="{{ $describedBy }}"
+                :aria-invalid="errors.{{ $name }} ? 'true' : 'false'" @if($serverError) aria-invalid="true" @endif>
+            @foreach($options as $val => $text)
+                <option value="{{ $val }}" @selected((string) $current === (string) $val)>{{ $text }}</option>
+            @endforeach
+        </select>
+    @elseif($type === 'textarea')
+        <textarea id="{{ $id }}" name="{{ $name }}" rows="{{ $rows }}" class="field-input" maxlength="3000" @required($required) placeholder="{{ $placeholder }}"
+                  aria-describedby="{{ $describedBy }}" :aria-invalid="errors.{{ $name }} ? 'true' : 'false'">{{ $current }}</textarea>
+    @else
+        <input id="{{ $id }}" name="{{ $name }}" type="{{ $type }}" class="field-input" value="{{ $current }}" @required($required)
+               @if($placeholder) placeholder="{{ $placeholder }}" @endif @if($autocomplete) autocomplete="{{ $autocomplete }}" @endif
+               aria-describedby="{{ $describedBy }}" :aria-invalid="errors.{{ $name }} ? 'true' : 'false'" @if($serverError) aria-invalid="true" @endif>
+    @endif
+    <p id="{{ $describedBy }}" class="field-error" x-show="errors.{{ $name }}" x-text="errors.{{ $name }}" x-cloak aria-live="polite"></p>
+    @if($serverError)<p class="field-error">{{ $serverError }}</p>@endif
+</div>

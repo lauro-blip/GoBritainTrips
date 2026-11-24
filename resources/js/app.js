@@ -1,0 +1,133 @@
+import Alpine from 'alpinejs';
+import focus from '@alpinejs/focus';
+
+Alpine.plugin(focus);
+window.Alpine = Alpine;
+
+/* ---------------------------------------------------------------------------
+ * reCAPTCHA v2 (checkbox): loaded lazily, only when a form is about to be used,
+ * with explicit rendering so many widgets can live on one page (incl. the modal).
+ * ------------------------------------------------------------------------- */
+let recaptchaReady;
+function loadRecaptcha() {
+    if (recaptchaReady) return recaptchaReady;
+    recaptchaReady = new Promise((resolve, reject) => {
+        window.__gtRecaptchaLoaded = () => resolve(window.grecaptcha);
+        const s = document.createElement('script');
+        s.src = 'https://www.google.com/recaptcha/api.js?render=explicit&onload=__gtRecaptchaLoaded';
+        s.async = true;
+        s.onerror = reject;
+        document.head.appendChild(s);
+    });
+    return recaptchaReady;
+}
+
+window.renderCaptcha = async function (el) {
+    if (!el || el.dataset.rendered || !el.dataset.sitekey) return;
+    el.dataset.rendered = '1';
+    try {
+        const g = await loadRecaptcha();
+        g.ready(() => { el.dataset.widgetId = g.render(el, { sitekey: el.dataset.sitekey }); });
+    } catch (e) {
+        el.dataset.rendered = '';
+        el.insertAdjacentHTML('beforeend', '<p class="field-error">Could not load the security check. Please refresh the page.</p>');
+    }
+};
+
+function pushEvent(payload) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(payload);
+}
+
+/* ---------------------------------------------------------------------------
+ * Enquiry form (shared by every form): submits via fetch, shows inline errors,
+ * then redirects to the Thank You page. Works as a normal POST without JS.
+ * ------------------------------------------------------------------------- */
+Alpine.data('enquiryForm', (formName) => ({
+    errors: {},
+    sending: false,
+    success: false,
+    formError: '',
+    init() {
+        const slot = this.$el.querySelector('.captcha-slot');
+        if (!slot) return;
+        // Render the checkbox when the form is actually on screen (also true when the modal opens).
+        const io = new IntersectionObserver((entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+                window.renderCaptcha(slot);
+                io.disconnect();
+            }
+        }, { rootMargin: '200px' });
+        io.observe(slot);
+    },
+    async submit() {
+        this.errors = {};
+        this.formError = '';
+        this.sending = true;
+        const form = this.$el.tagName === 'FORM' ? this.$el : this.$el.querySelector('form');
+        try {
+            const res = await fetch(form.action, {
+                method: 'POST',
+                headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                body: new FormData(form),
+                credentials: 'same-origin',
+            });
+            if (res.status === 422) {
+                const body = await res.json();
+                Object.entries(body.errors || {}).forEach(([k, v]) => (this.errors[k.replace(/\..*/, '')] = v[0]));
+                this.formError = 'Please check the highlighted fields.';
+                if (window.grecaptcha && form.querySelector('.captcha-slot[data-rendered]')) {
+                    try { window.grecaptcha.reset(form.querySelector('.captcha-slot').dataset.widgetId); } catch (e) { /* ignore */ }
+                }
+                this.$nextTick(() => form.querySelector('[aria-invalid="true"]')?.focus());
+            } else if (res.status === 429) {
+                this.formError = 'Too many attempts. Please wait a minute and try again.';
+            } else if (res.ok) {
+                const body = await res.json();
+                this.success = true;
+                pushEvent({ event: 'enquiry_submit', form_name: formName, ...(body.event || {}) });
+                setTimeout(() => (window.location.href = body.redirect), 400);
+                return;
+            } else {
+                this.formError = 'Something went wrong. Please try again or contact us directly.';
+            }
+        } catch (e) {
+            this.formError = 'We could not reach the server. Please check your connection and try again.';
+        }
+        this.sending = false;
+    },
+}));
+
+/* ---------------------------------------------------------------------------
+ * Hero quiz: one question per step, answers kept in Alpine state and submitted
+ * with the contact form in a single request.
+ * options = { stepKey: { value: label } }
+ * ------------------------------------------------------------------------- */
+Alpine.data('quiz', (keys, options) => ({
+    step: 0,
+    total: keys.length,
+    answers: {},
+    get labels() {
+        const out = {};
+        keys.forEach((k) => { if (this.answers[k]) out[k] = options[k]?.[this.answers[k]] ?? this.answers[k]; });
+        return out;
+    },
+    get final() { return this.step >= this.total; },
+    get progress() { return Math.round((this.step / (this.total + 1)) * 100); },
+    pick(key, value, auto = true) {
+        this.answers[key] = value;
+        if (auto) this.next();
+    },
+    next() { if (this.step < this.total) this.step++; this.focusStep(); },
+    back() { if (this.step > 0) this.step--; this.focusStep(); },
+    // Move focus to the visible question heading so keyboard/screen-reader users follow the flow.
+    focusStep() {
+        this.$nextTick(() => {
+            const heads = [...(this.$refs.card?.querySelectorAll('[data-step-heading]') ?? [])];
+            heads.find((el) => el.offsetParent !== null)?.focus();
+        });
+    },
+}));
+
+document.documentElement.classList.add('js');
+Alpine.start();

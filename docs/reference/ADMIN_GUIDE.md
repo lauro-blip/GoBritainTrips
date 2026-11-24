@@ -1,0 +1,57 @@
+# Admin guide (plain English)
+
+Log in at **/admin** (for example https://gobritaintrips.com/admin) with the email and password created when the site was set up. Five wrong attempts in a minute locks the login for a minute. Change your password under **Admin users**.
+
+The menu on the left has everything. Changes go live immediately.
+
+## Enquiries (your inbox)
+Every form submission lands here. Click a name to open it.
+- **Status**: New, Contacted, Quoted, Won, Lost. Change it and press Save.
+- **Notes**: private notes for your team.
+- **What they asked**: contact details, trip details, and the quiz answers.
+- **Consent record**: proof they ticked the box, with the exact words shown, the time, IP address and page. Keep it: it protects you in a dispute.
+- **Tracking**: which ad or source brought them (UTM source, campaign, Google click ID), first visit and latest visit.
+- **GoHighLevel**: shows whether the contact reached your CRM. If it says *failed*, press **Retry sync**.
+- Use the filters (search, status, form, dates, source) and **Export CSV** for spreadsheets.
+
+## Packages
+Add or edit trips. Fill in the title, tour type, destination, nights, and a "from" price (leave the price empty to show "Request a quote").
+- **Description** is rich text. **Highlights, inclusions and exclusions**: one per line. **Itinerary**: one day per line as `Day 1 | What happens`. **FAQs**: `Question | Answer` per line.
+- **Main image**: upload JPG/PNG/WebP (up to 8MB). It is resized and turned into WebP automatically. **Alt text is required**: describe the picture ("Stone cottages in a Cotswold village").
+- **Gallery images** appear on a saved package: add, reorder with the arrows, edit alt text, remove.
+- **Published** controls whether it is on the site. **Featured** shows it on the home page. **Sample data** marks placeholders. Untick it for real packages.
+- **Duplicate** copies a package (as unpublished) so you can adapt it. Use the arrows on the list to change the order.
+- **SEO title / meta description** control how it looks in Google. About 55 and 155 characters.
+
+## Tour types and Destinations
+These lists feed the menu, home page cards, the Packages filters and landing pages (`/tours/self-drive`, `/destinations/wales`). Untick **Active** to hide one.
+
+## Quiz
+The "Start your adventure" card on the home page. Add, rename, reorder, switch off or delete steps and answers, and choose icons. *Tiles* move on when clicked; *Dropdown* uses a Next button. Each answer is saved with the enquiry and sent to GoHighLevel. After adding a new step ask your developer to run `php artisan ghl:setup` so GoHighLevel gets a field for it.
+
+## Pages
+Edit the home page wording, and the About, Contact, Terms and Privacy pages. In Terms and Privacy type `{company}` where the company name should appear. **These legal pages are starter templates: have a qualified professional review them before launch.** Tick **noindex** to hide a page from Google.
+
+## Testimonials and FAQs
+Add real reviews only, with permission, and untick "Placeholder". FAQs also feed Google's FAQ rich results.
+
+## Blog
+Travel guides for SEO. Set a publish date and tick Published.
+
+## Media
+Upload images and copy their web address.
+
+## Site settings
+- **Legal company name**: appears in the consent wording on every form. Get this right.
+- Phone, tap-to-call number (digits with +, e.g. +441234567890), email, address, hours.
+- **Staff notification emails**: who gets an email for each enquiry (comma separated).
+- **Google Tag Manager ID** (GTM-XXXXXXX): tracking only runs when this is filled in.
+- **reCAPTCHA keys**: leave blank to keep the current ones.
+- Logo, favicon and the default sharing image.
+- GoHighLevel shows ON or OFF. The token itself is never entered here (see GHL_INTEGRATION.md).
+
+## Admin users
+Add people (password at least 10 characters). You cannot delete yourself or the last admin.
+
+## Things that are not in the admin
+The GoHighLevel token, database details and mail settings live in the server's `.env` file and are changed by a developer.

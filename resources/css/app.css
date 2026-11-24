@@ -1,0 +1,97 @@
+/*
+ * Go Britain Trips: design tokens + component classes.
+ * RE-SKINNING: change the values in @theme below (colours, fonts, radius). Everything else uses these tokens.
+ * See docs/reference/DESIGN_SYSTEM.md
+ */
+@import 'tailwindcss';
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource-variable/cormorant-garamond/index.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source "../**/*.blade.php";
+@source "../**/*.js";
+
+@theme {
+    /* Fonts */
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-serif: 'Cormorant Garamond Variable', Georgia, 'Times New Roman', serif;
+
+    /* Brand colours (taken from the live gobritaintrips.com site) */
+    --color-brand: #1B2C44;          /* deep navy: headings, header, footer */
+    --color-brand-dark: #121F30;
+    --color-brand-soft: #2F4052;
+    --color-accent: #C9A75C;         /* gold: buttons, borders, highlights */
+    --color-accent-dark: #AA9565;
+    --color-accent-light: #E0CA96;
+    --color-accent-ink: #7A6530;     /* gold dark enough for TEXT on white/cream (AA) */
+    --color-surface: #FAF7F0;        /* cream page sections */
+    --color-surface-alt: #F1EADD;    /* sand */
+    --color-ink: #3C4045;            /* body text (AA on white and cream) */
+    --color-success: #215339;        /* forest green: links, success */
+    --color-danger: #B42318;
+
+    --radius-card: 0.75rem;
+    --shadow-card: 0 6px 24px -8px rgb(27 44 68 / 0.25);
+
+    --breakpoint-xs: 30rem;
+}
+
+@layer base {
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    body { @apply bg-white font-sans text-ink antialiased; }
+    h1, h2, h3, h4 { @apply font-serif text-brand leading-tight; }
+    h1 { @apply text-4xl font-semibold sm:text-5xl lg:text-6xl; }
+    h2 { @apply text-3xl font-semibold sm:text-4xl; }
+    h3 { @apply text-xl font-semibold; }
+    :focus-visible { @apply outline-2 outline-offset-2 outline-brand; }
+    .on-dark :focus-visible { @apply outline-accent; }
+    [x-cloak] { display: none !important; }
+    img { @apply h-auto max-w-full; }
+}
+
+@layer components {
+    .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+    .section { @apply py-14 sm:py-20; }
+    .link { @apply font-medium text-success underline underline-offset-2 hover:text-brand; }
+
+    /* Buttons */
+    .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60; }
+    .btn-primary { @apply bg-accent text-brand-dark hover:bg-accent-light; }
+    .btn-dark { @apply bg-brand text-white hover:bg-brand-soft; }
+    .btn-outline { @apply border border-brand text-brand hover:bg-brand hover:text-white; }
+    .btn-outline-light { @apply border border-white/70 text-white hover:bg-white hover:text-brand; }
+    .btn-lg { @apply min-h-12 px-7 text-base; }
+
+    /* Forms */
+    .field-label { @apply mb-1 block text-sm font-medium text-brand; }
+    .field-input { @apply block min-h-11 w-full rounded-md border border-brand-soft/40 bg-white px-3 py-2 text-base text-ink placeholder:text-ink/60 focus:border-brand focus:ring-2 focus:ring-accent/60 focus:outline-none; }
+    .field-input[aria-invalid='true'] { @apply border-danger; }
+    .field-error { @apply mt-1 text-sm font-medium text-danger; }
+
+    /* Quiz tiles */
+    .tile { @apply flex min-h-24 cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-brand-soft/20 bg-white p-3 text-center text-sm font-semibold text-brand transition hover:border-accent hover:bg-surface; }
+    .tile[aria-pressed='true'] { @apply border-accent bg-surface; }
+
+    .card { @apply overflow-hidden rounded-[var(--radius-card)] bg-white shadow-card ring-1 ring-brand/5; }
+    .eyebrow { @apply mb-2 text-sm font-semibold uppercase tracking-widest text-accent-ink; }
+    .prose-content { @apply max-w-none text-base leading-relaxed; }
+    .prose-content h2 { @apply mb-3 mt-8 text-2xl; }
+    .prose-content h3 { @apply mb-2 mt-6; }
+    .prose-content p, .prose-content ul, .prose-content ol { @apply mb-4; }
+    .prose-content ul { @apply list-disc pl-6; }
+    .prose-content ol { @apply list-decimal pl-6; }
+    .prose-content a { @apply font-medium text-success underline underline-offset-2 hover:text-brand; }
+}
+
+/* Quiz: without JavaScript only the plain contact form is shown (every lead is still captured). */
+html:not(.js) .quiz-steps { display: none; }
+html.js .quiz-final:not(.is-shown) { display: none; }
+.captcha-slot { min-height: 78px; }
+
+/* Honeypot: off-screen, not display:none (bots often skip hidden inputs less carefully). */
+.hp-field { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }

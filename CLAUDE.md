@@ -1,0 +1,51 @@
+# CLAUDE.md: Go Britain Trips
+
+Google Ads landing site for the GoTour brand **Go Britain Trips** (England and Wales; Self Drive, Chauffeur Driven, Coach Tours; USD; US travellers). It must load fast, rank, convert on mobile and never lose a lead.
+**Update this file whenever you change anything it describes.**
+
+## Stack
+Laravel 12 (PHP 8.2+), server-rendered Blade (no SPA), Tailwind v4 + Vite, Alpine.js (small), MySQL (SQLite only in tests), custom Blade admin at `/admin`. No Filament / WordPress / page builders.
+
+## Run on XAMPP (details: docs/reference/LOCAL_XAMPP.md)
+```
+composer install && npm install && copy .env.example .env && php artisan key:generate
+php artisan migrate --seed && php artisan storage:link && npm run build
+php artisan serve        # http://127.0.0.1:8000   (npm run dev for live editing)
+```
+Local DB `gobritaintrips`, user `root`, empty password. Admin login comes from `ADMIN_SEED_EMAIL` / `ADMIN_SEED_PASSWORD` in `.env`.
+
+## Folder map
+- `app/Http/Controllers/` public controllers; `Admin/` admin (`CrudController` is a generic field-driven CRUD base for packages, tour types, destinations, FAQs, testimonials, blog).
+- `app/Services/EnquiryService.php` the ONLY place enquiries are created. `RecaptchaVerifier`, `ImageProcessor` / `ImageStore` (GD to WebP), `Ghl/` (CRM).
+- `app/Http/Requests/EnquiryRequest.php` validation for every form. `app/Http/Middleware/CaptureTracking.php` first/last touch cookies.
+- `app/helpers.php` `setting()`, `company_name()`, `consent_text()`, `picture_info()`, `asset_img()`.
+- `config/gotour.php` **consent text, terms version, tracking params, rate limit, GHL + reCAPTCHA config, dial codes.**
+- `resources/css/app.css` ALL design tokens (`@theme`). `resources/js/app.js` quiz + form + lazy reCAPTCHA; `admin.js` Trix.
+- `resources/views/components/` `enquiry-form`, `quiz-card`, `field`, `picture`, `button`, `icon`, `section-heading`, `faq-item`, `package-card`.
+- `database/seeders/` all content. `tests/Feature/` enquiry, admin, site, GHL payload tests.
+- `docs/reference/` the other docs (see list below).
+
+## Business rules that are NOT obvious from the code
+1. **Consent text** is fixed in `config/gotour.php` (`consent_text`), with the legal company name from settings. Every form shows it; the exact text shown is stored on each enquiry with timestamp, terms version, IP, user agent, page URL. Do not reword it. Bump `terms_version` if wording/legal pages change materially.
+2. **Every form** uses `<x-enquiry-form>` and posts to `POST /enquiry` (one controller/service). Required to submit: ticked consent AND a passed reCAPTCHA v2 (server-verified, **fails closed** incl. when Google is unreachable). Honeypot field `website`: if filled, a fake success is returned and nothing is stored. Rate limit per IP in config.
+3. **reCAPTCHA** loads lazily (on first focus/visibility of a form) with explicit rendering, so many widgets can share a page. Keys: admin setting overrides `.env`. Local `.env` uses Google's public TEST keys.
+4. **Quiz** steps/options live in `quiz_steps` / `quiz_options` (admin editable). Answers are saved as JSON `{stepKey: {value,label}}`. Without JS only the plain form shows (`html:not(.js) .quiz-steps` hidden). Step `key` is also the GHL field name suffix.
+5. **Tracking**: `gt_first` (once) and `gt_last` (when UTM/click IDs present) cookies, 30 days. Stored on the enquiry as `tracking_first` / `tracking_last` and sent to GHL as `... First` / `... Last` custom fields. First-touch fields are never overwritten for a returning contact.
+6. **GHL is OFF** whenever `GHL_API_TOKEN` or `GHL_LOCATION_ID` is empty (checked in `GhlClient::enabled()`); the PIT lives only in `.env`. Sync is a queued job, never blocks the enquiry; status/ID stored on the enquiry; retry from admin. Field names are defined ONLY in `Ghl/GhlFields.php` and matched by exact name in GHL.
+7. **Tests must never reach live services**: `phpunit.xml` force-blanks GHL values and sets fake reCAPTCHA keys; HTTP is faked.
+8. **No invented facts.** Unknown business facts are `[CONFIRM: ...]` / `[SAMPLE]` / `[PLACEHOLDER]` and listed in `docs/reference/CONTENT_TO_CONFIRM.md`. Sample packages have no prices on purpose.
+9. **Images**: only free-for-commercial-use (Pexels/Unsplash/own); recorded in `IMAGE_CREDITS.md`. Convention: `name.webp` + `name-{400,600,800,1000}.webp`; seeded images in `public/img`, uploads in `storage/app/public/uploads`. Alt text is mandatory for uploaded images.
+10. `thank-you` is noindex and fires dataLayer `generate_lead` once (flashed session event). Form JS pushes `enquiry_submit`.
+
+## Conventions
+Server-rendered Blade, one `<h1>` per page, SEO data via `App\Support\Seo` passed as `$seo`. Colours/fonts only via Tailwind tokens, never hard-coded. Keep JS small. Admin: plain Tailwind forms, no JS frameworks. Write a feature test for any new form/rule.
+
+## Gotchas
+- Tailwind v4: you cannot `@apply` a custom class; use utilities.
+- `public/robots.txt` must not exist (the route serves it). Don't re-add Laravel's default.
+- Editing seeders does not change an existing DB (they never overwrite admin edits): edit in admin or `migrate:fresh --seed` locally.
+- `php artisan config:cache` freezes `.env`; run `php artisan optimize:clear` before running tests locally.
+- Windows/XAMPP: the Bash tool mangles heredocs with `$`; prefer file tools.
+
+## Docs (docs/reference/)
+LOCAL_XAMPP, DEPLOYMENT, ADMIN_GUIDE, FORMS_AND_TRACKING, GHL_INTEGRATION, SEO_CHECKLIST, IMAGE_CREDITS, CONTENT_TO_CONFIRM, DESIGN_SYSTEM.
