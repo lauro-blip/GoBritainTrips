@@ -47,6 +47,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             'testimonials' => [TestimonialController::class, false],
             'blog' => [BlogPostController::class, true],
             'home-items' => [HomeItemController::class, false],
+            'content-pages' => [\App\Http\Controllers\Admin\ContentPageController::class, false],
         ];
         foreach ($crud as $uri => [$controller, $duplicate]) {
             Route::get($uri, [$controller, 'index'])->name("$uri.index");

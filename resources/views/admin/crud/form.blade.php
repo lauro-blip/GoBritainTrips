@@ -20,6 +20,7 @@
             if ($f['type'] === 'lines' && is_array($val)) {
                 $val = collect($val)->map(fn ($l) => is_array($l) ? implode(' | ', array_values($l)) : $l)->implode("\n");
             }
+            if ($f['type'] === 'json' && is_array($val)) { $val = json_encode($val, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); }
             if ($f['type'] === 'datetime' && $val) { $val = \Illuminate\Support\Carbon::parse($val)->format('Y-m-d\TH:i'); }
             if ($f['type'] === 'checkbox' && ! $item->exists && ! old('_token')) { $val = in_array($name, ['is_active', 'is_published']) ? ($name === 'is_active') : false; }
         @endphp
@@ -34,6 +35,8 @@
                 @switch($f['type'])
                     @case('textarea')
                         <textarea id="{{ $id }}" name="{{ $name }}" rows="{{ $f['rows'] ?? 4 }}" class="field-input">{{ $val }}</textarea>@break
+                    @case('json')
+                        <textarea id="{{ $id }}" name="{{ $name }}" rows="{{ $f['rows'] ?? 10 }}" class="field-input font-mono text-xs" spellcheck="false">{{ $val }}</textarea>@break
                     @case('lines')
                         <textarea id="{{ $id }}" name="{{ $name }}" rows="{{ $f['rows'] ?? 5 }}" class="field-input font-mono text-sm">{{ $val }}</textarea>@break
                     @case('select')

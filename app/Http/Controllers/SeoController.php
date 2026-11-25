@@ -23,8 +23,8 @@ class SeoController extends Controller
         foreach (TourType::active()->get() as $t) {
             $urls[] = [route('tours.show', $t->slug), $t->updated_at];
         }
-        foreach (Destination::active()->get() as $d) {
-            $urls[] = [route('destinations.show', $d->slug), $d->updated_at];
+        foreach (\App\Models\ContentPage::active()->where('noindex', false)->get() as $c) {
+            $urls[] = [$c->url(), $c->updated_at];
         }
         foreach (Package::published()->where('noindex', false)->get() as $p) {
             $urls[] = [route('packages.show', $p->slug), $p->updated_at];

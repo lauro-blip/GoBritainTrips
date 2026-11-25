@@ -93,6 +93,8 @@ class SiteController extends Controller
     {
         return view('pages.destinations', [
             'destinations' => Destination::active()->withCount(['packages' => fn ($q) => $q->where('is_published', true)])->get(),
+            'cities' => \App\Models\ContentPage::section('city')->get(),
+            'quizSteps' => QuizStep::forQuiz(),
             'seo' => Seo::make('Destinations: England & Wales | '.setting('brand_name'), 'Explore England and Wales with tailor-made self drive, chauffeur driven and coach tours.', [
                 'breadcrumbs' => [['name' => 'Home', 'url' => url('/')], ['name' => 'Destinations', 'url' => route('destinations.index')]],
             ]),

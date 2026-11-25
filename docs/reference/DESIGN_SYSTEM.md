@@ -15,7 +15,7 @@ Hand-crafted with Tailwind v4. **All tokens live in one place: the `@theme` bloc
 | `--color-ink` | #3C4045 | body text |
 | `--color-success` | #215339 | eyebrow dots/labels, links, ticks |
 | `--color-danger` | #B42318 | errors |
-| `--font-sans` / `--font-serif` / `--font-display` | Inter / Cormorant Garamond / Montserrat | body / headings / nav + buttons + small caps labels |
+| `--font-sans` / `--font-serif` / `--font-display` | Inter / Playfair Display / Inter (same fonts as goaustriatours.com) | body / headings / nav + buttons + small caps labels |
 | `--shadow-card`, `--breakpoint-xs` | | card shadow, small-phone breakpoint |
 
 Corners are **square** everywhere (as on the live site); `rounded-full` only for dots/icons. Headings are written in Title Case in the content.

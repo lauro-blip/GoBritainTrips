@@ -10,27 +10,27 @@
         </div>
         <div>
             <p class="mb-4 font-serif text-2xl">Explore</p>
-            <ul class="space-y-2.5 text-sm">
-                <li><a class="hover:text-highlight" href="{{ route('home') }}">Home</a></li>
-                <li><a class="hover:text-highlight" href="{{ route('destinations.index') }}">Destinations</a></li>
-                <li><a class="hover:text-highlight" href="{{ route('packages.index') }}">Packages</a></li>
-                <li><a class="hover:text-highlight" href="{{ route('about') }}">About Us</a></li>
-                <li><a class="hover:text-highlight" href="{{ route('faqs') }}">FAQs</a></li>
-                <li><a class="hover:text-highlight" href="{{ route('blog.index') }}">Travel guides</a></li>
-                <li><a class="hover:text-highlight" href="{{ route('contact') }}">Contact Us</a></li>
+            <ul class="space-y-0.5 text-sm">
+                <li><a class="inline-block py-1 hover:text-highlight" href="{{ route('home') }}">Home</a></li>
+                <li><a class="inline-block py-1 hover:text-highlight" href="{{ route('destinations.index') }}">Destinations</a></li>
+                <li><a class="inline-block py-1 hover:text-highlight" href="{{ route('packages.index') }}">Packages</a></li>
+                <li><a class="inline-block py-1 hover:text-highlight" href="{{ route('about') }}">About Us</a></li>
+                <li><a class="inline-block py-1 hover:text-highlight" href="{{ route('faqs') }}">FAQs</a></li>
+                <li><a class="inline-block py-1 hover:text-highlight" href="{{ route('blog.index') }}">Travel guides</a></li>
+                <li><a class="inline-block py-1 hover:text-highlight" href="{{ route('contact') }}">Contact Us</a></li>
             </ul>
         </div>
         <div>
             <p class="mb-4 font-serif text-2xl">Destinations</p>
-            <ul class="space-y-2.5 text-sm">
+            <ul class="space-y-0.5 text-sm">
                 @foreach(\App\Models\Destination::active()->get() as $d)
-                    <li><a class="hover:text-highlight" href="{{ route('destinations.show', $d->slug) }}">{{ $d->name }}</a></li>
+                    <li><a class="inline-block py-1 hover:text-highlight" href="{{ url('/'.$d->slug) }}">{{ $d->name }}</a></li>
                 @endforeach
             </ul>
             <p class="mb-3 mt-8 font-serif text-2xl">Tour types</p>
-            <ul class="space-y-2.5 text-sm">
+            <ul class="space-y-0.5 text-sm">
                 @foreach(\App\Models\TourType::active()->get() as $t)
-                    <li><a class="hover:text-highlight" href="{{ route('tours.show', $t->slug) }}">{{ $t->name }}</a></li>
+                    <li><a class="inline-block py-1 hover:text-highlight" href="{{ route('tours.show', $t->slug) }}">{{ $t->name }}</a></li>
                 @endforeach
             </ul>
         </div>

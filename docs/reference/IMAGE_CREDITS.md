@@ -31,3 +31,6 @@ Pexels licence: free for commercial use, attribution not required (https://www.p
 These three exist because the live site has no self drive or coach imagery. Replace them with trip photography when available.
 
 Images uploaded later through the admin are recorded only in the Media library: add them here too. The "Wales"/"England" quiz flags are simplified graphics drawn for this project.
+
+## Inner-page images (`ip-*`)
+About 145 photos for the city, signature-location, by-traveler and travel-style pages and the mega menus were copied from gobritaintrips.com (same status as the `gbt-*` images above: the source of each photo and its licence are not documented on the live site, so **confirm you hold the rights** before launch). They were converted by `php artisan images:import`.

@@ -74,7 +74,7 @@
         </div>
         <div class="grid gap-3 md:grid-cols-2">
             @foreach($destinations as $d)
-                <a href="{{ route('destinations.show', $d->slug) }}" class="group relative isolate flex min-h-[460px] flex-col justify-between overflow-hidden text-white on-dark md:min-h-[560px]">
+                <a href="{{ url('/'.$d->slug) }}" class="group relative isolate flex min-h-[460px] flex-col justify-between overflow-hidden text-white on-dark md:min-h-[560px]">
                     <x-picture :src="$d->image ?: 'img/gbt-hero.webp'" :alt="$d->image_alt ?: $d->name" sizes="(min-width:768px) 50vw, 100vw" class="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                     <div class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-dark/55 via-transparent to-brand-dark/90" aria-hidden="true"></div>
                     <div class="px-6 pt-8 text-center">
@@ -203,71 +203,11 @@
 </section>
 @endif
 
-{{-- ============ WHY CHOOSE US ============ --}}
-<section class="section bg-cream" aria-labelledby="why-title">
-    <div class="container-x">
-        <x-section-heading id="why-title" :eyebrow="$page->text('why_eyebrow', 'Our Difference')" :title="$page->text('why_title', 'Why Choose Britain Trips')" :subtitle="$page->text('why_text')" />
-        <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            @foreach($lines('why_items', 5) as [$title, $text, $icon, $stat, $label])
-                <li class="flex flex-col bg-brand-soft p-7 text-white on-dark">
-                    <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-accent"><x-icon :name="$icon ?: 'compass'" class="h-7 w-7" /></span>
-                    <h3 class="mt-6 !text-[28px] !text-white">{{ $title }}</h3>
-                    <p class="mt-3 flex-1 text-sm leading-relaxed text-white/90">{{ $text }}</p>
-                    @if($stat)<p class="mt-5 flex items-baseline gap-2 border-t border-white/20 pt-4"><span class="font-serif text-3xl text-accent">{{ $stat }}</span><span class="text-sm">{{ $label }}</span></p>@endif
-                </li>
-            @endforeach
-        </ul>
-    </div>
-</section>
+@include('partials.home-why')
 
-{{-- ============ HOW IT WORKS ============ --}}
-<section class="section" aria-labelledby="how-title">
-    <div class="container-x">
-        <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
-            <div class="max-w-2xl">
-                <p class="eyebrow">{{ $page->text('how_eyebrow', 'How It Works') }}</p>
-                <h2 id="how-title">{{ $page->text('how_title', 'Your Britain Journey Starts Here') }}</h2>
-                <p class="mt-4 text-lg text-brand">{{ $page->text('how_text') }}</p>
-            </div>
-            <a href="#quiz" class="btn btn-primary btn-lg">Plan My Journey</a>
-        </div>
-        <ol class="grid gap-10 md:grid-cols-3 md:gap-0">
-            @foreach($lines('how_items') as $i => [$title, $text])
-                <li class="md:px-8 md:first:pl-0 md:last:pr-0 {{ $i ? 'md:border-l md:border-accent/60' : '' }}">
-                    <span class="font-serif text-6xl text-accent-ink" aria-hidden="true">{{ sprintf('%02d', $i + 1) }}</span>
-                    <h3 class="mt-4">{{ $title }}</h3><p class="mt-2">{{ $text }}</p>
-                </li>
-            @endforeach
-        </ol>
-    </div>
-</section>
+@include('partials.home-how')
 
-{{-- ============ TESTIMONIALS (navy slider) ============ --}}
-@if($testimonials->isNotEmpty())
-<section class="bg-brand py-20 text-center text-white on-dark sm:py-24 cv-auto" aria-label="Traveller reviews"
-         x-data="{ i: 0, n: {{ $testimonials->count() }}, timer: null }"
-         x-init="if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => i = (i + 1) % n, 8000)" @focusin="clearInterval(timer)">
-    <div class="container-x max-w-4xl">
-        <p class="inline-flex items-center gap-3 text-sm"><x-icon name="google" class="h-5 w-5" /><span class="font-semibold">Google</span><span class="h-5 w-px bg-white/30" aria-hidden="true"></span>
-            <span class="flex text-highlight" role="img" aria-label="5 stars">@for($k = 0; $k < 5; $k++)<x-icon name="star-fill" class="h-4 w-4" />@endfor</span>
-            <span><strong>{{ setting('rating_score', '4.9/5') }}</strong> Traveler Rating</span></p>
-        <div class="relative mt-10 min-h-[17rem] sm:min-h-[14rem]" aria-live="polite">
-            @foreach($testimonials as $k => $t)
-                <figure x-show="i === {{ $k }}" @if($k) x-cloak @endif class="fade-up">
-                    <blockquote class="font-serif text-3xl italic leading-snug sm:text-4xl">&ldquo;{{ $t->quote }}&rdquo;</blockquote>
-                    <figcaption class="mt-8"><span class="font-serif text-xl font-semibold">{{ $t->name }}</span>@if($t->location)<span class="mt-1 block text-sm">{{ $t->location }}</span>@endif</figcaption>
-                </figure>
-            @endforeach
-        </div>
-        <div class="mt-6 flex justify-center gap-2" role="group" aria-label="Choose a review">
-            @foreach($testimonials as $k => $t)
-                <button type="button" class="flex h-6 w-6 items-center justify-center" @click="i = {{ $k }}; clearInterval(timer)" :aria-current="i === {{ $k }} ? 'true' : 'false'" aria-label="Review {{ $k + 1 }}">
-                    <span class="h-3 w-3 rounded-full transition" :class="i === {{ $k }} ? 'bg-accent' : 'bg-white/30'"></span></button>
-            @endforeach
-        </div>
-    </div>
-</section>
-@endif
+@include('partials.home-testimonials')
 
 {{-- ============ GALLERY ("Beyond the postcard") ============ --}}
 @if($gallery->isNotEmpty())

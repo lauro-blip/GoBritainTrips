@@ -1,0 +1,2537 @@
+[
+ {
+  "slug": "by-traveler",
+  "eyebrow": "BY TRAVELER",
+  "title": "Britain That Fits Your Journey",
+  "text": "Whether you’re travelling solo, sharing a romantic escape, or bringing the family together, find a holiday shaped around your needs and the way you want to travel.",
+  "hero_image": "img/ip-countryside-walks.webp",
+  "seo_title": "By Traveler",
+  "groups": [
+   {
+    "type": "cards",
+    "eyebrow": "FIND YOUR PERFECT FIT",
+    "heading": "A Britain Holiday Made For You",
+    "text": "From first visits to special celebrations, explore journeys suited to your travel plans, personal interests, and priorities.",
+    "cards": [
+     {
+      "title": "First-Time Visitors",
+      "blurb": "See Britain’s iconic sights and must-visit destinations with confidence.",
+      "meta": [
+       [
+        "Best for",
+        "FIRST-TIME EXPLORERS"
+       ],
+       [
+        "Travel pace",
+        "WELL-BALANCED"
+       ]
+      ],
+      "href": "by-traveler/first-time-traveler",
+      "image": "img/ip-first-time-visitor-img2.webp"
+     },
+     {
+      "title": "Couples",
+      "blurb": "Romantic escapes through charming towns and scenic countryside.",
+      "meta": [
+       [
+        "Best for",
+        "ROMANTIC GETAWAYS"
+       ],
+       [
+        "Travel pace",
+        "RELAXED"
+       ]
+      ],
+      "href": "by-traveler/couples",
+      "image": "img/ip-couples-img1.webp"
+     },
+     {
+      "title": "Families",
+      "blurb": "Memorable adventures with something special for every generation.",
+      "meta": [
+       [
+        "Best for",
+        "FAMILY"
+       ],
+       [
+        "Travel pace",
+        "FLEXIBLE"
+       ]
+      ],
+      "href": "by-traveler/families",
+      "image": "img/ip-families-img1-1-scaled.webp"
+     },
+     {
+      "title": "Solo Travelers",
+      "blurb": "Explore Britain on your own terms, with expert support behind you every step of the way.",
+      "meta": [
+       [
+        "Best for",
+        "INDEPENDENT EXPLORERS"
+       ],
+       [
+        "Travel pace",
+        "SELF-PACED"
+       ]
+      ],
+      "href": "by-traveler/solo-travelers",
+      "image": "img/ip-solo-traveler-img1.webp"
+     },
+     {
+      "title": "Women Travelers",
+      "blurb": "Confident, well-supported journeys with trusted stays and experiences curated for women.",
+      "meta": [
+       [
+        "Best for",
+        "WOMEN-ONLY JOURNEYS"
+       ],
+       [
+        "Travel pace",
+        "WELL-BALANCED"
+       ]
+      ],
+      "href": "by-traveler/women-travelers",
+      "image": "img/ip-women-travel-img2-scaled.webp"
+     },
+     {
+      "title": "Honeymooners",
+      "blurb": "Celebrate your new beginning with intimate stays and unforgettable journeys.",
+      "meta": [
+       [
+        "Best for",
+        "ROMANTIC CELEBRATIONS"
+       ],
+       [
+        "Travel pace",
+        "LEISURELY"
+       ]
+      ],
+      "href": "by-traveler/honeymooners",
+      "image": "img/ip-honeymooners-img5-scaled.webp"
+     },
+     {
+      "title": "Luxury Seekers",
+      "blurb": "Exceptional stays, private touring, and personalised service.",
+      "meta": [
+       [
+        "Best for",
+        "PREMIUM TRAVELLERS"
+       ],
+       [
+        "Travel pace",
+        "TAILORED TO YOU"
+       ]
+      ],
+      "href": "by-traveler/luxury-seekers",
+      "image": "img/ip-luxury-seekers-img1.webp"
+     }
+    ]
+   }
+  ],
+  "section": "hub"
+ },
+ {
+  "slug": "by-traveler/couples",
+  "eyebrow": "BRITAIN, MADE FOR TWO",
+  "title": "Couples",
+  "text": "Cosy country inns, candlelit dinners, coastal sunsets and quiet village lanes. Discover Britain’s most romantic places, planned around the moments you’ll share.",
+  "hero_image": "img/ip-couples-img1.webp",
+  "seo_title": "Couples",
+  "split": {
+   "eyebrow": "TIME TOGETHER, BEAUTIFULLY PLANNED",
+   "heading": "Romance Around Every Corner",
+   "text": "Explore charming villages, dramatic coastlines and elegant cities together, with handpicked stays and unhurried itineraries that leave room for the moments that matter.",
+   "bullets": [
+    "Itineraries built around the experiences you both love.",
+    "Boutique hotels, country inns and castle stays with real character.",
+    "Scenic drives, private tours and tables with a view.",
+    "Thoughtful touches for honeymoons, anniversaries and special occasions."
+   ],
+   "image": "img/ip-couples-img3.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED ROMANTIC JOURNEYS",
+   "heading": "Getaways For Two, Thoughtfully Crafted",
+   "text": "Explore carefully designed journeys pairing Britain’s most romantic destinations with characterful stays and time to simply enjoy each other’s company.",
+   "slugs": [
+    "from-stonehenge-to-st-ives-a-7-day-chauffeur-journey",
+    "9-day-wales-grand-chauffeur-adventure-castles-coastlines-mountains-celtic-heritage",
+    "8-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "9-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "england-wales-from-ancient-legends-to-coastal-country-estates",
+    "4-day-london-stonehenge-private-chauffeur-escape"
+   ]
+  },
+  "section": "traveler"
+ },
+ {
+  "slug": "by-traveler/families",
+  "eyebrow": "MEMORIES MADE TOGETHER",
+  "title": "Families",
+  "text": "Castles to explore, steam trains to ride, beaches to run along and stories at every turn. Discover Britain as a family, on a trip paced for little legs and big imaginations.",
+  "hero_image": "img/ip-families-img1-1-scaled.webp",
+  "seo_title": "Families",
+  "split": {
+   "eyebrow": "ADVENTURES FOR ALL AGES",
+   "heading": "Britain, Made For Families",
+   "text": "Explore historic castles, hands-on museums, wildlife parks and sandy beaches, with routes planned around naps, snacks and the moments everyone will talk about for years.",
+   "bullets": [
+    "Itineraries paced for children, with downtime built into every day.",
+    "Castles, steam railways, beaches and interactive museums kids love.",
+    "Family rooms, connecting rooms and self-catering cottages with space to spread out.",
+    "Transfers and connections arranged so travelling with children is easy."
+   ],
+   "image": "img/ip-families-img2-1-1-scaled.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED FAMILY JOURNEYS",
+   "heading": "Family Holidays, Thoughtfully Planned",
+   "text": "Explore well-paced journeys through Britain’s best-loved cities, countryside and coastlines, designed with every generation in mind.",
+   "slugs": [
+    "from-stonehenge-to-st-ives-a-7-day-chauffeur-journey",
+    "8-day-wales-chauffeur-adventure-medieval-castles-coastal-wonders-snowdonias-scenic-heritage",
+    "7-day-wales-chauffeur-adventure-castles-coastlines-mountains-welsh-heritage",
+    "7-day-north-wales-self-drive-adventure-castles-mountains-coastal-heritage",
+    "south-wales-castles-coastal-escape",
+    "7-day-cornwall-southwest-england-chauffeur-journey"
+   ]
+  },
+  "section": "traveler"
+ },
+ {
+  "slug": "by-traveler/first-time-traveler",
+  "eyebrow": "YOUR FIRST BRITAIN, DONE RIGHT",
+  "title": "First Time Travelers",
+  "text": "Big Ben, Stonehenge, Edinburgh Castle and the Cotswolds. See the places you’ve always dreamed of, on a well-paced route planned so you can relax and enjoy every moment.",
+  "hero_image": "img/ip-first-time-visitor-img2.webp",
+  "seo_title": "First-Time Traveler",
+  "split": {
+   "eyebrow": "START YOUR STORY HERE",
+   "heading": "The Best Of Britain, Made Simple",
+   "text": "Experience Britain’s most iconic cities, landmarks and landscapes on a trip planned around your interests, with travel, stays and timing all taken care of.",
+   "bullets": [
+    "Itineraries that cover the must-sees without rushing you.",
+    "Iconic landmarks, historic cities and classic countryside in one trip.",
+    "Rail, transfers and connections arranged so getting around is easy.",
+    "Practical tips and local insight before you go and while you’re there."
+   ],
+   "image": "img/ip-first-time-visitor-img1.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED FIRST-TIMER JOURNEYS",
+   "heading": "Britain’s Highlights, Beautifully Planned",
+   "text": "Explore well-paced journeys through Britain’s best-loved cities, famous landmarks and scenic regions, designed especially for a first visit.",
+   "slugs": [
+    "9-day-wales-grand-chauffeur-adventure-castles-coastlines-mountains-celtic-heritage",
+    "7-day-north-wales-chauffeur-adventure-castles-mountains-railways-celtic-heritage",
+    "8-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "south-wales-castles-coastal-escape",
+    "london-uncovered-royal-traditions-historic-treasures-city-experiences",
+    "4-day-london-stonehenge-private-chauffeur-escape"
+   ]
+  },
+  "section": "traveler"
+ },
+ {
+  "slug": "by-traveler/honeymooners",
+  "eyebrow": "YOUR FIRST ADVENTURE AS NEWLYWEDS",
+  "title": "Honeymooners",
+  "text": "Castle suites, candlelit dinners, misty Highland lochs and sunsets over the Cornish coast. Begin married life with a honeymoon as unforgettable as your wedding day.",
+  "hero_image": "img/ip-honeymooners-img5-scaled.webp",
+  "seo_title": "Honeymooners",
+  "split": {
+   "eyebrow": "JUST MARRIED",
+   "heading": "A Honeymoon Worth Remembering",
+   "text": "Explore Britain’s most romantic corners together, from grand country estates to secluded coastal hideaways, with every detail handled so you can simply enjoy being newlyweds.",
+   "bullets": [
+    "Bespoke itineraries built around the two of you.",
+    "Castle hotels, country house retreats and boutique hideaways with real romance.",
+    "Private dinners, spa days and scenic drives at your own pace.",
+    "Special touches on arrival to celebrate your new beginning."
+   ],
+   "image": "img/ip-honeymooners-img4-scaled.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED HONEYMOON JOURNEYS",
+   "heading": "Honeymoons, Thoughtfully Crafted",
+   "text": "Explore carefully designed journeys pairing Britain’s most romantic destinations with exceptional stays and time to celebrate together.",
+   "slugs": [
+    "from-stonehenge-to-st-ives-a-7-day-chauffeur-journey",
+    "8-day-wales-chauffeur-adventure-medieval-castles-coastal-wonders-snowdonias-scenic-heritage",
+    "9-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "7-day-north-wales-self-drive-adventure-castles-mountains-coastal-heritage",
+    "south-wales-castles-coastal-escape",
+    "8-day-london-bath-cotswolds-chauffeur-journey"
+   ]
+  },
+  "section": "traveler"
+ },
+ {
+  "slug": "by-traveler/luxury-seekers",
+  "eyebrow": "BRITAIN, EFFORTLESSLY REFINED",
+  "title": "Luxury Seekers",
+  "text": "Grand hotels, private drivers, Michelin-starred tables and experiences reserved for the few. Discover Britain’s finest, with every detail handled before you arrive.",
+  "hero_image": "img/ip-luxury-seekers-img1.webp",
+  "seo_title": "Luxury Seekers",
+  "split": {
+   "eyebrow": "THE ART OF TRAVELLING WELL",
+   "heading": "Britain’s Finest, Seamlessly Arranged",
+   "text": "Stay in landmark hotels and country estates, travel in comfort between them, and enjoy private experiences planned around your tastes and timetable.",
+   "bullets": [
+    "Bespoke itineraries built entirely around your preferences and pace.",
+    "Five-star hotels, historic estates and exclusive country retreats.",
+    "Private drivers, guides and seamless transfers throughout.",
+    "Fine dining, private tours and moments you won’t find in a guidebook."
+   ],
+   "image": "img/ip-luxury-seekers-img2.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED LUXURY JOURNEYS",
+   "heading": "Refined Journeys, Thoughtfully Crafted",
+   "text": "Explore carefully designed journeys pairing Britain’s most celebrated places with exceptional stays, private touring and unhurried comfort.",
+   "slugs": [
+    "from-stonehenge-to-st-ives-a-7-day-chauffeur-journey",
+    "8-day-wales-chauffeur-adventure-medieval-castles-coastal-wonders-snowdonias-scenic-heritage",
+    "9-day-wales-grand-chauffeur-adventure-castles-coastlines-mountains-celtic-heritage",
+    "7-day-north-wales-chauffeur-adventure-castles-mountains-railways-celtic-heritage",
+    "7-day-wales-chauffeur-adventure-castles-coastlines-mountains-welsh-heritage",
+    "8-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage"
+   ]
+  },
+  "section": "traveler"
+ },
+ {
+  "slug": "by-traveler/nature-countryside-lovers",
+  "eyebrow": "WHERE BRITAIN SLOWS DOWN",
+  "title": "Nature And Countryside Lovers",
+  "text": "Rolling hills, wild coastlines, misty lochs and quiet villages. Discover Britain’s most beautiful landscapes, with time to walk, wander and breathe it all in.",
+  "hero_image": "img/ip-nature-and-countryside-img-1.webp",
+  "seo_title": "Nature & Countryside Lovers",
+  "split": {
+   "eyebrow": "BUILT FOR THE OUTDOORS",
+   "heading": "Britain At Its Most Beautiful",
+   "text": "Explore national parks, ancient woodlands and dramatic coastlines, on journeys paced around fresh air, open views and the places that feel far from everything.",
+   "bullets": [
+    "Itineraries shaped around the landscapes you love, from moorland to coast.",
+    "National parks, scenic trails and hidden valleys beyond the usual routes.",
+    "Local guides who know the best walks, viewpoints and wildlife spots.",
+    "Countryside stays in farmhouses, cottages and lakeside retreats."
+   ],
+   "image": "img/ip-nature-and-countryside-img-3.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED COUNTRYSIDE JOURNEYS",
+   "heading": "Britain’s Landscapes, Beautifully Explored",
+   "text": "Explore thoughtfully planned journeys through rolling hills, lakeland valleys, wild coastlines and the villages that dot them.",
+   "slugs": [
+    "from-stonehenge-to-st-ives-a-7-day-chauffeur-journey",
+    "8-day-wales-chauffeur-adventure-medieval-castles-coastal-wonders-snowdonias-scenic-heritage",
+    "9-day-wales-grand-chauffeur-adventure-castles-coastlines-mountains-celtic-heritage",
+    "7-day-north-wales-chauffeur-adventure-castles-mountains-railways-celtic-heritage",
+    "7-day-wales-chauffeur-adventure-castles-coastlines-mountains-welsh-heritage",
+    "8-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage"
+   ]
+  },
+  "section": "traveler"
+ },
+ {
+  "slug": "by-traveler/seniors",
+  "eyebrow": "BRITAIN AT A GENTLER PACE",
+  "title": "Seniors",
+  "text": "Grand cathedrals, country gardens, afternoon teas and scenic rail journeys. Discover Britain in comfort, with time to linger, every detail arranged and nothing left to chance.",
+  "hero_image": "img/ip-seniors-img1-scaled.webp",
+  "seo_title": "Seniors",
+  "split": {
+   "eyebrow": "TRAVEL WELL, TRAVEL EASY",
+   "heading": "Comfort, Culture And Time To Enjoy It",
+   "text": "Explore Britain’s historic cities, stately homes and peaceful countryside on routes planned around comfort, with fewer hotel changes, shorter travel days and plenty of time to relax.",
+   "bullets": [
+    "Relaxed itineraries with fewer moves and unhurried mornings.",
+    "Stately homes, cathedrals, gardens and scenic rail journeys.",
+    "Comfortable stays with lifts, accessible rooms and good locations.",
+    "Private drivers and luggage handled, so you never have to rush."
+   ],
+   "image": "img/ip-seniors-img2-scaled.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED JOURNEYS FOR SENIORS",
+   "heading": "Britain, Comfortably Experienced",
+   "text": "Explore well-paced journeys through Britain’s best-loved cities, gardens and historic towns, designed for comfort and ease at every step.",
+   "slugs": [
+    "from-stonehenge-to-st-ives-a-7-day-chauffeur-journey",
+    "8-day-wales-chauffeur-adventure-medieval-castles-coastal-wonders-snowdonias-scenic-heritage",
+    "9-day-wales-grand-chauffeur-adventure-castles-coastlines-mountains-celtic-heritage",
+    "7-day-north-wales-chauffeur-adventure-castles-mountains-railways-celtic-heritage",
+    "7-day-wales-chauffeur-adventure-castles-coastlines-mountains-welsh-heritage",
+    "8-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage"
+   ]
+  },
+  "section": "traveler"
+ },
+ {
+  "slug": "by-traveler/solo-travelers",
+  "eyebrow": "YOUR BRITAIN, YOUR WAY",
+  "title": "Solo Travelers",
+  "text": "Go where you want, linger where you like, and travel with complete confidence. Discover Britain on your own terms, with every detail planned and support just a call away.",
+  "hero_image": "img/ip-solo-traveler-img1.webp",
+  "seo_title": "Solo Travelers",
+  "split": {
+   "eyebrow": "TRAVEL SOLO, NEVER ALONE",
+   "heading": "Freedom With Peace Of Mind",
+   "text": "Explore Britain’s cities, coastlines and countryside at your own pace, with a carefully planned route, welcoming stays and a team behind you the whole way.",
+   "bullets": [
+    "Itineraries built entirely around your interests, pace and comfort.",
+    "Easy-to-navigate routes, with transfers and rail travel arranged for you.",
+    "Friendly, central stays chosen for comfort, safety and character.",
+    "Local guides and small-group experiences when you’d like some company."
+   ],
+   "image": "img/ip-solo-traveler-img2.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED SOLO JOURNEYS",
+   "heading": "Independent Journeys, Thoughtfully Planned",
+   "text": "Explore well-paced journeys through Britain’s best-loved cities, scenic regions and",
+   "slugs": [
+    "8-day-wales-chauffeur-adventure-medieval-castles-coastal-wonders-snowdonias-scenic-heritage",
+    "9-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "7-day-north-wales-self-drive-adventure-castles-mountains-coastal-heritage",
+    "south-wales-castles-coastal-escape",
+    "london-uncovered-royal-traditions-historic-treasures-city-experiences",
+    "england-wales-from-ancient-legends-to-coastal-country-estates"
+   ]
+  },
+  "section": "traveler"
+ },
+ {
+  "slug": "by-traveler/women-travelers",
+  "eyebrow": "BRITAIN, ON YOUR TERMS",
+  "title": "Women Travelers",
+  "text": "Whether you’re travelling solo, with friends or on a girls’ getaway, explore Britain’s cities, coastlines and countryside with confidence, every detail planned and support just a call away.",
+  "hero_image": "img/ip-women-travel-img2-scaled.webp",
+  "seo_title": "Women Travelers",
+  "split": {
+   "eyebrow": "TRAVEL CONFIDENTLY",
+   "heading": "Freedom, Comfort And Peace Of Mind",
+   "text": "Discover Britain at your own pace, with thoughtfully planned routes, trusted stays and a team behind you from the moment you land until the day you fly home.",
+   "bullets": [
+    "Itineraries built entirely around your interests, pace and comfort.",
+    "Central, well-reviewed stays chosen for safety, comfort and character.",
+    "Transfers, rail and connections arranged so getting around is easy.",
+    "Small-group experiences and local guides when you’d like some company."
+   ],
+   "image": "img/ip-women-travel-img1-scaled.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED JOURNEYS FOR WOMEN",
+   "heading": "Britain, Thoughtfully Planned For You",
+   "text": "Explore well-paced journeys through Britain’s best-loved cities, scenic regions and historic towns, designed with women travellers in mind.",
+   "slugs": [
+    "7-day-north-wales-chauffeur-adventure-castles-mountains-railways-celtic-heritage",
+    "7-day-wales-chauffeur-adventure-castles-coastlines-mountains-welsh-heritage",
+    "8-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "9-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "london-uncovered-royal-traditions-historic-treasures-city-experiences",
+    "england-wales-from-ancient-legends-to-coastal-country-estates"
+   ]
+  },
+  "section": "traveler"
+ },
+ {
+  "slug": "england",
+  "eyebrow": "ENGLAND",
+  "title": "From Manor Houses To Market Towns",
+  "text": "Trace England through its stately homes, centuries-old university cities, village pubs, and windswept coastal paths, where local traditions and everyday life reveal a character all its own.",
+  "hero_image": "img/ip-travel-style-1.webp",
+  "seo_title": "England",
+  "packages": {
+   "eyebrow": "ENGLAND PACKAGES",
+   "heading": "England, Curated For You",
+   "text": "From London’s iconic landmarks to the charm of the English countryside, find a journey shaped around your interests, pace, and travel style.",
+   "slugs": [
+    "from-stonehenge-to-st-ives-a-7-day-chauffeur-journey",
+    "london-uncovered-royal-traditions-historic-treasures-city-experiences",
+    "england-wales-from-ancient-legends-to-coastal-country-estates",
+    "4-day-london-stonehenge-private-chauffeur-escape",
+    "7-day-cornwall-southwest-england-chauffeur-journey",
+    "8-day-london-bath-cotswolds-chauffeur-journey",
+    "8-day-royal-london-experience-a-private-chauffeur-city-escape",
+    "6-day-england-heritage-chauffeur-journey",
+    "8-day-kent-southeast-england-chauffeur-journey"
+   ]
+  },
+  "groups": [
+   {
+    "type": "cities",
+    "eyebrow": "ENGLAND IN FOCUS",
+    "heading": "England’s Most Beloved Cities",
+    "text": "From London’s iconic landmarks and Bath’s Georgian elegance to York’s medieval streets and Oxford’s historic colleges, discover the cities that define England’s character and charm.",
+    "cards": [
+     {
+      "title": "BIRMINGHAM",
+      "blurb": "Creative culture, industrial roots, and diverse city life.",
+      "meta": [],
+      "href": "england/birmingham",
+      "image": null
+     },
+     {
+      "title": "BRADFORD",
+      "blurb": "Textile heritage, cultural diversity, and Victorian charm.",
+      "meta": [],
+      "href": "england/bradford",
+      "image": null
+     },
+     {
+      "title": "BRISTOL",
+      "blurb": "Maritime heritage, street art, and independent spirit.",
+      "meta": [],
+      "href": "england/bristol",
+      "image": null
+     },
+     {
+      "title": "CAMBRIDGE",
+      "blurb": "Riverside beauty, grand colleges, and academic heritage.",
+      "meta": [],
+      "href": "england/cambridge",
+      "image": null
+     },
+     {
+      "title": "CANTERBURY",
+      "blurb": "Medieval streets, cathedral grandeur, and religious heritage.",
+      "meta": [],
+      "href": "england/canterbury",
+      "image": null
+     },
+     {
+      "title": "CARLISLE",
+      "blurb": "Roman history, medieval walls, and borderland charm.",
+      "meta": [],
+      "href": "england/carlisle",
+      "image": null
+     },
+     {
+      "title": "CHESTER",
+      "blurb": "Roman walls, Tudor rows, and historic charm.",
+      "meta": [],
+      "href": "england/chester",
+      "image": null
+     },
+     {
+      "title": "COVENTRY",
+      "blurb": "Medieval heritage, modern design, and cultural charm.",
+      "meta": [],
+      "href": "england/coventry",
+      "image": null
+     },
+     {
+      "title": "DURHAM",
+      "blurb": "Norman architecture, riverside views, and cathedral splendor.",
+      "meta": [],
+      "href": "england/durham",
+      "image": null
+     },
+     {
+      "title": "EXETER",
+      "blurb": "Roman roots, medieval lanes, and Devonshire charm.",
+      "meta": [],
+      "href": "england/exeter",
+      "image": null
+     },
+     {
+      "title": "GLOUCESTER",
+      "blurb": "Medieval heritage, cathedral grandeur, and riverside charm.",
+      "meta": [],
+      "href": "england/gloucester",
+      "image": null
+     },
+     {
+      "title": "LICHFIELD",
+      "blurb": "Historic streets, cathedral beauty, and timeless charm.",
+      "meta": [],
+      "href": "england/lichfield",
+      "image": null
+     },
+     {
+      "title": "LINCOLN",
+      "blurb": "Medieval heritage, cathedral grandeur, and historic charm.",
+      "meta": [],
+      "href": "england/lincoln",
+      "image": null
+     },
+     {
+      "title": "LIVERPOOL",
+      "blurb": "Maritime history, legendary music, and waterfront charm.",
+      "meta": [],
+      "href": "england/liverpool",
+      "image": null
+     },
+     {
+      "title": "LONDON",
+      "blurb": "Royal landmarks, historic streets, and world-class culture.",
+      "meta": [],
+      "href": "england/london",
+      "image": null
+     },
+     {
+      "title": "MANCHESTER",
+      "blurb": "Industrial heritage, vibrant music, and modern culture.",
+      "meta": [],
+      "href": "england/manchester",
+      "image": null
+     },
+     {
+      "title": "NEWCASTLE",
+      "blurb": "Iconic bridges, lively nightlife, and riverside heritage.",
+      "meta": [],
+      "href": "england/newcastle",
+      "image": null
+     },
+     {
+      "title": "NORWICH",
+      "blurb": "Medieval architecture, historic lanes, and independent charm.",
+      "meta": [],
+      "href": "england/norwich",
+      "image": null
+     },
+     {
+      "title": "OXFORD",
+      "blurb": "Historic colleges, academic roots, and classic charm.",
+      "meta": [],
+      "href": "england/oxford",
+      "image": null
+     },
+     {
+      "title": "PLYMOUTH",
+      "blurb": "Maritime history, coastal views, and seafaring heritage.",
+      "meta": [],
+      "href": "england/plymouth",
+      "image": null
+     },
+     {
+      "title": "PORTSMOUTH",
+      "blurb": "Naval heritage, coastal views, and maritime charm.",
+      "meta": [],
+      "href": "england/portsmouth",
+      "image": null
+     },
+     {
+      "title": "SALISBURY",
+      "blurb": "Medieval streets, cathedral beauty, and timeless charm.",
+      "meta": [],
+      "href": "england/salisbury",
+      "image": null
+     },
+     {
+      "title": "ST ALBANS",
+      "blurb": "Roman heritage, historic streets, and cathedral charm.",
+      "meta": [],
+      "href": "england/st-albans",
+      "image": null
+     },
+     {
+      "title": "TRURO",
+      "blurb": "Cornish charm, cathedral beauty, and coastal heritage.",
+      "meta": [],
+      "href": "england/truro",
+      "image": null
+     },
+     {
+      "title": "WINCHESTER",
+      "blurb": "Royal history, medieval streets, and cathedral charm.",
+      "meta": [],
+      "href": "england/winchester",
+      "image": null
+     },
+     {
+      "title": "YORK",
+      "blurb": "Medieval lanes, ancient walls, and Gothic grandeur.",
+      "meta": [],
+      "href": "england/york",
+      "image": null
+     }
+    ]
+   }
+  ],
+  "section": "hub"
+ },
+ {
+  "slug": "england/birmingham",
+  "eyebrow": "HEART OF THE WEST MIDLANDS",
+  "title": "Birmingham",
+  "text": "Explore Birmingham’s industrial heritage, vibrant culture, historic architecture, and modern city life.",
+  "hero_image": "img/ip-birmingham.webp",
+  "seo_title": "Birmingham",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "See Birmingham Your Way",
+   "text": "Explore Birmingham through thoughtfully planned journeys combining cultural landmarks, architectural highlights, local flavours, and memorable city experiences.",
+   "slugs": [
+    "the-grand-england-explorer-london-liverpool-bath"
+   ]
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/bradford",
+  "eyebrow": "YORKSHIRE'S CULTURAL CITY",
+  "title": "Bradford",
+  "text": "Explore Bradford’s rich industrial heritage, Victorian architecture, thriving arts scene, and celebrated film history in the heart of West Yorkshire.",
+  "hero_image": "img/ip-bradford.webp",
+  "seo_title": "Bradford",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Experience Bradford Your Way",
+   "text": "Discover Bradford through its historic streets, cultural landmarks, and surrounding Yorkshire landscapes.",
+   "slugs": []
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/bristol",
+  "eyebrow": "THE SPIRIT OF THE SOUTHWEST",
+  "title": "Bristol",
+  "text": "Explore Bristol’s maritime heritage, colourful streets, creative culture, and distinctive waterfront.",
+  "hero_image": "img/ip-bristol.webp",
+  "seo_title": "Bristol",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Bristol, Your Way",
+   "text": "Enjoy Bristol through historic harbours, independent neighbourhoods, striking street art, and local character.",
+   "slugs": [
+    "8-day-london-bath-cotswolds-chauffeur-journey",
+    "the-royal-london-experience-an-8-day-city-escape"
+   ]
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/cambridge",
+  "eyebrow": "A CITY OF SCHOLARS",
+  "title": "Cambridge",
+  "text": "Discover Cambridge’s historic colleges, riverside scenery, and timeless academic charm.",
+  "hero_image": "img/ip-cambridge.webp",
+  "seo_title": "Cambridge",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Timeless Academic Charm",
+   "text": "Experience elegant college architecture, peaceful river walks, and centuries of academic tradition.",
+   "slugs": [
+    "6-day-england-heritage-chauffeur-journey",
+    "the-northern-england-explorer-york-yorkshire-the-lakes",
+    "the-grand-england-explorer-london-liverpool-bath"
+   ]
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/canterbury",
+  "eyebrow": "ENGLAND’S MEDIEVAL HEART",
+  "title": "Canterbury",
+  "text": "Step into Canterbury’s medieval streets, remarkable cathedral, and rich religious history.",
+  "hero_image": "img/ip-canterbury-2.webp",
+  "seo_title": "Canterbury",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Medieval Heritage Journeys",
+   "text": "Visit historic landmarks, wander cobbled lanes, and enjoy the character of this celebrated cathedral city.",
+   "slugs": [
+    "8-day-kent-southeast-england-chauffeur-journey",
+    "castles-cliffs-countryside-kent-self-drive"
+   ]
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/carlisle",
+  "eyebrow": "BORDERLANDS & HERITAGE",
+  "title": "Carlisle",
+  "text": "Discover Carlisle’s Roman roots, medieval castle, and historic gateway to the Cumbrian countryside.",
+  "hero_image": "img/ip-carlisle.webp",
+  "seo_title": "Carlisle",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "History Beyond The Walls",
+   "text": "Combine centuries of border history with cathedral visits, castle heritage, and scenic escapes nearby.",
+   "slugs": []
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/chester",
+  "eyebrow": "ROMAN ROOTS & RIVERSIDE CHARM",
+  "title": "Chester",
+  "text": "Wander Chester’s ancient city walls, distinctive black-and-white architecture, and historic shopping galleries.",
+  "hero_image": "img/ip-chester.webp",
+  "seo_title": "Chester",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "A Journey Through Time",
+   "text": "Enjoy Roman landmarks, medieval streets, and riverside scenery in one of England’s most distinctive historic cities.",
+   "slugs": [
+    "7-day-north-wales-chauffeur-adventure-castles-mountains-railways-celtic-heritage",
+    "7-day-north-wales-self-drive-adventure-castles-mountains-coastal-heritage",
+    "6-day-england-heritage-chauffeur-journey"
+   ]
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/coventry",
+  "eyebrow": "HISTORY MEETS MODERN LIFE",
+  "title": "Coventry",
+  "text": "Explore Coventry’s remarkable cathedral, medieval heritage, and evolving creative and cultural scene.",
+  "hero_image": "img/ip-coventry.webp",
+  "seo_title": "Coventry",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Heritage & Modern Culture",
+   "text": "Discover the city’s historic landmarks, striking architecture, and stories of resilience and renewal.",
+   "slugs": [
+    "6-day-england-heritage-chauffeur-journey",
+    "the-grand-england-explorer-london-liverpool-bath"
+   ]
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/durham",
+  "eyebrow": "CATHEDRAL CITY CHARM",
+  "title": "Durham",
+  "text": "Admire Durham’s magnificent cathedral, hilltop castle, and winding riverside paths.",
+  "hero_image": "img/ip-durham.webp",
+  "seo_title": "Durham",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Cathedral & Riverside Charm",
+   "text": "Enjoy historic architecture, peaceful river views, and the enduring character of this northern university city.",
+   "slugs": []
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/exeter",
+  "eyebrow": "DEVON’S HISTORIC CAPITAL",
+  "title": "Exeter",
+  "text": "Explore Exeter’s medieval cathedral, Roman heritage, independent shops, and welcoming Devon atmosphere.",
+  "hero_image": "img/ip-exeter.webp",
+  "seo_title": "Exeter",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Historic Streets, Devon Charm",
+   "text": "Combine cathedral visits, historic streets, and local culture with easy access to Devon’s countryside and coast.",
+   "slugs": [
+    "7-day-cornwall-southwest-england-chauffeur-journey",
+    "englands-southwest-a-7-day-private-chauffeur-journey",
+    "englands-southwest-cornwall-explorer"
+   ]
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/gloucester",
+  "eyebrow": "HERITAGE BY THE SEVERN",
+  "title": "Gloucester",
+  "text": "Discover Gloucester’s grand cathedral, historic docks, and centuries of stories shaped by the River Severn.",
+  "hero_image": "img/ip-gloucester.webp",
+  "seo_title": "Gloucester",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Stories Of Old England",
+   "text": "Visit remarkable medieval architecture, explore the old docks, and enjoy the heritage of the Cotswolds’ gateway city.",
+   "slugs": [
+    "6-day-england-heritage-chauffeur-journey",
+    "the-grand-england-explorer-london-liverpool-bath"
+   ]
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/lichfield",
+  "eyebrow": "SMALL CITY, RICH HISTORY",
+  "title": "Lichfield",
+  "text": "Enjoy Lichfield’s elegant cathedral, historic streets, and relaxed character in the heart of Staffordshire.",
+  "hero_image": "img/ip-lichfield.webp",
+  "seo_title": "Lichfield",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "A Slower Pace Of Discovery",
+   "text": "Explore cathedral landmarks, traditional streets, and the literary legacy of this charming English city.",
+   "slugs": [
+    "6-day-england-heritage-chauffeur-journey",
+    "the-grand-england-explorer-london-liverpool-bath"
+   ]
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/lincoln",
+  "eyebrow": "MEDIEVAL ENGLAND REVEALED",
+  "title": "Lincoln",
+  "text": "Climb Lincoln’s historic streets to a magnificent cathedral, Norman castle, and sweeping city views.",
+  "hero_image": "img/ip-lincoln.webp",
+  "seo_title": "Lincoln",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Medieval Grandeur Awaits",
+   "text": "Experience medieval landmarks, independent boutiques, and the atmospheric lanes of Lincoln’s historic quarter.",
+   "slugs": [
+    "the-northern-england-explorer-york-yorkshire-the-lakes"
+   ]
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/liverpool",
+  "eyebrow": "MUSIC, MARITIME & CULTURE",
+  "title": "Liverpool",
+  "text": "Discover Liverpool’s waterfront heritage, legendary music scene, striking architecture, and vibrant cultural life.",
+  "hero_image": "img/ip-liverpool.webp",
+  "seo_title": "Liverpool",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Music, Culture & Maritime History",
+   "text": "Explore iconic waterfront landmarks, musical history, world-class museums, and the neighbourhoods that shape the city.",
+   "slugs": [
+    "6-day-england-heritage-chauffeur-journey",
+    "the-grand-england-explorer-london-liverpool-bath"
+   ]
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/london",
+  "eyebrow": "THE CAPITAL OF CONTRASTS",
+  "title": "London",
+  "text": "Experience London’s royal landmarks, celebrated museums, historic neighbourhoods, and ever-changing city energy.",
+  "hero_image": "img/ip-london-3.webp",
+  "seo_title": "London",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "The Capital, Your Way",
+   "text": "Shape your London stay around royal history, cultural highlights, renowned dining, and distinctive neighbourhoods.",
+   "slugs": [
+    "from-stonehenge-to-st-ives-a-7-day-chauffeur-journey",
+    "london-uncovered-royal-traditions-historic-treasures-city-experiences",
+    "england-wales-from-ancient-legends-to-coastal-country-estates",
+    "4-day-london-stonehenge-private-chauffeur-escape",
+    "7-day-cornwall-southwest-england-chauffeur-journey",
+    "8-day-london-bath-cotswolds-chauffeur-journey",
+    "8-day-royal-london-experience-a-private-chauffeur-city-escape",
+    "6-day-england-heritage-chauffeur-journey",
+    "8-day-kent-southeast-england-chauffeur-journey"
+   ]
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/manchester",
+  "eyebrow": "INDUSTRIAL ROOTS, CREATIVE ENERGY",
+  "title": "Manchester",
+  "text": "Explore Manchester’s industrial legacy, celebrated music scene, striking architecture, and contemporary culture.",
+  "hero_image": "img/ip-manchester.webp",
+  "seo_title": "Manchester",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Culture With An Edge",
+   "text": "Enjoy the city’s cultural landmarks, historic quarters, creative spaces, and renowned food and music scenes.",
+   "slugs": [
+    "7-day-north-wales-chauffeur-adventure-castles-mountains-railways-celtic-heritage",
+    "7-day-north-wales-self-drive-adventure-castles-mountains-coastal-heritage"
+   ]
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/newcastle",
+  "eyebrow": "NORTHERN CHARACTER & CULTURE",
+  "title": "Newcastle",
+  "text": "Discover Newcastle’s iconic bridges, historic streets, lively waterfront, and distinctive Geordie spirit.",
+  "hero_image": "img/ip-newcastle.webp",
+  "seo_title": "Newcastle",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Northern Spirit & Riverside Views",
+   "text": "Explore riverside landmarks, historic architecture, vibrant cultural venues, and the character of northeast England.",
+   "slugs": []
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/norwich",
+  "eyebrow": "MEDIEVAL STREETS & MARKET LIFE",
+  "title": "Norwich",
+  "text": "Wander Norwich’s medieval lanes, impressive cathedral, independent shops, and lively historic market.",
+  "hero_image": "img/ip-norwich-1.webp",
+  "seo_title": "Norwich",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Old-World Charm, Local Character",
+   "text": "Enjoy historic landmarks, local markets, independent boutiques, and the relaxed charm of East Anglia.",
+   "slugs": []
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/oxford",
+  "eyebrow": "THE CITY OF DREAMING SPIRES",
+  "title": "Oxford",
+  "text": "Admire Oxford’s historic colleges, elegant architecture, riverside paths, and enduring scholarly atmosphere.",
+  "hero_image": "img/ip-england-1.webp",
+  "seo_title": "Oxford",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Inspired By History",
+   "text": "Visit iconic university landmarks, browse historic streets, and enjoy the literary and academic heritage of Oxford.",
+   "slugs": [
+    "london-uncovered-royal-traditions-historic-treasures-city-experiences",
+    "england-wales-from-ancient-legends-to-coastal-country-estates",
+    "8-day-london-bath-cotswolds-chauffeur-journey",
+    "8-day-royal-london-experience-a-private-chauffeur-city-escape",
+    "the-royal-london-experience-an-8-day-city-escape"
+   ]
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/plymouth",
+  "eyebrow": "COASTAL HERITAGE & OCEAN VIEWS",
+  "title": "Plymouth",
+  "text": "Explore Plymouth’s maritime history, historic Barbican, and sweeping views across Plymouth Sound.",
+  "hero_image": "img/ip-plymouth.webp",
+  "seo_title": "Plymouth",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Maritime Heritage & Coastal Views",
+   "text": "Combine waterfront walks, seafaring landmarks, and coastal scenery with the flavours of Devon’s maritime city.",
+   "slugs": [
+    "from-stonehenge-to-st-ives-a-7-day-chauffeur-journey",
+    "england-wales-from-ancient-legends-to-coastal-country-estates",
+    "cornwall-the-west-country-a-5-day-self-drive"
+   ]
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/portsmouth",
+  "eyebrow": "BRITAIN’S NAVAL LEGACY",
+  "title": "Portsmouth",
+  "text": "Discover Portsmouth’s historic dockyard, celebrated naval ships, and lively waterfront along the south coast.",
+  "hero_image": "img/ip-portsmouth.webp",
+  "seo_title": "Portsmouth",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "A Legacy On The Water",
+   "text": "Explore maritime museums, historic vessels, harbour views, and the city’s enduring connection to the sea.",
+   "slugs": []
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/salisbury",
+  "eyebrow": "CATHEDRAL & COUNTRYSIDE",
+  "title": "Salisbury",
+  "text": "Admire Salisbury’s soaring cathedral, historic streets, and peaceful Wiltshire setting near Stonehenge.",
+  "hero_image": "img/ip-salisbury.webp",
+  "seo_title": "Salisbury",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Cathedral Grandeur & Countryside",
+   "text": "Enjoy cathedral heritage, traditional streets, and memorable excursions into Wiltshire’s historic landscapes.",
+   "slugs": [
+    "from-stonehenge-to-st-ives-a-7-day-chauffeur-journey",
+    "england-wales-from-ancient-legends-to-coastal-country-estates",
+    "8-day-london-bath-cotswolds-chauffeur-journey",
+    "6-day-england-heritage-chauffeur-journey",
+    "the-royal-london-experience-an-8-day-city-escape",
+    "cornwall-the-west-country-a-5-day-self-drive"
+   ]
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/st-albans",
+  "eyebrow": "ROMAN ROOTS, ENGLISH CHARM",
+  "title": "St Albans",
+  "text": "Explore St Albans’ Roman history, magnificent cathedral, traditional pubs, and charming market-town streets.",
+  "hero_image": "img/ip-st-albans.webp",
+  "seo_title": "St Albans",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Roman Roots & English Charm",
+   "text": "Trace Roman landmarks, admire historic architecture, and enjoy the welcoming atmosphere of this Hertfordshire city.",
+   "slugs": []
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/truro",
+  "eyebrow": "THE HEART OF CORNWALL",
+  "title": "Truro",
+  "text": "Enjoy Truro’s striking cathedral, independent shops, and relaxed character at the centre of Cornwall.",
+  "hero_image": "img/ip-truro.webp",
+  "seo_title": "Truro",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Your Gateway To Cornwall",
+   "text": "Explore local heritage, browse independent boutiques, and use Truro as a base for Cornwall’s coastal towns and countryside.",
+   "slugs": []
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/winchester",
+  "eyebrow": "ENGLAND’S ANCIENT CAPITAL",
+  "title": "Winchester",
+  "text": "Discover Winchester’s grand cathedral, medieval heritage, and literary connections in a city steeped in history.",
+  "hero_image": "img/ip-winchester.webp",
+  "seo_title": "Winchester",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Centuries Of English History",
+   "text": "Walk historic streets, visit remarkable landmarks, and uncover the stories behind one of England’s oldest cities.",
+   "slugs": [
+    "7-day-cornwall-southwest-england-chauffeur-journey",
+    "englands-southwest-a-7-day-private-chauffeur-journey",
+    "london-windsor-discovery-royal-landmarks-historic-sights-city-charm",
+    "englands-southwest-cornwall-explorer"
+   ]
+  },
+  "section": "city"
+ },
+ {
+  "slug": "england/york",
+  "eyebrow": "MEDIEVAL CHARM & NORTHERN HERITAGE",
+  "title": "York",
+  "text": "Wander York’s medieval lanes, admire the magnificent Minster, and follow the ancient city walls through centuries of history.",
+  "hero_image": "img/ip-york-1.webp",
+  "seo_title": "York",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Step Into Medieval England",
+   "text": "Enjoy historic streets, Gothic architecture, fascinating museums, and traditional experiences in one of England’s best-preserved historic cities.",
+   "slugs": [
+    "the-northern-england-explorer-york-yorkshire-the-lakes"
+   ]
+  },
+  "section": "city"
+ },
+ {
+  "slug": "meet-our-team",
+  "eyebrow": "OUR TEAM",
+  "title": "Meet The Team Behind Your Britain Trip",
+  "text": "Our team brings together destination knowledge, thoughtful planning, and personal service to create Britain journeys tailored to your interests, pace, and travel style.",
+  "hero_image": "img/ip-countryside-walks.webp",
+  "seo_title": "Meet Our Team",
+  "section": "hub"
+ },
+ {
+  "slug": "signature-locations",
+  "eyebrow": "SIGNATURE COLLECTIONS",
+  "title": "Britain, Rich In Stories And Wonder",
+  "text": "From royal landmarks and historic estates to storybook villages and scenic countryside, find thoughtfully curated journeys that reveal the many sides of Britain.",
+  "hero_image": "img/ip-countryside-walks.webp",
+  "seo_title": "Signature Locations",
+  "packages": {
+   "eyebrow": "BRITAIN’S SIGNATURE PLACES",
+   "heading": "England & Wales, Beyond The Familiar",
+   "text": "From storied English cities to Welsh castles and coastal villages, visit the places that reveal each region’s distinct character.",
+   "slugs": [
+    "from-stonehenge-to-st-ives-a-7-day-chauffeur-journey",
+    "8-day-wales-chauffeur-adventure-medieval-castles-coastal-wonders-snowdonias-scenic-heritage",
+    "9-day-wales-grand-chauffeur-adventure-castles-coastlines-mountains-celtic-heritage",
+    "7-day-north-wales-chauffeur-adventure-castles-mountains-railways-celtic-heritage",
+    "7-day-wales-chauffeur-adventure-castles-coastlines-mountains-welsh-heritage",
+    "8-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "9-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "7-day-north-wales-self-drive-adventure-castles-mountains-coastal-heritage",
+    "south-wales-castles-coastal-escape"
+   ]
+  },
+  "section": "hub"
+ },
+ {
+  "slug": "signature-locations/bath",
+  "eyebrow": "ROMAN ROOTS, GEORGIAN GRACE",
+  "title": "Bath",
+  "text": "An elegant spa city famous for its ancient Roman Baths, honey-coloured Georgian crescents and natural thermal springs. Stroll the streets Jane Austen knew, then soak where the Romans once bathed.",
+  "hero_image": "img/ip-bath-img1.webp",
+  "seo_title": "Bath",
+  "split": {
+   "eyebrow": "A CITY BUILT FOR PLEASURE",
+   "heading": "Two Thousand Years Of Elegance",
+   "text": "xplore Bath’s Roman heritage, grand Georgian architecture and relaxing thermal waters, each revealing a different chapter of one of England’s most beautiful cities.",
+   "bullets": [
+    "Itineraries planned around the Bath sights and experiences you love.",
+    "Iconic landmarks, from the Roman Baths to the Royal Crescent and Bath Abbey.",
+    "Local guides who bring Roman, Georgian and Austen-era Bath to life.",
+    "Easy add-ons to Stonehenge, Lacock and the southern Cotswolds."
+   ],
+   "image": "img/ip-bath-img2.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED BATH JOURNEYS",
+   "heading": "Bath, Beautifully Experienced",
+   "text": "xplore thoughtfully crafted journeys featuring Bath’s Roman heritage, elegant Georgian streets and the charming countryside nearby.",
+   "slugs": [
+    "from-stonehenge-to-st-ives-a-7-day-chauffeur-journey",
+    "england-wales-from-ancient-legends-to-coastal-country-estates",
+    "8-day-london-bath-cotswolds-chauffeur-journey",
+    "6-day-england-heritage-chauffeur-journey",
+    "the-royal-london-experience-an-8-day-city-escape",
+    "the-grand-england-explorer-london-liverpool-bath"
+   ]
+  },
+  "section": "location"
+ },
+ {
+  "slug": "signature-locations/cardiff",
+  "eyebrow": "A CAPITAL WITH CHARACTER",
+  "title": "Cardiff",
+  "text": "The vibrant capital of Wales, blending modern bay developments with the historic Cardiff Castle right in the city centre. Discover a lively city where two thousand years of history meets a buzzing waterfront.",
+  "hero_image": "img/ip-cardiff-img1-scaled.webp",
+  "seo_title": "Cardiff",
+  "split": {
+   "eyebrow": "OLD WALLS, NEW ENERGY",
+   "heading": "Where Welsh History Meets Modern Life",
+   "text": "Explore a castle with Roman roots, elegant Victorian arcades and a revitalised waterfront, each revealing a different side of Wales’ welcoming capital.",
+   "bullets": [
+    "Itineraries planned around the Cardiff sights and experiences you love.",
+    "Iconic landmarks, from Cardiff Castle to Cardiff Bay and the Principality Stadium.",
+    "Local guides who bring Welsh history, culture and language to life.",
+    "Easy add-ons to Castell Coch, St Fagans and Bannau Brycheiniog (Brecon Beacons)."
+   ],
+   "image": "img/ip-cardiff-img2-scaled.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED CARDIFF JOURNEYS",
+   "heading": "Cardiff, Beautifully Experienced",
+   "text": "Explore thoughtfully crafted journeys featuring Cardiff’s historic castle, lively waterfront and the castles and countryside of South Wales.",
+   "slugs": [
+    "8-day-wales-chauffeur-adventure-medieval-castles-coastal-wonders-snowdonias-scenic-heritage",
+    "9-day-wales-grand-chauffeur-adventure-castles-coastlines-mountains-celtic-heritage",
+    "7-day-wales-chauffeur-adventure-castles-coastlines-mountains-welsh-heritage",
+    "8-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "9-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "south-wales-castles-coastal-escape"
+   ]
+  },
+  "section": "location"
+ },
+ {
+  "slug": "signature-locations/conwy-castle",
+  "eyebrow": "A FORTRESS FIT FOR A KING",
+  "title": "Conwy Castle",
+  "text": "One of the most impressive medieval fortresses in Europe, built by Edward I, guarding a picturesque walled coastal town. Climb its towers and walk the ancient town walls above the harbour.",
+  "hero_image": "img/ip-conwy-castle-img1-1-scaled.webp",
+  "seo_title": "Conwy Castle",
+  "split": {
+   "eyebrow": "MEDIEVAL MIGHT",
+   "heading": "Seven Centuries Of Stone And Story",
+   "text": "Explore Conwy’s towering castle, its remarkably complete town walls and the cobbled streets and harbour below, each revealing a different chapter of medieval Wales.",
+   "bullets": [
+    "Itineraries planned around the castles and towns you most want to see.",
+    "Conwy Castle, the town walls and the Elizabethan townhouse of Plas Mawr.",
+    "Easy add-ons to Caernarfon, Beaumaris and Harlech, Edward I’s other great castles.",
+    "Characterful stays in historic inns, coastal hotels and country houses nearby."
+   ],
+   "image": "img/ip-conwy-castle-img1-scaled.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED CONWY JOURNEYS",
+   "heading": "Medieval Wales, Beautifully Experienced",
+   "text": "Explore thoughtfully crafted journeys pairing Conwy’s mighty castle with the coastline, gardens and mountain scenery of North Wales.",
+   "slugs": [
+    "8-day-wales-chauffeur-adventure-medieval-castles-coastal-wonders-snowdonias-scenic-heritage",
+    "7-day-north-wales-chauffeur-adventure-castles-mountains-railways-celtic-heritage",
+    "8-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "7-day-north-wales-self-drive-adventure-castles-mountains-coastal-heritage"
+   ]
+  },
+  "section": "location"
+ },
+ {
+  "slug": "signature-locations/cornwall-lands-end",
+  "eyebrow": "WHERE ENGLAND MEETS THE SEA",
+  "title": "Cornwall & Land's End",
+  "text": "The southwestern coast known for dramatic sea cliffs, golden beaches, artistic towns like St Ives and the island castle of St Michael’s Mount. Follow the coast to the very edge of England.",
+  "hero_image": "img/ip-cornwall-img2-scaled.webp",
+  "seo_title": "Cornwall & Land’s End",
+  "split": {
+   "eyebrow": "LIFE ON THE EDGE",
+   "heading": "Cliffs, Coves And Coastal Charm",
+   "text": "Explore wild headlands, sheltered harbours and sweeping sandy bays, with time for clifftop walks, fresh seafood and the creative spirit that has drawn artists here for generations.",
+   "bullets": [
+    "Itineraries planned around the coast, towns and experiences you love.",
+    "Iconic spots, from Land’s End and St Ives to St Michael’s Mount.",
+    "Hidden fishing villages, clifftop theatres and secluded coves.",
+    "Characterful stays in harbourside inns, coastal hotels and seaside cottages."
+   ],
+   "image": "img/ip-cornwall-img1-scaled.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED CORNWALL JOURNEYS",
+   "heading": "Cornwall, Beautifully Experienced",
+   "text": "Explore thoughtfully crafted journeys along Cornwall’s dramatic coastline, through its artistic towns and to its legendary landmarks.",
+   "slugs": [
+    "from-stonehenge-to-st-ives-a-7-day-chauffeur-journey",
+    "england-wales-from-ancient-legends-to-coastal-country-estates",
+    "7-day-cornwall-southwest-england-chauffeur-journey",
+    "englands-southwest-a-7-day-private-chauffeur-journey",
+    "cornwall-the-west-country-a-5-day-self-drive",
+    "englands-southwest-cornwall-explorer"
+   ]
+  },
+  "section": "location"
+ },
+ {
+  "slug": "signature-locations/england-signature-locations",
+  "eyebrow": "THE ENGLISH COLLECTION",
+  "title": "England’s Signature Locations",
+  "text": "Wander through centuries-old streets, admire grand country estates, and find character in market towns shaped by generations of English life.",
+  "hero_image": "img/ip-england-2.webp",
+  "seo_title": "England Signature Locations",
+  "groups": [
+   {
+    "type": "cards",
+    "eyebrow": "SIGNATURE LOCATIONS",
+    "heading": "England’s Most Remarkable Places",
+    "text": "From historic cities and ancient landmarks to peaceful countryside and dramatic coastlines, discover the places that capture England’s character.",
+    "cards": [
+     {
+      "title": "London",
+      "blurb": "The bustling capital, home to world-famous landmarks like Big Ben, the Tower of London, Buckingham Palace, and Westminster Abbey.",
+      "meta": [],
+      "href": "signature-locations/london",
+      "image": "img/ip-london-img1.webp"
+     },
+     {
+      "title": "The Cotswolds",
+      "blurb": "Quintessential English countryside featuring rolling green hills, honey-colored stone cottages, and charming market towns like Bourton-on-the-Water and Stow-on-the-Wold.",
+      "meta": [],
+      "href": "signature-locations/the-cotswolds",
+      "image": "img/ip-the-cotswold-img1.webp"
+     },
+     {
+      "title": "Stonehenge",
+      "blurb": "The world’s most famous prehistoric monument, set dramatically on Salisbury Plain with thousands of years of mystery.",
+      "meta": [],
+      "href": "signature-locations/stonehenge",
+      "image": "img/ip-stonehenge-img1.webp"
+     },
+     {
+      "title": "Bath",
+      "blurb": "A UNESCO World Heritage city renowned for its ancient Roman Baths and magnificent Georgian crescent architecture.",
+      "meta": [],
+      "href": "signature-locations/bath",
+      "image": "img/ip-bath-img1.webp"
+     },
+     {
+      "title": "York",
+      "blurb": "A medieval city rich in Viking and Roman history, famous for the towering York Minster cathedral and the narrow medieval street known as The Shambles.",
+      "meta": [],
+      "href": "signature-locations/york",
+      "image": "img/ip-york-img2.webp"
+     },
+     {
+      "title": "Oxford",
+      "blurb": "Known as the “City of Dreaming Spires,” famous for its prestigious, centuries-old university colleges and stunning historic architecture.",
+      "meta": [],
+      "href": "signature-locations/oxford",
+      "image": "img/ip-oxford-img2.webp"
+     },
+     {
+      "title": "The Lake District",
+      "blurb": "England’s premier national park, offering breathtaking lakes, rugged mountain fells, and deep literary connections to William Wordsworth and Beatrix Potter.",
+      "meta": [],
+      "href": "signature-locations/the-lake-district",
+      "image": "img/ip-lake-district-img1-scaled.webp"
+     },
+     {
+      "title": "Cornwall & Land's End",
+      "blurb": "The southwestern coast known for dramatic sea cliffs, golden beaches, artistic towns like St Ives, and the island castle of St Michael’s Mount.",
+      "meta": [],
+      "href": "signature-locations/cornwall-lands-end",
+      "image": "img/ip-cornwall-img2-scaled.webp"
+     },
+     {
+      "title": "Stratford-Upon-Avon",
+      "blurb": "The historic market town and birthplace of William Shakespeare, filled with half-timbered Tudor buildings and riverside views.",
+      "meta": [],
+      "href": "signature-locations/stratford-upon-avon",
+      "image": "img/ip-stratford-img2-scaled.webp"
+     },
+     {
+      "title": "Hadrian's Wall",
+      "blurb": "The ancient Roman stone barrier stretching across northern England, marking the historic northern frontier of the Roman Empire.",
+      "meta": [],
+      "href": "signature-locations/hadrians-wall",
+      "image": "img/ip-hadrian-img2-scaled.webp"
+     }
+    ]
+   }
+  ],
+  "section": "location"
+ },
+ {
+  "slug": "signature-locations/eryri-snowdonia-national-park",
+  "eyebrow": "WALES AT ITS WILDEST",
+  "title": "Eryri (Snowdonia National Park)",
+  "text": "Home to Wales’ highest peak, Yr Wyddfa (Mount Snowdon), dramatic mountain passes, pristine lakes and rich Welsh culture. Discover a landscape steeped in legend, language and breathtaking views.",
+  "hero_image": "img/ip-eryri-img2-scaled.webp",
+  "seo_title": "Eryri (Snowdonia National Park)",
+  "split": {
+   "eyebrow": "MOUNTAINS, MYTHS AND CULTURE",
+   "heading": "Where Wales Reaches The Sky",
+   "text": "Explore soaring peaks, glacial valleys and slate-stone villages, with time for mountain walks, heritage railways and the warm welcome of a region where Welsh is still spoken every day.",
+   "bullets": [
+    "Itineraries planned around the peaks, lakes and villages you love.",
+    "Iconic spots, from Yr Wyddfa and Llanberis Pass to Betws-y-Coed.",
+    "Heritage railways, slate-mining history and nearby medieval castles.",
+    "Characterful stays in mountain inns, country houses and village retreats."
+   ],
+   "image": "img/ip-eryri-img1-scaled.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED ERYRI JOURNEYS",
+   "heading": "Eryri, Beautifully Experienced",
+   "text": "Explore thoughtfully crafted journeys through mountain passes, lakeside valleys and the castles and villages of North Wales.",
+   "slugs": [
+    "8-day-wales-chauffeur-adventure-medieval-castles-coastal-wonders-snowdonias-scenic-heritage",
+    "9-day-wales-grand-chauffeur-adventure-castles-coastlines-mountains-celtic-heritage",
+    "7-day-north-wales-chauffeur-adventure-castles-mountains-railways-celtic-heritage",
+    "8-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "9-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "7-day-north-wales-self-drive-adventure-castles-mountains-coastal-heritage"
+   ]
+  },
+  "section": "location"
+ },
+ {
+  "slug": "signature-locations/hadrians-wall",
+  "eyebrow": "THE EDGE OF AN EMPIRE",
+  "title": "Hadrian’s Wall",
+  "text": "The ancient Roman stone barrier stretching across northern England, marking the historic northern frontier of the Roman Empire. Walk where legionaries once stood guard, nearly two thousand years ago.",
+  "hero_image": "img/ip-hadrian-img2-scaled.webp",
+  "seo_title": "Hadrian’s Wall",
+  "split": {
+   "eyebrow": "ROME’S NORTHERN FRONTIER",
+   "heading": "Nearly Two Thousand Years Of History",
+   "text": "Explore ruined forts, ancient milecastles and windswept ridges along the wall, each revealing how soldiers lived and worked at the farthest edge of the Roman world.",
+   "bullets": [
+    "Itineraries planned around the forts, walks and stories you love.",
+    "Iconic sites, from Housesteads and Vindolanda to Chesters and Birdoswald.",
+    "Expert guides who bring Roman Britain and frontier life to life.",
+    "Characterful stays in country inns and historic market towns like Hexham."
+   ],
+   "image": "img/ip-hadrian-img1-scaled.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED HADRIAN’S WALL JOURNEYS",
+   "heading": "Roman Britain, Beautifully Experienced",
+   "text": "Explore thoughtfully crafted journeys along Hadrian’s Wall, through its ancient forts and the dramatic Northumberland landscape around them.",
+   "slugs": []
+  },
+  "section": "location"
+ },
+ {
+  "slug": "signature-locations/london",
+  "eyebrow": "THE CAPITAL, UP CLOSE",
+  "title": "London",
+  "text": "The bustling capital, home to world-famous landmarks like Big Ben, the Tower of London, Buckingham Palace and Westminster Abbey. Discover centuries of royal history alongside a city that never stands still.",
+  "hero_image": "img/ip-london-img1.webp",
+  "seo_title": "London",
+  "split": {
+   "eyebrow": "A CITY LIKE NO OTHER",
+   "heading": "Royal Heritage, Modern Energy",
+   "text": "Explore London’s palaces, museums, markets and riverside streets, each revealing a different side of a city that has shaped history for nearly two thousand years.",
+   "bullets": [
+    "Itineraries planned around the London sights and neighbourhoods you love.",
+    "Local guides who bring royal, historic and everyday London to life.",
+    "Characterful stays in central, well-connected parts of the city."
+   ],
+   "image": "img/ip-london-img2.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED LONDON JOURNEYS",
+   "heading": "London, Beautifully Experienced",
+   "text": "Explore thoughtfully crafted journeys featuring London’s royal landmarks, world-class museums, theatres and easy day trips beyond the city.",
+   "slugs": [
+    "from-stonehenge-to-st-ives-a-7-day-chauffeur-journey",
+    "london-uncovered-royal-traditions-historic-treasures-city-experiences",
+    "england-wales-from-ancient-legends-to-coastal-country-estates",
+    "4-day-london-stonehenge-private-chauffeur-escape",
+    "7-day-cornwall-southwest-england-chauffeur-journey",
+    "8-day-london-bath-cotswolds-chauffeur-journey"
+   ]
+  },
+  "section": "location"
+ },
+ {
+  "slug": "signature-locations/oxford",
+  "eyebrow": "THE CITY OF DREAMING SPIRES",
+  "title": "Oxford",
+  "text": "Famous for its prestigious, centuries-old university colleges and stunning historic architecture. Wander quiet quads, grand libraries and cobbled lanes where scholars have walked for more than nine hundred years.",
+  "hero_image": "img/ip-oxford-img2.webp",
+  "seo_title": "Oxford",
+  "split": {
+   "eyebrow": "A LEGACY OF LEARNING",
+   "heading": "Where History And Scholarship Meet",
+   "text": "Explore Oxford’s historic colleges, celebrated libraries and riverside meadows, each revealing a different chapter of one of the world’s oldest university cities.",
+   "bullets": [
+    "Carefully planned heritage journeys suited to your interests.",
+    "Iconic castles, stately homes, and historic landmarks across Britain.",
+    "Local expertise that brings centuries of history to life.",
+    "Distinctive stays and memorable moments rooted in Britain's heritage."
+   ],
+   "image": "img/ip-oxford-img1.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED OXFORD JOURNEYS",
+   "heading": "Oxford, Beautifully Experienced",
+   "text": "Explore thoughtfully crafted journeys featuring Oxford’s historic colleges, world-class museums and the elegant countryside that surrounds the city.",
+   "slugs": [
+    "london-uncovered-royal-traditions-historic-treasures-city-experiences",
+    "england-wales-from-ancient-legends-to-coastal-country-estates",
+    "8-day-london-bath-cotswolds-chauffeur-journey",
+    "8-day-royal-london-experience-a-private-chauffeur-city-escape",
+    "the-royal-london-experience-an-8-day-city-escape"
+   ]
+  },
+  "section": "location"
+ },
+ {
+  "slug": "signature-locations/pembrokeshire-coast",
+  "eyebrow": "WHERE WALES MEETS THE WAVES",
+  "title": "Pembrokeshire Coast",
+  "text": "Britain’s only coastal national park, featuring dramatic cliffs, hidden coves, offshore wildlife havens and colourful harbour towns like Tenby. Discover a coastline as wild as it is welcoming.",
+  "hero_image": "img/ip-pembrokeshire-img2-scaled.webp",
+  "seo_title": "Pembrokeshire Coast",
+  "split": {
+   "eyebrow": "LIFE ON THE WELSH COAST",
+   "heading": "Cliffs, Coves And Island Wildlife",
+   "text": "Explore sweeping beaches, rugged headlands and sheltered harbours, with time for clifftop walks, boat trips to wildlife islands and fresh seafood by the water.",
+   "bullets": [
+    "Itineraries planned around the beaches, walks and towns you love.",
+    "Iconic spots, from Tenby and Barafundle Bay to the tiny city of St Davids.",
+    "Boat trips to see puffins, seals and dolphins around the offshore islands.",
+    "Characterful stays in harbourside inns, coastal hotels and seaside cottages."
+   ],
+   "image": "img/ip-pembrokeshire-img1-scaled.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED PEMBROKESHIRE JOURNEYS",
+   "heading": "Pembrokeshire, Beautifully Experienced",
+   "text": "Explore thoughtfully crafted journeys along Pembrokeshire’s dramatic coastline, through its harbour towns and out to its wildlife-rich islands.",
+   "slugs": [
+    "8-day-wales-chauffeur-adventure-medieval-castles-coastal-wonders-snowdonias-scenic-heritage",
+    "9-day-wales-grand-chauffeur-adventure-castles-coastlines-mountains-celtic-heritage",
+    "7-day-wales-chauffeur-adventure-castles-coastlines-mountains-welsh-heritage",
+    "8-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "9-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "south-wales-castles-coastal-escape"
+   ]
+  },
+  "section": "location"
+ },
+ {
+  "slug": "signature-locations/portmeirion",
+  "eyebrow": "A TOUCH OF ITALY IN WALES",
+  "title": "Portmeirion",
+  "text": "An enchanting, Italianate-style coastal village nestled in North Wales, famous for its colourful Mediterranean architecture, lush gardens and unique charm. Wander a dreamlike village unlike anywhere else in Britain.",
+  "hero_image": "img/ip-portmeirion-img1-scaled.webp",
+  "seo_title": "Portmeirion",
+  "split": {
+   "eyebrow": "A VILLAGE LIKE NO OTHER",
+   "heading": "One Man’s Vision, Beautifully Realised",
+   "text": "Explore the pastel piazzas, hidden gardens and estuary views of the village architect Sir Clough Williams-Ellis spent fifty years creating, then discover the castles and mountains of North Wales nearby.",
+   "bullets": [
+    "Itineraries planned around the village and the North Wales sights you love.",
+    "Colourful piazzas, woodland gardens and sweeping estuary views.",
+    "Easy add-ons to Harlech Castle, the Ffestiniog Railway and Eryri.",
+    "Characterful stays in the village itself or in nearby coastal towns."
+   ],
+   "image": "img/ip-portmeirion-img2-scaled.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED PORTMEIRION JOURNEYS",
+   "heading": "Portmeirion, Beautifully Experienced",
+   "text": "Explore thoughtfully crafted journeys pairing Portmeirion’s Mediterranean charm with the castles, railways and mountain scenery of North Wales.",
+   "slugs": [
+    "8-day-wales-chauffeur-adventure-medieval-castles-coastal-wonders-snowdonias-scenic-heritage",
+    "9-day-wales-grand-chauffeur-adventure-castles-coastlines-mountains-celtic-heritage",
+    "7-day-north-wales-chauffeur-adventure-castles-mountains-railways-celtic-heritage",
+    "8-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "9-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "7-day-north-wales-self-drive-adventure-castles-mountains-coastal-heritage"
+   ]
+  },
+  "section": "location"
+ },
+ {
+  "slug": "signature-locations/stonehenge",
+  "eyebrow": "MYSTERIES WRITTEN IN STONE",
+  "title": "Stonehenge",
+  "text": "The world’s most famous prehistoric monument, set dramatically on Salisbury Plain with thousands of years of mystery. Stand before the great stones and wonder at the people who raised them.",
+  "hero_image": "img/ip-stonehenge-img1.webp",
+  "seo_title": "Stonehenge",
+  "split": {
+   "eyebrow": "ANCIENT WONDERS AWAIT",
+   "heading": "Five Thousand Years Of Mystery",
+   "text": "Explore Stonehenge and the ancient landscape around it, from burial mounds and processional routes to neighbouring stone circles, each adding a piece to one of history’s greatest puzzles.",
+   "bullets": [
+    "Itineraries planned around the ancient sites that fascinate you most.",
+    "Stonehenge, Avebury, Old Sarum and Salisbury’s medieval cathedral.",
+    "Expert guides who bring prehistoric Britain and its legends to life.",
+    "Characterful stays in nearby country inns and historic towns."
+   ],
+   "image": "img/ip-stonehenge-img2.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED STONEHENGE JOURNEYS",
+   "heading": "Ancient Britain, Beautifully Experienced",
+   "text": "Explore thoughtfully crafted journeys pairing Stonehenge with Salisbury Plain’s ancient landscape and the historic towns nearby.",
+   "slugs": [
+    "from-stonehenge-to-st-ives-a-7-day-chauffeur-journey",
+    "london-uncovered-royal-traditions-historic-treasures-city-experiences",
+    "england-wales-from-ancient-legends-to-coastal-country-estates",
+    "4-day-london-stonehenge-private-chauffeur-escape",
+    "7-day-cornwall-southwest-england-chauffeur-journey",
+    "8-day-london-bath-cotswolds-chauffeur-journey"
+   ]
+  },
+  "section": "location"
+ },
+ {
+  "slug": "signature-locations/stratford-upon-avon",
+  "eyebrow": "WHERE SHAKESPEARE’S STORY BEGAN",
+  "title": "Stratford-Upon-Avon",
+  "text": "The historic market town and birthplace of William Shakespeare, filled with half-timbered Tudor buildings and riverside views. Walk the streets that shaped the world’s most famous playwright.",
+  "hero_image": "img/ip-stratford-img2-scaled.webp",
+  "seo_title": "Stratford-upon-Avon",
+  "split": {
+   "eyebrow": "A LITERARY LEGACY",
+   "heading": "Shakespeare’s Town, Brought To Life",
+   "text": "Explore the family homes, Tudor streets and riverside gardens of Shakespeare’s hometown, each revealing a different chapter of his life and the world he wrote about.",
+   "bullets": [
+    "Itineraries planned around the Shakespeare sites and experiences you love.",
+    "Iconic landmarks, from his Birthplace to Anne Hathaway’s Cottage and Holy Trinity Church.",
+    "Evening performances with the Royal Shakespeare Company.",
+    "Easy add-ons to Warwick Castle, Kenilworth and the northern Cotswolds."
+   ],
+   "image": "img/ip-stratford-img1-scaled.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED STRATFORD JOURNEYS",
+   "heading": "Stratford, Beautifully Experienced",
+   "text": "Explore thoughtfully crafted journeys featuring Shakespeare’s family homes, world-class theatre and the historic towns and castles nearby.",
+   "slugs": [
+    "8-day-london-bath-cotswolds-chauffeur-journey",
+    "6-day-england-heritage-chauffeur-journey",
+    "the-northern-england-explorer-york-yorkshire-the-lakes",
+    "the-royal-london-experience-an-8-day-city-escape",
+    "the-grand-england-explorer-london-liverpool-bath"
+   ]
+  },
+  "section": "location"
+ },
+ {
+  "slug": "signature-locations/the-cotswolds",
+  "eyebrow": "ENGLAND’S COUNTRYSIDE, PERFECTED",
+  "title": "The Cotswolds",
+  "text": "Quintessential English countryside, with rolling green hills, honey-coloured stone cottages and charming market towns like Bourton-on-the-Water and Stow-on-the-Wold. Slow down and step into a storybook.",
+  "hero_image": "img/ip-the-cotswold-img1.webp",
+  "seo_title": "The Cotswolds",
+  "split": {
+   "eyebrow": "VILLAGE LIFE AT ITS FINEST",
+   "heading": "Where Time Moves A Little Slower",
+   "text": "Wander between golden-stone villages, riverside lanes and centuries-old market squares, with time for country walks, antique shops and long lunches in traditional inns.",
+   "bullets": [
+    "Itineraries planned around the villages and experiences you love.",
+    "Picture-perfect towns, from Bourton-on-the-Water to Stow-on-the-Wold.",
+    "Local guides who know the quiet lanes and hidden corners.",
+    "Characterful stays in country inns, manor houses and stone cottages."
+   ],
+   "image": "img/ip-the-cotswold-img2.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED COTSWOLDS JOURNEYS",
+   "heading": "The Cotswolds, Beautifully Experienced",
+   "text": "Explore thoughtfully crafted journeys through rolling hills, historic market towns and some of England’s most charming villages.",
+   "slugs": [
+    "from-stonehenge-to-st-ives-a-7-day-chauffeur-journey",
+    "england-wales-from-ancient-legends-to-coastal-country-estates",
+    "8-day-london-bath-cotswolds-chauffeur-journey",
+    "6-day-england-heritage-chauffeur-journey",
+    "the-royal-london-experience-an-8-day-city-escape",
+    "the-grand-england-explorer-london-liverpool-bath"
+   ]
+  },
+  "section": "location"
+ },
+ {
+  "slug": "signature-locations/the-lake-district",
+  "eyebrow": "LAKES, FELLS AND POETRY",
+  "title": "The Lake District",
+  "text": "England’s premier national park, offering breathtaking lakes, rugged mountain fells and deep literary connections to William Wordsworth and Beatrix Potter. Find the views that inspired them.",
+  "hero_image": "img/ip-lake-district-img1-scaled.webp",
+  "seo_title": "The Lake District",
+  "split": {
+   "eyebrow": "WHERE LANDSCAPE INSPIRES",
+   "heading": "England’s Most Beautiful Corner",
+   "text": "Explore shimmering lakes, dramatic fells and slate-stone villages, with time for lakeside walks, scenic cruises and visits to the homes of the region’s most famous writers.",
+   "bullets": [
+    "Itineraries planned around the lakes, walks and villages you love.",
+    "Iconic spots, from Windermere and Grasmere to Derwentwater and Ullswater.",
+    "Literary visits to Wordsworth’s Dove Cottage and Beatrix Potter’s Hill Top.",
+    "Characterful stays in lakeside hotels, country inns and fellside cottages."
+   ],
+   "image": "img/ip-lake-district-img2-scaled.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED LAKE DISTRICT JOURNEYS",
+   "heading": "The Lakes, Beautifully Experienced",
+   "text": "Explore thoughtfully crafted journeys through lakeland valleys, mountain passes and the villages that inspired generations of writers and artists.",
+   "slugs": [
+    "the-northern-england-explorer-york-yorkshire-the-lakes"
+   ]
+  },
+  "section": "location"
+ },
+ {
+  "slug": "signature-locations/wales-signature-locations",
+  "eyebrow": "THE WELSH COLLECTION",
+  "title": "Wales’ Signature Locations",
+  "text": "Wander through fortress towns, browse independent market streets, and take in the dramatic scenery that gives Wales its unmistakable character.",
+  "hero_image": "img/ip-wales-2.webp",
+  "seo_title": "Wales Signature Locations",
+  "groups": [
+   {
+    "type": "cards",
+    "eyebrow": "SIGNATURE LOCATIONS",
+    "heading": "Wales, Shaped By Nature & History",
+    "text": "From rugged mountain landscapes and medieval castles to coastal villages and historic towns, discover the places that make Wales distinctive.",
+    "cards": [
+     {
+      "title": "Eryri (Snowdonia National Park)",
+      "blurb": "Home to Wales’ highest peak (Yr Wyddfa / Mount Snowdon), dramatic mountain passes, pristine lakes, and rich Welsh culture.",
+      "meta": [],
+      "href": "signature-locations/eryri-snowdonia-national-park",
+      "image": "img/ip-eryri-img2-scaled.webp"
+     },
+     {
+      "title": "Conwy Castle",
+      "blurb": "One of the most impressive medieval fortresses in Europe, built by Edward I, guarding a picturesque walled coastal town.",
+      "meta": [],
+      "href": "signature-locations/conwy-castle",
+      "image": "img/ip-conwy-castle-img1-1-scaled.webp"
+     },
+     {
+      "title": "Pembrokeshire Coast",
+      "blurb": "Britain’s only coastal national park, featuring dramatic cliffs, hidden coves, offshore wildlife havens, and colorful harbor towns like Tenby.",
+      "meta": [],
+      "href": "signature-locations/pembrokeshire-coast",
+      "image": "img/ip-pembrokeshire-img2-scaled.webp"
+     },
+     {
+      "title": "Cardiff",
+      "blurb": "The vibrant capital of Wales, blending modern bay developments with the historic Cardiff Castle right in the city center.",
+      "meta": [],
+      "href": "signature-locations/cardiff",
+      "image": "img/ip-cardiff-img1-scaled.webp"
+     },
+     {
+      "title": "Portmeirion",
+      "blurb": "An enchanting, Italianate-style coastal village nestled in North Wales, famous for its colorful Mediterranean architecture, lush gardens, and unique charm.",
+      "meta": [],
+      "href": "signature-locations/portmeirion",
+      "image": "img/ip-portmeirion-img1-scaled.webp"
+     }
+    ]
+   }
+  ],
+  "section": "location"
+ },
+ {
+  "slug": "signature-locations/york",
+  "eyebrow": "TWO THOUSAND YEARS WITHIN THE WALLS",
+  "title": "York",
+  "text": "A medieval city rich in Viking and Roman history, famous for the towering York Minster cathedral and the narrow medieval street known as The Shambles. Walk the ancient walls and uncover centuries of stories.",
+  "hero_image": "img/ip-york-img2.webp",
+  "seo_title": "York",
+  "split": {
+   "eyebrow": "LAYERS OF HISTORY",
+   "heading": "Romans, Vikings And Medieval Wonders",
+   "text": "Explore York’s soaring cathedral, timber-framed streets and ancient city walls, each revealing a different chapter of one of England’s most historic cities.",
+   "bullets": [
+    "Itineraries planned around the York sights and stories you love.",
+    "Iconic landmarks, from York Minster to The Shambles and the city walls.",
+    "Local guides who bring Roman, Viking and medieval York to life.",
+    "Easy add-ons to Castle Howard, the North York Moors and Whitby."
+   ],
+   "image": "img/ip-york-img1-scaled.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED YORK JOURNEYS",
+   "heading": "York, Beautifully Experienced",
+   "text": "Explore thoughtfully crafted journeys featuring York’s medieval streets, Viking heritage and the dramatic Yorkshire countryside beyond.",
+   "slugs": [
+    "the-northern-england-explorer-york-yorkshire-the-lakes"
+   ]
+  },
+  "section": "location"
+ },
+ {
+  "slug": "travel-styles",
+  "eyebrow": "TRAVEL STYLES",
+  "title": "Britain, Your Way Of Seeing It",
+  "text": "From leisurely rail journeys to countryside adventures, find a travel style that matches your interests, pace, and idea of the perfect holiday.",
+  "hero_image": "img/ip-travel-style.webp",
+  "seo_title": "Travel Styles",
+  "groups": [
+   {
+    "type": "cards",
+    "eyebrow": "FIND YOUR TRAVEL STYLE",
+    "heading": "A Journey That Feels Like You",
+    "text": "Choose how you want to experience Britain, with travel options shaped around your passions, preferences, and pace.",
+    "cards": [
+     {
+      "title": "Couples",
+      "blurb": "Share romantic escapes, intimate dining, and scenic stays made for two.",
+      "meta": [
+       [
+        "Best for",
+        "ROMANTIC GETAWAYS"
+       ],
+       [
+        "Travel pace",
+        "LEISURELY AND INTIMATE"
+       ]
+      ],
+      "href": "travel-styles/couples",
+      "image": "img/ip-couples-img1.webp"
+     },
+     {
+      "title": "First-Time Visitors",
+      "blurb": "See Britain’s renowned landmarks, celebrated cities, and essential highlights.",
+      "meta": [
+       [
+        "Best for",
+        "CLASSIC SIGHTSEEING"
+       ],
+       [
+        "Travel pace",
+        "BALANCED DISCOVERY"
+       ]
+      ],
+      "href": "travel-styles/first-time-visitors",
+      "image": "img/ip-first-time-visitor-img2.webp"
+     },
+     {
+      "title": "History Buffs",
+      "blurb": "Step into medieval fortresses, historic estates, and places shaped by centuries of change.",
+      "meta": [
+       [
+        "Best for",
+        "HERITAGE AND ARCHITECTURE"
+       ],
+       [
+        "Travel pace",
+        "CURIOUS EXPLORATION"
+       ]
+      ],
+      "href": "travel-styles/history-buffs",
+      "image": "img/ip-history-buff-img1.webp"
+     },
+     {
+      "title": "Nature & Countryside Lovers",
+      "blurb": "Follow country lanes, open hillsides, and quiet villages far from the city bustle.",
+      "meta": [
+       [
+        "Best for",
+        "RURAL SCENERY AND OUTDOOR ESCAPES"
+       ],
+       [
+        "Travel pace",
+        "SLOW AND SCENIC"
+       ]
+      ],
+      "href": "travel-styles/nature-countryside-lovers",
+      "image": "img/ip-nature-and-countryside-img-1.webp"
+     },
+     {
+      "title": "Luxury Seekers",
+      "blurb": "Enjoy exceptional stays, private experiences, and thoughtful details throughout your journey.",
+      "meta": [
+       [
+        "Best for",
+        "PREMIUM COMFORT"
+       ],
+       [
+        "Travel pace",
+        "UNHURRIED INDULGENCE"
+       ]
+      ],
+      "href": "travel-styles/luxury-seekers",
+      "image": "img/ip-luxury-seekers-img1.webp"
+     },
+     {
+      "title": "Solo Travelers",
+      "blurb": "Travel independently, meet locals, and wander at your own pace.",
+      "meta": [
+       [
+        "Best for",
+        "INDEPENDENT ADVENTURES"
+       ],
+       [
+        "Travel pace",
+        "FLEXIBLE AND PERSONAL"
+       ]
+      ],
+      "href": "travel-styles/solo-travelers",
+      "image": "img/ip-solo-traveler-img1.webp"
+     }
+    ]
+   }
+  ],
+  "section": "hub"
+ },
+ {
+  "slug": "travel-styles/couples",
+  "eyebrow": "BRITAIN, MADE FOR TWO",
+  "title": "Couples",
+  "text": "Cosy country inns, candlelit dinners, coastal sunsets and quiet village lanes. Discover Britain’s most romantic places, planned around the moments you’ll share.",
+  "hero_image": "img/ip-couples-img1.webp",
+  "seo_title": "Couples",
+  "split": {
+   "eyebrow": "TIME TOGETHER, BEAUTIFULLY PLANNED",
+   "heading": "Romance Around Every Corner",
+   "text": "Explore charming villages, dramatic coastlines and elegant cities together, with handpicked stays and unhurried itineraries that leave room for the moments that matter.",
+   "bullets": [
+    "Itineraries built around the experiences you both love.",
+    "Boutique hotels, country inns and castle stays with real character.",
+    "Scenic drives, private tours and tables with a view.",
+    "Thoughtful touches for honeymoons, anniversaries and special occasions."
+   ],
+   "image": "img/ip-couples-img3.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED ROMANTIC JOURNEYS",
+   "heading": "Getaways For Two, Thoughtfully Crafted",
+   "text": "Explore carefully designed journeys pairing Britain’s most romantic destinations with characterful stays and time to simply enjoy each other’s company.",
+   "slugs": [
+    "from-stonehenge-to-st-ives-a-7-day-chauffeur-journey",
+    "8-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "9-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "south-wales-castles-coastal-escape",
+    "8-day-royal-london-experience-a-private-chauffeur-city-escape",
+    "8-day-kent-southeast-england-chauffeur-journey"
+   ]
+  },
+  "section": "style"
+ },
+ {
+  "slug": "travel-styles/first-time-visitors",
+  "eyebrow": "YOUR FIRST BRITAIN, DONE RIGHT",
+  "title": "First-Time Visitors",
+  "text": "Big Ben, Stonehenge, Edinburgh Castle and the Cotswolds. See the places you’ve always dreamed of, on a well-paced route planned so you can relax and enjoy every moment.",
+  "hero_image": "img/ip-first-time-visitor-img2.webp",
+  "seo_title": "First-Time Visitors",
+  "split": {
+   "eyebrow": "START YOUR STORY HERE",
+   "heading": "The Best Of Britain, Made Simple",
+   "text": "Experience Britain’s most iconic cities, landmarks and landscapes on a trip planned around your interests, with travel, stays and timing all taken care of.",
+   "bullets": [
+    "Itineraries that cover the must-sees without rushing you.",
+    "Iconic landmarks, historic cities and classic countryside in one trip.",
+    "Rail, transfers and connections arranged so getting around is easy.",
+    "Practical tips and local insight before you go and while you’re there."
+   ],
+   "image": "img/ip-first-time-visitor-img1.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED FIRST-TIMER JOURNEYS",
+   "heading": "Britain’s Highlights, Beautifully Planned",
+   "text": "Explore well-paced journeys through Britain’s best-loved cities, famous landmarks and scenic regions, designed especially for a first visit.",
+   "slugs": [
+    "7-day-north-wales-self-drive-adventure-castles-mountains-coastal-heritage",
+    "london-uncovered-royal-traditions-historic-treasures-city-experiences",
+    "4-day-london-stonehenge-private-chauffeur-escape",
+    "8-day-london-bath-cotswolds-chauffeur-journey",
+    "8-day-royal-london-experience-a-private-chauffeur-city-escape",
+    "6-day-england-heritage-chauffeur-journey"
+   ]
+  },
+  "section": "style"
+ },
+ {
+  "slug": "travel-styles/history-buffs",
+  "eyebrow": "CASTLES & HERITAGE",
+  "title": "History Buffs",
+  "text": "For travellers who want more than a photo stop. Roman forts, medieval battlefields, Tudor palaces and wartime bunkers, explored with guides who know the story behind every stone.",
+  "hero_image": "img/ip-history-buff-img1.webp",
+  "seo_title": "History Buffs",
+  "split": {
+   "eyebrow": "BUILT FOR THE CURIOUS",
+   "heading": "Two Thousand Years, One Journey",
+   "text": "Trace Britain’s story from the Roman frontier to the Blitz, with expert guides, deeper access and itineraries built around the eras that fascinate you most.",
+   "bullets": [
+    "Itineraries shaped around your favourite periods, from Roman to Victorian.",
+    "Battlefields, cathedrals, museums and archives beyond the usual tourist trail.",
+    "Specialist guides and historians who bring every site to life.",
+    "Stays in historic inns and houses with stories of their own."
+   ],
+   "image": "img/ip-history-buff-img2.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED HISTORY JOURNEYS",
+   "heading": "Britain’s Story, Told On Location",
+   "text": "Explore expertly planned journeys through Roman ruins, medieval battlefields, royal palaces and the landmarks that shaped the nation.",
+   "slugs": [
+    "from-stonehenge-to-st-ives-a-7-day-chauffeur-journey",
+    "8-day-wales-chauffeur-adventure-medieval-castles-coastal-wonders-snowdonias-scenic-heritage",
+    "9-day-wales-grand-chauffeur-adventure-castles-coastlines-mountains-celtic-heritage",
+    "7-day-north-wales-chauffeur-adventure-castles-mountains-railways-celtic-heritage",
+    "7-day-wales-chauffeur-adventure-castles-coastlines-mountains-welsh-heritage",
+    "8-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage"
+   ]
+  },
+  "section": "style"
+ },
+ {
+  "slug": "travel-styles/luxury-seekers",
+  "eyebrow": "BRITAIN, EFFORTLESSLY REFINED",
+  "title": "Luxury Seekers",
+  "text": "Grand hotels, private drivers, Michelin-starred tables and experiences reserved for the few. Discover Britain’s finest, with every detail handled before you arrive.",
+  "hero_image": "img/ip-luxury-seekers-img1.webp",
+  "seo_title": "Luxury Seekers",
+  "split": {
+   "eyebrow": "THE ART OF TRAVELLING WELL",
+   "heading": "Britain’s Finest, Seamlessly Arranged",
+   "text": "Stay in landmark hotels and country estates, travel in comfort between them, and enjoy private experiences planned around your tastes and timetable.",
+   "bullets": [
+    "Bespoke itineraries built entirely around your preferences and pace.",
+    "Five-star hotels, historic estates and exclusive country retreats.",
+    "Private drivers, guides and seamless transfers throughout.",
+    "Fine dining, private tours and moments you won’t find in a guidebook."
+   ],
+   "image": "img/ip-luxury-seekers-img2.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED LUXURY JOURNEYS",
+   "heading": "Refined Journeys, Thoughtfully Crafted",
+   "text": "Explore carefully designed journeys pairing Britain’s most celebrated places with exceptional stays, private touring and unhurried comfort.",
+   "slugs": [
+    "from-stonehenge-to-st-ives-a-7-day-chauffeur-journey",
+    "8-day-wales-chauffeur-adventure-medieval-castles-coastal-wonders-snowdonias-scenic-heritage",
+    "9-day-wales-grand-chauffeur-adventure-castles-coastlines-mountains-celtic-heritage",
+    "7-day-north-wales-chauffeur-adventure-castles-mountains-railways-celtic-heritage",
+    "7-day-wales-chauffeur-adventure-castles-coastlines-mountains-welsh-heritage",
+    "england-wales-from-ancient-legends-to-coastal-country-estates"
+   ]
+  },
+  "section": "style"
+ },
+ {
+  "slug": "travel-styles/nature-countryside-lovers",
+  "eyebrow": "WHERE BRITAIN SLOWS DOWN",
+  "title": "Nature And Countryside Lovers",
+  "text": "Rolling hills, wild coastlines, misty lochs and quiet villages. Discover Britain’s most beautiful landscapes, with time to walk, wander and breathe it all in.",
+  "hero_image": "img/ip-nature-and-countryside-img-1.webp",
+  "seo_title": "Nature & Countryside Lovers",
+  "split": {
+   "eyebrow": "BUILT FOR THE OUTDOORS",
+   "heading": "Britain At Its Most Beautiful",
+   "text": "Explore national parks, ancient woodlands and dramatic coastlines, on journeys paced around fresh air, open views and the places that feel far from everything.",
+   "bullets": [
+    "Itineraries shaped around the landscapes you love, from moorland to coast.",
+    "National parks, scenic trails and hidden valleys beyond the usual routes.",
+    "Local guides who know the best walks, viewpoints and wildlife spots.",
+    "Countryside stays in farmhouses, cottages and lakeside retreats."
+   ],
+   "image": "img/ip-nature-and-countryside-img-3.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED COUNTRYSIDE JOURNEYS",
+   "heading": "Britain’s Landscapes, Beautifully Explored",
+   "text": "Explore thoughtfully planned journeys through rolling hills, lakeland valleys, wild coastlines and the villages that dot them.",
+   "slugs": [
+    "from-stonehenge-to-st-ives-a-7-day-chauffeur-journey",
+    "8-day-wales-chauffeur-adventure-medieval-castles-coastal-wonders-snowdonias-scenic-heritage",
+    "9-day-wales-grand-chauffeur-adventure-castles-coastlines-mountains-celtic-heritage",
+    "7-day-north-wales-chauffeur-adventure-castles-mountains-railways-celtic-heritage",
+    "7-day-wales-chauffeur-adventure-castles-coastlines-mountains-welsh-heritage",
+    "8-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage"
+   ]
+  },
+  "section": "style"
+ },
+ {
+  "slug": "travel-styles/solo-travelers",
+  "eyebrow": "YOUR BRITAIN, YOUR WAY",
+  "title": "Solo Travelers",
+  "text": "Go where you want, linger where you like, and travel with complete confidence. Discover Britain on your own terms, with every detail planned and support just a call away.",
+  "hero_image": "img/ip-solo-traveler-img1.webp",
+  "seo_title": "Solo Travelers",
+  "split": {
+   "eyebrow": "TRAVEL SOLO, NEVER ALONE",
+   "heading": "Freedom With Peace Of Mind",
+   "text": "Explore Britain’s cities, coastlines and countryside at your own pace, with a carefully planned route, welcoming stays and a team behind you the whole way.",
+   "bullets": [
+    "Itineraries built entirely around your interests, pace and comfort.",
+    "Easy-to-navigate routes, with transfers and rail travel arranged for you.",
+    "Friendly, central stays chosen for comfort, safety and character.",
+    "Local guides and small-group experiences when you’d like some company."
+   ],
+   "image": "img/ip-solo-traveler-img2.webp"
+  },
+  "packages": {
+   "eyebrow": "CURATED SOLO JOURNEYS",
+   "heading": "Independent Journeys, Thoughtfully Planned",
+   "text": "Explore well-paced journeys through Britain’s best-loved cities, scenic regions and",
+   "slugs": [
+    "london-uncovered-royal-traditions-historic-treasures-city-experiences",
+    "england-wales-from-ancient-legends-to-coastal-country-estates",
+    "legends-sacred-landscapes-an-8-day-england-journey"
+   ]
+  },
+  "section": "style"
+ },
+ {
+  "slug": "vacations-experiences",
+  "eyebrow": "YOUR BRITAIN JOURNEY",
+  "title": "Vacations & Experiences",
+  "text": "Find your kind of Britain getaway, from England’s celebrated destinations and Wales’ remarkable settings to journeys shaped around the way you love to travel.",
+  "hero_image": "img/ip-england-1.webp",
+  "seo_title": "Vacations & Experiences",
+  "groups": [
+   {
+    "type": "cards",
+    "eyebrow": "SIGNATURE LOCATIONS",
+    "heading": "England’s Signature Locations",
+    "text": "Wander through centuries-old streets, admire grand country estates, and find character in market towns shaped by generations of English life.",
+    "cards": [
+     {
+      "title": "The Lake District",
+      "blurb": "England’s premier national park, offering breathtaking lakes, rugged mountain fells, and deep literary connections to William Wordsworth and Beatrix Potter.",
+      "meta": [],
+      "href": "signature-locations/the-lake-district",
+      "image": "img/ip-lake-district-img1-scaled.webp"
+     },
+     {
+      "title": "Cornwall & Land's End",
+      "blurb": "The southwestern coast known for dramatic sea cliffs, golden beaches, artistic towns like St Ives, and the island castle of St Michael’s Mount.",
+      "meta": [],
+      "href": "signature-locations/cornwall-lands-end",
+      "image": "img/ip-cornwall-img2-scaled.webp"
+     },
+     {
+      "title": "Stratford-Upon-Avon",
+      "blurb": "The historic market town and birthplace of William Shakespeare, filled with half-timbered Tudor buildings and riverside views.",
+      "meta": [],
+      "href": "signature-locations/stratford-upon-avon",
+      "image": "img/ip-stratford-img2-scaled.webp"
+     },
+     {
+      "title": "Hadrian's Wall",
+      "blurb": "The ancient Roman stone barrier stretching across northern England, marking the historic northern frontier of the Roman Empire.",
+      "meta": [],
+      "href": "signature-locations/hadrians-wall",
+      "image": "img/ip-hadrian-img2-scaled.webp"
+     },
+     {
+      "title": "London",
+      "blurb": "The bustling capital, home to world-famous landmarks like Big Ben, the Tower of London, Buckingham Palace, and Westminster Abbey.",
+      "meta": [],
+      "href": "signature-locations/london",
+      "image": "img/ip-london-img1.webp"
+     },
+     {
+      "title": "The Cotswolds",
+      "blurb": "Quintessential English countryside featuring rolling green hills, honey-colored stone cottages, and charming market towns like Bourton-on-the-Water and Stow-on-the-Wold.",
+      "meta": [],
+      "href": "signature-locations/the-cotswolds",
+      "image": "img/ip-the-cotswold-img1.webp"
+     },
+     {
+      "title": "Stonehenge",
+      "blurb": "The world’s most famous prehistoric monument, set dramatically on Salisbury Plain with thousands of years of mystery.",
+      "meta": [],
+      "href": "signature-locations/stonehenge",
+      "image": "img/ip-stonehenge-img1.webp"
+     },
+     {
+      "title": "Bath",
+      "blurb": "A UNESCO World Heritage city renowned for its ancient Roman Baths and magnificent Georgian crescent architecture.",
+      "meta": [],
+      "href": "signature-locations/bath",
+      "image": "img/ip-bath-img1.webp"
+     },
+     {
+      "title": "York",
+      "blurb": "A medieval city rich in Viking and Roman history, famous for the towering York Minster cathedral and the narrow medieval street known as The Shambles.",
+      "meta": [],
+      "href": "signature-locations/york",
+      "image": "img/ip-york-img2.webp"
+     },
+     {
+      "title": "Oxford",
+      "blurb": "Known as the “City of Dreaming Spires,” famous for its prestigious, centuries-old university colleges and stunning historic architecture.",
+      "meta": [],
+      "href": "signature-locations/oxford",
+      "image": "img/ip-oxford-img2.webp"
+     }
+    ]
+   },
+   {
+    "type": "cards",
+    "eyebrow": "SIGNATURE LOCATIONS",
+    "heading": "Wales’ Signature Locations",
+    "text": "Wander through fortress towns, browse independent market streets, and take in the dramatic scenery that gives Wales its unmistakable character.",
+    "cards": [
+     {
+      "title": "Conwy Castle",
+      "blurb": "One of the most impressive medieval fortresses in Europe, built by Edward I, guarding a picturesque walled coastal town.",
+      "meta": [],
+      "href": "signature-locations/conwy-castle",
+      "image": "img/ip-conwy-castle-img1-1-scaled.webp"
+     },
+     {
+      "title": "Pembrokeshire Coast",
+      "blurb": "Britain’s only coastal national park, featuring dramatic cliffs, hidden coves, offshore wildlife havens, and colorful harbor towns like Tenby.",
+      "meta": [],
+      "href": "signature-locations/pembrokeshire-coast",
+      "image": "img/ip-pembrokeshire-img2-scaled.webp"
+     },
+     {
+      "title": "Cardiff",
+      "blurb": "The vibrant capital of Wales, blending modern bay developments with the historic Cardiff Castle right in the city center.",
+      "meta": [],
+      "href": "signature-locations/cardiff",
+      "image": "img/ip-cardiff-img1-scaled.webp"
+     },
+     {
+      "title": "Portmeirion",
+      "blurb": "An enchanting, Italianate-style coastal village nestled in North Wales, famous for its colorful Mediterranean architecture, lush gardens, and unique charm.",
+      "meta": [],
+      "href": "signature-locations/portmeirion",
+      "image": "img/ip-portmeirion-img1-scaled.webp"
+     },
+     {
+      "title": "Eryri (Snowdonia National Park)",
+      "blurb": "Home to Wales’ highest peak (Yr Wyddfa / Mount Snowdon), dramatic mountain passes, pristine lakes, and rich Welsh culture.",
+      "meta": [],
+      "href": "signature-locations/eryri-snowdonia-national-park",
+      "image": "img/ip-eryri-img2-scaled.webp"
+     }
+    ]
+   },
+   {
+    "type": "cards",
+    "eyebrow": "BY TRAVELER",
+    "heading": "Britain That Fits Your Journey",
+    "text": "Whether you’re travelling solo, sharing a romantic escape, or bringing the family together, find a holiday shaped around your needs and the way you want to travel.",
+    "cards": [
+     {
+      "title": "Solo Travelers",
+      "blurb": "Explore Britain on your own terms, with expert support behind you every step of the way.",
+      "meta": [
+       [
+        "Best for",
+        "INDEPENDENT EXPLORERS"
+       ],
+       [
+        "Travel pace",
+        "SELF-PACED"
+       ]
+      ],
+      "href": "by-traveler/solo-travelers",
+      "image": "img/ip-solo-traveler-img1.webp"
+     },
+     {
+      "title": "Women Travelers",
+      "blurb": "Confident, well-supported journeys with trusted stays and experiences curated for women.",
+      "meta": [
+       [
+        "Best for",
+        "WOMEN-ONLY JOURNEYS"
+       ],
+       [
+        "Travel pace",
+        "WELL-BALANCED"
+       ]
+      ],
+      "href": "by-traveler/women-travelers",
+      "image": "img/ip-women-travel-img2-scaled.webp"
+     },
+     {
+      "title": "Honeymooners",
+      "blurb": "Celebrate your new beginning with intimate stays and unforgettable journeys.",
+      "meta": [
+       [
+        "Best for",
+        "ROMANTIC CELEBRATIONS"
+       ],
+       [
+        "Travel pace",
+        "LEISURELY"
+       ]
+      ],
+      "href": "by-traveler/honeymooners",
+      "image": "img/ip-honeymooners-img5-scaled.webp"
+     },
+     {
+      "title": "Luxury Seekers",
+      "blurb": "Exceptional stays, private touring, and personalised service.",
+      "meta": [
+       [
+        "Best for",
+        "PREMIUM TRAVELLERS"
+       ],
+       [
+        "Travel pace",
+        "TAILORED TO YOU"
+       ]
+      ],
+      "href": "by-traveler/luxury-seekers",
+      "image": "img/ip-luxury-seekers-img1.webp"
+     },
+     {
+      "title": "First-Time Visitors",
+      "blurb": "See Britain’s iconic sights and must-visit destinations with confidence.",
+      "meta": [
+       [
+        "Best for",
+        "FIRST-TIME EXPLORERS"
+       ],
+       [
+        "Travel pace",
+        "WELL-BALANCED"
+       ]
+      ],
+      "href": "by-traveler/first-time-traveler",
+      "image": "img/ip-first-time-visitor-img2.webp"
+     },
+     {
+      "title": "Couples",
+      "blurb": "Romantic escapes through charming towns and scenic countryside.",
+      "meta": [
+       [
+        "Best for",
+        "ROMANTIC GETAWAYS"
+       ],
+       [
+        "Travel pace",
+        "RELAXED"
+       ]
+      ],
+      "href": "by-traveler/couples",
+      "image": "img/ip-couples-img1.webp"
+     },
+     {
+      "title": "Families",
+      "blurb": "Memorable adventures with something special for every generation.",
+      "meta": [
+       [
+        "Best for",
+        "FAMILY"
+       ],
+       [
+        "Travel pace",
+        "FLEXIBLE"
+       ]
+      ],
+      "href": "by-traveler/families",
+      "image": "img/ip-families-img1-1-scaled.webp"
+     }
+    ]
+   }
+  ],
+  "section": "hub"
+ },
+ {
+  "slug": "wales",
+  "eyebrow": "WALES",
+  "title": "Where Nature Meets Heritage",
+  "text": "Explore Wales through its ancient castles, rugged coastlines, and peaceful mountain villages, where Celtic heritage and breathtaking scenery shape every journey.",
+  "hero_image": "img/ip-wales-1-scaled.webp",
+  "seo_title": "Wales",
+  "packages": {
+   "eyebrow": "WALES PACKAGES",
+   "heading": "Wales, Made For Your Kind Of Travel",
+   "text": "Discover tailored journeys through historic castles, scenic coastal roads, and charming Welsh countryside, designed around your interests and travel style.",
+   "slugs": [
+    "8-day-wales-chauffeur-adventure-medieval-castles-coastal-wonders-snowdonias-scenic-heritage",
+    "9-day-wales-grand-chauffeur-adventure-castles-coastlines-mountains-celtic-heritage",
+    "7-day-north-wales-chauffeur-adventure-castles-mountains-railways-celtic-heritage",
+    "7-day-wales-chauffeur-adventure-castles-coastlines-mountains-welsh-heritage",
+    "8-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "9-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "7-day-north-wales-self-drive-adventure-castles-mountains-coastal-heritage",
+    "south-wales-castles-coastal-escape",
+    "england-wales-from-ancient-legends-to-coastal-country-estates"
+   ]
+  },
+  "groups": [
+   {
+    "type": "cities",
+    "eyebrow": "WALES IN FOCUS",
+    "heading": "Wales’ Most Remarkable Cities",
+    "text": "From Cardiff’s historic landmarks and Swansea’s coastal setting to Llandudno’s Victorian charm and St Davids’ cathedral heritage, each city offers a distinctive glimpse into Welsh life and culture.",
+    "cards": [
+     {
+      "title": "BANGOR",
+      "blurb": "Coastal scenery, mountain views, and rich Welsh heritage.",
+      "meta": [],
+      "href": "wales/bangor",
+      "image": null
+     },
+     {
+      "title": "CARDIFF",
+      "blurb": "Welsh heritage, impressive stadiums, and a lively waterfront.",
+      "meta": [],
+      "href": "wales/cardiff",
+      "image": null
+     },
+     {
+      "title": "LLANDRINDOD WELLS",
+      "blurb": "Victorian charm, spa heritage, and tranquil surroundings.",
+      "meta": [],
+      "href": "wales/llandrindod-wells",
+      "image": null
+     },
+     {
+      "title": "LLANDUDNO",
+      "blurb": "Victorian charm, spa heritage, and tranquil surroundings.",
+      "meta": [],
+      "href": "wales/llandudno",
+      "image": null
+     },
+     {
+      "title": "ST DAVIDS",
+      "blurb": "Cathedral heritage, rugged coastlines, and quiet coastal charm.",
+      "meta": [],
+      "href": "wales/st-davids",
+      "image": null
+     },
+     {
+      "title": "WREXHAM",
+      "blurb": "Industrial roots, historic streets, and sporting pride.",
+      "meta": [],
+      "href": "wales/wrexham",
+      "image": null
+     }
+    ]
+   }
+  ],
+  "section": "hub"
+ },
+ {
+  "slug": "wales/bangor",
+  "eyebrow": "NORTH WALES HIGHLIGHTS",
+  "title": "Bangor",
+  "text": "Set between the Menai Strait and the mountains of Eryri, Bangor offers a scenic base for coastal drives, island visits, and outdoor escapes.",
+  "hero_image": "img/ip-bangor.webp",
+  "seo_title": "Bangor",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Coastal Routes & Mountain Retreats",
+   "text": "Enjoy peaceful coastal stays, mountain excursions, and visits to the nearby landscapes of North Wales.",
+   "slugs": []
+  },
+  "section": "city"
+ },
+ {
+  "slug": "wales/cardiff",
+  "eyebrow": "THE WELSH CAPITAL",
+  "title": "Cardiff",
+  "text": "From Cardiff Castle and Victorian arcades to the lively waterfront, the Welsh capital brings together historic landmarks, shopping, and contemporary culture.",
+  "hero_image": "img/ip-cardiff.webp",
+  "seo_title": "Cardiff",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "City Breaks & Welsh Heritage",
+   "text": "Combine landmark visits, waterfront dining, and cultural attractions with stays in the heart of the capital.",
+   "slugs": [
+    "8-day-wales-chauffeur-adventure-medieval-castles-coastal-wonders-snowdonias-scenic-heritage",
+    "9-day-wales-grand-chauffeur-adventure-castles-coastlines-mountains-celtic-heritage",
+    "7-day-wales-chauffeur-adventure-castles-coastlines-mountains-welsh-heritage",
+    "8-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "9-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "south-wales-castles-coastal-escape",
+    "england-wales-from-ancient-legends-to-coastal-country-estates"
+   ]
+  },
+  "section": "city"
+ },
+ {
+  "slug": "wales/llandrindod-wells",
+  "eyebrow": "MID WALES ESCAPES",
+  "title": "Llandrindod Wells",
+  "text": "Known for its Victorian spa heritage and tranquil setting, Llandrindod Wells offers a slower pace surrounded by the open countryside of Mid Wales.",
+  "hero_image": "img/ip-england-1.webp",
+  "seo_title": "Llandrindod Wells",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Countryside Stays & Spa Heritage",
+   "text": "Spend time among historic spa landmarks, quiet country roads, and the peaceful scenery of the Welsh heartlands.",
+   "slugs": []
+  },
+  "section": "city"
+ },
+ {
+  "slug": "wales/llandudno",
+  "eyebrow": "THE NORTH WALES COAST",
+  "title": "Llandudno",
+  "text": "Framed by the Great Orme and sweeping shoreline, Llandudno pairs Victorian seaside architecture with scenic promenades and coastal attractions.",
+  "hero_image": "img/ip-llandudno.webp",
+  "seo_title": "Llandudno",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Seaside Breaks & Coastal Views",
+   "text": "Enjoy elegant seafront stays, scenic coastal excursions, and leisurely days along North Wales’ celebrated shoreline.",
+   "slugs": [
+    "8-day-wales-chauffeur-adventure-medieval-castles-coastal-wonders-snowdonias-scenic-heritage",
+    "7-day-north-wales-chauffeur-adventure-castles-mountains-railways-celtic-heritage",
+    "8-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "7-day-north-wales-self-drive-adventure-castles-mountains-coastal-heritage"
+   ]
+  },
+  "section": "city"
+ },
+ {
+  "slug": "wales/st-davids",
+  "eyebrow": "PEMBROKESHIRE HIDEAWAYS",
+  "title": "St Davids",
+  "text": "Wales’ smallest city offers a remarkable mix of cathedral heritage, secluded beaches, and the rugged scenery of the Pembrokeshire coast.",
+  "hero_image": "img/ip-st-davids.webp",
+  "seo_title": "St Davids",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Coastal Hideaways & Historic Landmarks",
+   "text": "Discover quiet seaside retreats, historic sites, and beautiful stretches of coastline across Pembrokeshire.",
+   "slugs": [
+    "8-day-wales-chauffeur-adventure-medieval-castles-coastal-wonders-snowdonias-scenic-heritage",
+    "9-day-wales-grand-chauffeur-adventure-castles-coastlines-mountains-celtic-heritage",
+    "7-day-wales-chauffeur-adventure-castles-coastlines-mountains-welsh-heritage",
+    "8-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "9-day-wales-grand-self-drive-castles-coastlines-mountains-celtic-heritage",
+    "south-wales-castles-coastal-escape"
+   ]
+  },
+  "section": "city"
+ },
+ {
+  "slug": "wales/wrexham",
+  "eyebrow": "NORTH EAST WALES",
+  "title": "Wrexham",
+  "text": "With its medieval cathedral, historic market streets, and celebrated football culture, Wrexham offers a distinctive introduction to life in North East Wales.",
+  "hero_image": "img/ip-wrexham.webp",
+  "seo_title": "Wrexham",
+  "packages": {
+   "eyebrow": "CURATED CITY JOURNEYS",
+   "heading": "Heritage Trails & Local Discoveries",
+   "text": "Visit historic landmarks, enjoy local food and culture, and experience the character of this growing Welsh city.",
+   "slugs": []
+  },
+  "section": "city"
+ }
+]

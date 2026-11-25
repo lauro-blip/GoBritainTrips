@@ -43,7 +43,7 @@ class AdminTest extends TestCase
     {
         $this->actingAs($this->admin, 'admin');
         foreach (['/admin', '/admin/enquiries', '/admin/packages', '/admin/packages/create', '/admin/tour-types', '/admin/destinations', '/admin/quiz', '/admin/pages',
-            '/admin/home-items', '/admin/home-items/create', '/admin/testimonials', '/admin/faqs', '/admin/blog', '/admin/media', '/admin/settings', '/admin/users', '/admin/users/create'] as $url) {
+            '/admin/home-items', '/admin/home-items/create', '/admin/content-pages', '/admin/content-pages/create', '/admin/testimonials', '/admin/faqs', '/admin/blog', '/admin/media', '/admin/settings', '/admin/users', '/admin/users/create'] as $url) {
             $this->get($url)->assertOk();
         }
         $this->get('/admin/packages/'.Package::first()->id.'/edit')->assertOk();

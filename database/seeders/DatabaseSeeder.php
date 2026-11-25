@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             SettingsSeeder::class,
             CatalogSeeder::class,      // tour types, destinations, sample packages
             HomeItemsSeeder::class,
+            ContentPagesSeeder::class, // inner pages copied from the live site (needs packages)
             QuizSeeder::class,
             PagesSeeder::class,        // pages, FAQs, testimonials, blog starter
             AdminSeeder::class,

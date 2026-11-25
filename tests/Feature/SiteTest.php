@@ -26,7 +26,7 @@ class SiteTest extends TestCase
     {
         $res = $this->get('/sitemap.xml')->assertOk();
         $res->assertHeader('Content-Type', 'application/xml');
-        $res->assertSee('/packages', false)->assertSee('/tours/self-drive', false)->assertSee('/destinations/wales', false);
+        $res->assertSee('/packages', false)->assertSee('/tours/self-drive', false)->assertSee('/wales', false)->assertSee('/england/london', false);
         $res->assertDontSee('thank-you', false)->assertDontSee('/admin', false);
     }
 
@@ -37,7 +37,7 @@ class SiteTest extends TestCase
 
     public function test_public_pages_render_with_one_h1(): void
     {
-        foreach (['/', '/packages', '/packages/from-stonehenge-to-st-ives-a-7-day-chauffeur-journey', '/tours/self-drive', '/destinations/wales', '/destinations', '/faqs', '/testimonials', '/about', '/contact', '/terms-and-conditions', '/privacy-policy', '/blog'] as $url) {
+        foreach (['/', '/packages', '/packages/from-stonehenge-to-st-ives-a-7-day-chauffeur-journey', '/tours/self-drive', '/wales', '/england/london', '/destinations', '/faqs', '/testimonials', '/about', '/contact', '/terms-and-conditions', '/privacy-policy', '/blog'] as $url) {
             $html = $this->get($url)->assertOk()->getContent();
             $this->assertSame(1, substr_count($html, '<h1'), "$url should have exactly one h1");
             $this->assertStringContainsString('rel="canonical"', $html);

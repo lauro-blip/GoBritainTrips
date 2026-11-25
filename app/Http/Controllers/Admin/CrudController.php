@@ -182,7 +182,9 @@ abstract class CrudController extends Controller
             if ($f['type'] === 'checkbox') {
                 $r = ['boolean'];
             }
-            if ($name === 'slug') {
+            if (! empty($f['unique'])) {
+                $r[] = Rule::unique($table, $name)->ignore($item->id);
+            } elseif ($name === 'slug') {
                 $r = ['nullable', 'alpha_dash', 'max:150', Rule::unique($table, 'slug')->ignore($item->id)];
             }
             $rules[$name] = $r;
@@ -195,6 +197,9 @@ abstract class CrudController extends Controller
             $name = $f['name'];
             $type = $f['type'];
             $value = $request->input($name);
+            if (! empty($f['virtual'])) {
+                continue;   // saved by afterSave()
+            }
 
             switch ($type) {
                 case 'checkbox':
@@ -211,6 +216,13 @@ abstract class CrudController extends Controller
                     break;
                 case 'rich':
                     $data[$name] = Html::clean($value);
+                    break;
+                case 'json':
+                    $decoded = trim((string) $value) === '' ? null : json_decode((string) $value, true);
+                    if (trim((string) $value) !== '' && ! is_array($decoded)) {
+                        throw ValidationException::withMessages([$name => 'This field must be valid JSON (or empty).']);
+                    }
+                    $data[$name] = $decoded;
                     break;
                 case 'lines':
                     $data[$name] = $this->parseLines((string) $value, $f['pairs'] ?? null);

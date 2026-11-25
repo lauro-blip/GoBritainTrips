@@ -29,7 +29,8 @@ The site now mirrors **gobritaintrips.com**: text, packages, prices, images and 
 - Tour type descriptions and destination copy `[CONFIRM: ...]`, About page body, FAQ answers marked `[CONFIRM]`. (The live site's FAQ and Terms pages are **Lorem ipsum**, so real starter text was written instead.)
 - Tour types: the live site has no Self Drive/Coach imagery and no Coach packages; Coach Tours has none listed.
 - Package itineraries were copied from each live package page. The live pages' "Highlights", "Overnights", "Package includes" and "Map" tabs were empty, so inclusions/exclusions are blank: add them.
-- Quiz: "Both" option added to step 1; Scotland / Northern Ireland pages, Travel Styles, By Traveler, Signature Locations and Meet Our Team pages from the live site were **not** built.
+- Quiz: "Both" option added to step 1. Scotland / Northern Ireland pages from the live site were **not** built (England and Wales only).
+- Inner pages (cities, signature locations, by traveler, travel styles, hubs) were copied from the live site, so they carry its wording and errors: the Nature & Countryside page mentions "misty lochs" (Scotland); the "4 Nations Covered" and duplicate "Local UK expertise" cards repeat on every inner page; Hadrian's Wall, the Lake District, York and several cities have no packages on the live site (the page shows a quote prompt); the live package lists on city pages are generic (the same England journeys), not city-specific. **Meet Our Team** is placeholder text on the live site ("Lorem Ipsum"), so ours says `[CONFIRM: team members...]`. The live "Testimonials" menu card has no image and Cambridge has no page on the live site (its menu link is a dead `#`). Typo "Plany My Journey" fixed.
 
 ## Legal (starter templates only: not legal advice)
 - Terms and Conditions and Privacy Policy are **starter templates** with `[CONFIRM]` gaps. Have a qualified professional review them.

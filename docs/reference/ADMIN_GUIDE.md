@@ -27,6 +27,9 @@ Add or edit trips. Fill in the title, tour type, destination, nights, and a "fro
 ## Home blocks
 The repeating blocks on the home page, grouped by section: **Featured places** (the six places with map, grid reference, details and photos), **Experiences** (cards with journeys/season/reviews), **Gallery** ("Beyond the postcard"), **Story stats** (the four numbers) and **Partner logos**. Pick the section, fill in the fields that section uses (the form explains them), and use the arrows to reorder within a section. Only publish numbers you can back up. The headings and paragraphs around these blocks are edited under **Pages > Home**.
 
+## Inner pages
+The country, city, signature-location, by-traveler and travel-style pages and their hubs (England, Wales, Vacations & Experiences, By Traveler, Travel Styles, Meet Our Team). Each row is one page: heading and intro, hero photo (alt text required), an optional photo + text block, the list of packages shown (one package slug per line, see the Packages list) and, on hub pages, groups of cards. The two JSON boxes (photo + text block, hub card groups) are for advanced edits: leave them alone unless you know the format, and an invalid entry is refused. The *Name* and *Menu sub line* feed the header mega menus. Untick Active to hide a page; tick noindex to keep it out of Google.
+
 ## Tour types and Destinations
 These lists feed the menu, home page cards, the Packages filters and landing pages (`/tours/self-drive`, `/destinations/wales`). Untick **Active** to hide one.
 
