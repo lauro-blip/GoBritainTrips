@@ -10,13 +10,16 @@
 
 @section('content')
 {{-- ============ HERO (header overlays the photo, as on the live site) ============ --}}
-<section class="relative isolate overflow-hidden bg-brand-dark text-white on-dark" aria-labelledby="hero-title">
+{{-- z-30 (not just `isolate`): the header lives in here, so this context must outrank every later section, or the scrolled (fixed) header and mega menus slide underneath them. Scale: content 0-10 < header 30/40 < modal 50 < skip link 100. --}}
+{{-- Full-screen: fills the viewport below the top bar (2.75rem on md+), content centred, rating strip pinned to the fold. svh = no jump when mobile browser bars hide. --}}
+<section class="relative z-30 flex flex-col overflow-hidden bg-brand-dark text-white on-dark md:min-h-[calc(100svh-2.75rem)]" aria-labelledby="hero-title">
     <x-picture src="img/gbt-hero.webp" alt="Stonehenge at sunrise across open English grassland" :eager="true" sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover" />
-    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-dark/65 via-brand/35 to-brand-dark/75" aria-hidden="true"></div>
+    {{-- Lighter photo: a light overall wash, plus darker shading only where the text sits (top on mobile, left column on desktop) --}}
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-dark/55 via-brand-dark/15 to-brand-dark/35 lg:bg-gradient-to-r lg:from-brand-dark/60 lg:via-brand-dark/20 lg:to-transparent" aria-hidden="true"></div>
     @include('partials.header', ['overlay' => true])
 
-    <div class="container-x grid items-center gap-10 pb-14 pt-32 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pb-20 lg:pt-40">
-        <div class="text-center lg:text-left">
+    <div class="container-x grid w-full flex-1 content-center items-center gap-10 pb-14 pt-32 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pb-12 lg:pt-28">
+        <div class="hero-copy text-center lg:text-left">
             <h1 id="hero-title" class="!text-white">{{ $page->text('hero_title', 'Uncover The Timeless') }} <span class="hero-em">{{ $page->text('hero_title_em', 'Spirit Of Britain') }}</span></h1>
             <p class="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-white/95 lg:mx-0 lg:text-xl">{{ $page->text('hero_subtitle') }}</p>
             <ul class="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm font-semibold lg:justify-start">

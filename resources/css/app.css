@@ -115,7 +115,13 @@
 }
 
 /* Orange italic phrase in the hero heading, underlined */
-.hero-em { @apply font-medium italic text-highlight; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 10px; text-decoration-color: var(--color-highlight); }
+/* Soft shadow so white hero text stays legible over the lighter (brighter) hero photo */
+.hero-copy { position: relative; isolation: isolate; text-shadow: 0 1px 2px color-mix(in srgb, var(--color-brand-dark) 70%, transparent), 0 2px 18px color-mix(in srgb, var(--color-brand-dark) 55%, transparent); }
+/* Feathered dark pool behind the text only, so the rest of the photo can stay light (the hero clips the overflow) */
+.hero-copy::before { content: ""; position: absolute; inset: -12% -40%; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--color-brand-dark) 70%, transparent), color-mix(in srgb, var(--color-brand-dark) 50%, transparent) 65%, transparent); }
+@media (min-width: 64rem) { .hero-copy::before { inset: -18% -16%; } }
+.hero-em {@apply font-medium italic text-highlight; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 10px; text-decoration-color: var(--color-highlight); }
 
 /* Scrolling strip of place names / partner logos */
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }

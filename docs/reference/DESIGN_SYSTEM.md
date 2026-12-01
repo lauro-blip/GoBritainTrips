@@ -29,6 +29,8 @@ CSS classes in `@layer components`: `.btn`, `.btn-*`, `.field-input`, `.field-la
 ## Layout rules
 Mobile first; test 360 / 768 / 1280. `.container-x` max-w-7xl with 16/24/32px gutters. Alternate `bg-white` and `bg-surface` sections. Touch targets at least 44px (`min-h-11`). Focus ring uses `outline-brand` (switches to accent inside `.on-dark`). Motion respects `prefers-reduced-motion`.
 
+**Z-index scale (sitewide):** content `0`–`10` (photo backgrounds use `-z-20` / `-z-10` inside a `relative isolate` parent) < home hero `z-30` < header `z-40` < enquiry modal `z-50` < skip link `z-[100]`. On the home page the header sits INSIDE the hero, so the hero must keep `relative z-30`, not just `isolate`. Otherwise later sections (`isolate`, `.cv-auto`, hover-scaled images) cover the scrolled header and the mega menus.
+
 ## Re-skinning for a new brand
 1. Change the colour, font and radius tokens in `@theme` (keep `accent-ink` dark enough for 4.5:1 on white and `surface`; check with a contrast tool).
 2. Fonts: `npm install @fontsource-variable/<font>`, replace the two `@import` lines and `--font-sans` / `--font-serif`.

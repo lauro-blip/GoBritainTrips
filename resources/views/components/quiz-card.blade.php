@@ -4,7 +4,7 @@
     $map = $steps->mapWithKeys(fn ($s) => [$s->key => $s->activeOptions->pluck('label', 'value')->all()])->all();
 @endphp
 {{-- Hero quiz. Steps and options come from the database (admin > Quiz). Without JavaScript only the final contact form shows. --}}
-<div x-data="quiz(@js($keys), @js($map))" x-ref="card" class="border-4 border-highlight bg-white p-5 text-ink shadow-card sm:p-6" id="quiz">
+<div x-data="quiz(@js($keys), @js($map), @js($steps->where('type', '!=', 'tiles')->pluck('key')->values()->all()))" x-ref="card" class="border-4 border-highlight bg-white p-5 text-ink shadow-card sm:p-6" id="quiz">
     <p class="text-center text-sm font-bold uppercase tracking-[0.2em] text-brand">Start your adventure</p>
 
     <div class="mt-3 h-2 overflow-hidden rounded-full bg-surface-alt" role="progressbar" aria-label="Quiz progress" :aria-valuenow="progress" aria-valuemin="0" aria-valuemax="100">
@@ -30,13 +30,15 @@
                     </div>
                 @else
                     <label for="quiz-{{ $step->key }}" class="sr-only">{{ $step->question }}</label>
-                    <select id="quiz-{{ $step->key }}" class="field-input" x-model="answers['{{ $step->key }}']">
+                    {{-- No Next button: picking an option moves on (keyboard: arrows to browse, Enter to continue) --}}
+                    <select id="quiz-{{ $step->key }}" class="field-input" x-model="answers['{{ $step->key }}']" aria-describedby="quiz-{{ $step->key }}-hint"
+                            @keydown="selectKeydown($event, {{ $i }})" @change="selectChange($event, {{ $i }})">
                         <option value="">Select…</option>
                         @foreach($step->activeOptions as $opt)
                             <option value="{{ $opt->value }}">{{ $opt->label }}</option>
                         @endforeach
                     </select>
-                    <button type="button" class="btn btn-primary btn-lg mt-4 w-full" :disabled="!answers['{{ $step->key }}']" @click="next()">Next</button>
+                    <p id="quiz-{{ $step->key }}-hint" class="sr-only">Choose an option to continue. With the keyboard, use the arrow keys, then press Enter.</p>
                 @endif
 
                 <div class="mt-4 text-center">

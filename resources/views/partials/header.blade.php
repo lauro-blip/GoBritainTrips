@@ -22,7 +22,7 @@
     $navBtn = 'nav-link flex min-h-11 items-center gap-1';
     $link = 'block py-2 text-sm font-medium text-brand hover:text-cta';
 @endphp
-<header x-data="{ open: false, scrolled: false, menu: null, country: 'england', city: null }" @scroll.window.passive="scrolled = window.scrollY > 80"
+<header x-data="{ open: false, scrolled: false, menu: null, country: 'england', city: null, ptype: '' }" @scroll.window.passive="scrolled = window.scrollY > 80"
         @keydown.escape="open = false; menu = null" @mouseleave="menu = null"
         class="on-dark z-40 w-full transition-colors duration-300 {{ $overlay ? 'absolute left-0 top-0' : 'sticky top-0 bg-brand-dark/95' }}"
         @if($overlay) :class="scrolled ? '!fixed bg-brand-dark/95 shadow-lg' : 'bg-gradient-to-b from-brand-dark/70 to-transparent'" @endif>
@@ -34,8 +34,16 @@
         <nav class="hidden items-center lg:flex" aria-label="Main" @focusout="if (!$el.closest('header').contains($event.relatedTarget)) menu = null">
             <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? '!text-highlight' : '' }}" @mouseenter="menu = null">Home</a>
             @foreach([['dest', 'Destinations', url('/destinations')], ['vac', 'Vacations & Experiences', url('/vacations-experiences')], ['style', 'Travel Styles', url('/travel-styles')], ['about', 'About Us', route('about')]] as [$key, $label, $href])
-                <button type="button" class="{{ $navBtn }}" :class="menu === '{{ $key }}' && '!text-highlight'" :aria-expanded="menu === '{{ $key }}'" aria-haspopup="true"
-                        @mouseenter="menu = '{{ $key }}'" @click="menu = menu === '{{ $key }}' ? null : '{{ $key }}'">{{ $label }} <x-icon name="chevron-down" class="h-4 w-4" /></button>
+                {{-- Label = real link (hover opens the mega menu; on touch screens the first tap opens it, the second follows the link).
+                     Chevron = separate toggle so keyboard users can open the menu without leaving the page. --}}
+                <div class="flex items-center" @pointerenter="if ($event.pointerType === 'mouse') menu = '{{ $key }}'">
+                    <a href="{{ $href }}" class="{{ $navBtn }} !pr-0.5 {{ url()->current() === $href ? '!text-highlight' : '' }}" :class="menu === '{{ $key }}' && '!text-highlight'"
+                       @pointerdown="ptype = $event.pointerType"
+                       @click="if (ptype !== 'mouse' && ptype !== '' && menu !== '{{ $key }}') { $event.preventDefault(); menu = '{{ $key }}' } ptype = ''">{{ $label }}</a>
+                    <button type="button" class="flex min-h-11 items-center pr-2 text-white hover:text-highlight" :class="menu === '{{ $key }}' && '!text-highlight'"
+                            :aria-expanded="menu === '{{ $key }}'" aria-label="{{ $label }} menu"
+                            @click="menu = menu === '{{ $key }}' ? null : '{{ $key }}'"><x-icon name="chevron-down" class="h-4 w-4 transition" ::class="menu === '{{ $key }}' && 'rotate-180'" /></button>
+                </div>
             @endforeach
             <a href="{{ route('contact') }}" class="nav-link" @mouseenter="menu = null">Contact Us</a>
         </nav>

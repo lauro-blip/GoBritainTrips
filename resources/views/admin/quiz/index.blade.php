@@ -3,7 +3,7 @@
 
 @section('content')
 <h1 class="!text-3xl">Hero quiz</h1>
-<p class="mt-2 max-w-3xl text-sm">One question per step. Tile questions move on automatically when clicked; dropdown questions use a Next button. Changes appear on the site straight away. After adding or removing steps, re-run <code>php artisan ghl:setup</code> so GoHighLevel has a field for each step.</p>
+<p class="mt-2 max-w-3xl text-sm">One question per step. Tile questions move on automatically when clicked; dropdown questions move on as soon as an option is picked (keyboard: arrows, then Enter). Changes appear on the site straight away. After adding or removing steps, re-run <code>php artisan ghl:setup</code> so GoHighLevel has a field for each step.</p>
 
 <div class="card mt-6 overflow-x-auto">
     <table class="w-full text-left text-sm">

@@ -112,10 +112,11 @@ Alpine.data('enquiryForm', (formName) => ({
  * with the contact form in a single request.
  * options = { stepKey: { value: label } }
  * ------------------------------------------------------------------------- */
-Alpine.data('quiz', (keys, options) => ({
+Alpine.data('quiz', (keys, options, selectKeys = []) => ({
     step: 0,
     total: keys.length,
     answers: {},
+    browsing: false, // true while the visitor arrows through a closed dropdown (Windows fires `change` per key press)
     get labels() {
         const out = {};
         keys.forEach((k) => { if (this.answers[k]) out[k] = options[k]?.[this.answers[k]] ?? this.answers[k]; });
@@ -127,8 +128,24 @@ Alpine.data('quiz', (keys, options) => ({
         this.answers[key] = value;
         if (auto) this.next();
     },
+    // Dropdown steps advance on their own: on a mouse/touch pick straight away, from the keyboard on Enter
+    // (arrow keys only browse the options).
+    selectKeydown(e, index) {
+        if (e.key === 'Enter') { e.preventDefault(); this.browsing = false; if (e.target.value && this.step === index) this.next(); }
+        else if (/^(Arrow|Page|Home|End)/.test(e.key) || e.key.length === 1) this.browsing = true;
+    },
+    selectChange(e, index) {
+        if (this.browsing) { this.browsing = false; return; }
+        if (e.target.value && this.step === index) this.next();
+    },
     next() { if (this.step < this.total) this.step++; this.focusStep(); },
-    back() { if (this.step > 0) this.step--; this.focusStep(); },
+    back() {
+        if (this.step > 0) this.step--;
+        // No Next button, and re-choosing the same option fires no `change`, so reset a dropdown step on the way back.
+        const key = keys[this.step];
+        if (selectKeys.includes(key)) delete this.answers[key];
+        this.focusStep();
+    },
     // Move focus to the visible question heading so keyboard/screen-reader users follow the flow.
     focusStep() {
         this.$nextTick(() => {
