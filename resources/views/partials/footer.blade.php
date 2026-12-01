@@ -2,7 +2,7 @@
     $tel = setting('phone_tel');
     $logo = setting('logo') ? asset_img(setting('logo')) : asset('img/logo-white.webp');
 @endphp
-<footer class="cv-auto bg-brand text-white on-dark">
+<footer class="cv-auto bg-brand pb-20 md:pb-0 text-white on-dark">
     <div class="container-x grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.4fr]">
         <div>
             <img src="{{ $logo }}" alt="{{ setting('brand_name') }}" width="556" height="152" class="h-16 w-auto" loading="lazy">

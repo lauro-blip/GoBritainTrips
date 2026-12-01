@@ -26,9 +26,9 @@
         @keydown.escape="open = false; menu = null" @mouseleave="menu = null"
         class="on-dark z-40 w-full transition-colors duration-300 {{ $overlay ? 'absolute left-0 top-0' : 'sticky top-0 bg-brand-dark/95' }}"
         @if($overlay) :class="scrolled ? '!fixed bg-brand-dark/95 shadow-lg' : 'bg-gradient-to-b from-brand-dark/70 to-transparent'" @endif>
-    <div class="container-x flex h-20 items-center justify-between gap-4">
+    <div class="container-x flex h-16 items-center sm:h-20 justify-between gap-4">
         <a href="{{ route('home') }}" class="shrink-0" aria-label="{{ setting('brand_name') }} home">
-            <img src="{{ $logo }}" alt="{{ setting('brand_name') }}" width="556" height="152" class="h-12 w-auto sm:h-14">
+            <img src="{{ $logo }}" alt="{{ setting('brand_name') }}" width="556" height="152" class="h-10 w-auto sm:h-14">
         </a>
 
         <nav class="hidden items-center lg:flex" aria-label="Main" @focusout="if (!$el.closest('header').contains($event.relatedTarget)) menu = null">
@@ -161,7 +161,7 @@
 
     {{-- ================= MOBILE NAV ================= --}}
     <nav id="mobile-nav" x-show="open" x-cloak class="max-h-[80vh] overflow-y-auto border-t border-white/10 bg-brand-dark lg:hidden" aria-label="Mobile">
-        <ul class="container-x space-y-1 py-4 font-display text-sm uppercase tracking-wide">
+        <ul class="container-x space-y-1 pb-24 pt-4 font-display text-sm uppercase tracking-wide">
             <li><a href="{{ route('home') }}" class="block py-2.5">Home</a></li>
             @foreach([
                 ['Destinations', url('/destinations'), [['England', url('/england')], ['Wales', url('/wales')]], $cities],

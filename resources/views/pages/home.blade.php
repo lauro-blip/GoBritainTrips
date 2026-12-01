@@ -18,11 +18,11 @@
     <div class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-dark/55 via-brand-dark/15 to-brand-dark/35 lg:bg-gradient-to-r lg:from-brand-dark/60 lg:via-brand-dark/20 lg:to-transparent" aria-hidden="true"></div>
     @include('partials.header', ['overlay' => true])
 
-    <div class="container-x grid w-full flex-1 content-center items-center gap-10 pb-14 pt-32 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pb-12 lg:pt-28">
-        <div class="hero-copy text-center lg:text-left">
-            <h1 id="hero-title" class="!text-white">{{ $page->text('hero_title', 'Uncover The Timeless') }} <span class="hero-em">{{ $page->text('hero_title_em', 'Spirit Of Britain') }}</span></h1>
-            <p class="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-white/95 lg:mx-0 lg:text-xl">{{ $page->text('hero_subtitle') }}</p>
-            <ul class="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm font-semibold lg:justify-start">
+    <div class="container-x grid w-full flex-1 content-center items-center gap-10 pb-14 pt-32 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pb-12 lg:pt-28 max-md:gap-0 max-md:pb-6 max-md:pt-20">
+        <div class="hero-copy max-md:mb-5 text-center lg:text-left">
+            <h1 id="hero-title" class="!text-white max-sm:!text-[1.85rem]">{{ $page->text('hero_title', 'Uncover The Timeless') }} <span class="hero-em">{{ $page->text('hero_title_em', 'Spirit Of Britain') }}</span></h1>
+            <p class="mx-auto mt-8 hidden max-w-xl text-lg md:block leading-relaxed text-white/95 lg:mx-0 lg:text-xl">{{ $page->text('hero_subtitle') }}</p>
+            <ul class="mt-8 hidden flex-wrap justify-center gap-x-6 md:flex gap-y-3 text-sm font-semibold lg:justify-start">
                 @foreach(['badge_1' => 'check', 'badge_2' => 'lock', 'badge_3' => 'headset'] as $k => $icon)
                     <li class="flex items-center gap-2"><x-icon :name="$icon" class="h-5 w-5 text-highlight" /> {{ $page->text($k) }}</li>
                 @endforeach
@@ -33,14 +33,14 @@
 
     {{-- Google rating + scrolling place names --}}
     <div class="border-y border-accent/40 bg-brand-dark/85">
-        <div class="container-x flex flex-col items-center gap-3 py-4 md:flex-row md:gap-8">
+        <div class="container-x flex flex-col items-center gap-3 py-3 md:flex-row md:gap-8 md:py-4">
             <p class="flex shrink-0 items-center gap-3 text-sm">
                 <x-icon name="google" class="h-5 w-5" /><span class="font-semibold">Google</span>
                 <span class="h-5 w-px bg-white/30" aria-hidden="true"></span>
                 <span class="flex text-highlight" role="img" aria-label="5 stars">@for($i = 0; $i < 5; $i++)<x-icon name="star-fill" class="h-4 w-4" />@endfor</span>
                 <span><strong>{{ setting('rating_score', '4.9/5') }}</strong> <span class="text-white/85">Traveler Rating</span></span>
             </p>
-            <div class="marquee min-w-0 flex-1 overflow-hidden border-white/20 md:border-l md:pl-8" aria-label="Places we cover">
+            <div class="marquee hidden min-w-0 flex-1 md:block overflow-hidden border-white/20 md:border-l md:pl-8" aria-label="Places we cover">
                 <div class="marquee-track font-serif text-xl italic text-white/90">
                     @foreach([1, 2] as $copy)
                         <ul class="flex shrink-0 items-center" @if($copy === 2) aria-hidden="true" @endif>
@@ -57,7 +57,7 @@
 <section id="journeys" class="section" aria-labelledby="journeys-title">
     <div class="container-x">
         <x-section-heading id="journeys-title" :eyebrow="$page->text('journeys_eyebrow', 'Signature Journeys')" :title="$page->text('journeys_title', 'Journeys Worth The Crossing')" :subtitle="$page->text('journeys_text')" />
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="m-carousel grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @foreach($packages as $p)<x-package-card :package="$p" />@endforeach
         </div>
         {{ $packages->links('partials.pagination') }}
@@ -75,7 +75,7 @@
             </div>
             <x-button :href="route('destinations.index')" size="lg">View All Destinations</x-button>
         </div>
-        <div class="grid gap-3 md:grid-cols-2">
+        <div class="m-carousel grid gap-3 md:grid-cols-2">
             @foreach($destinations as $d)
                 <a href="{{ url('/'.$d->slug) }}" class="group relative isolate flex min-h-[460px] flex-col justify-between overflow-hidden text-white on-dark md:min-h-[560px]">
                     <x-picture :src="$d->image ?: 'img/gbt-hero.webp'" :alt="$d->image_alt ?: $d->name" sizes="(min-width:768px) 50vw, 100vw" class="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
@@ -99,7 +99,7 @@
 <section class="section cv-auto" aria-labelledby="types-title">
     <div class="container-x">
         <x-section-heading id="types-title" :eyebrow="$page->text('types_eyebrow', 'Tour Types')" :title="$page->text('types_title', 'Choose How You Want To Travel')" :subtitle="$page->text('types_text')" />
-        <div class="grid gap-3 md:grid-cols-3">
+        <div class="m-carousel grid gap-3 md:grid-cols-3">
             @foreach($tourTypes as $t)
                 <article class="group relative isolate flex min-h-[460px] flex-col justify-end overflow-hidden text-white on-dark">
                     <x-picture :src="$t->image ?: 'img/gbt-hero.webp'" :alt="$t->image_alt ?: $t->name" sizes="(min-width:768px) 33vw, 100vw" class="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
@@ -183,7 +183,7 @@
 <section class="section cv-auto" aria-labelledby="exp-title">
     <div class="container-x">
         <x-section-heading id="exp-title" :eyebrow="$page->text('exp_eyebrow', 'Experiences')" :title="$page->text('exp_title', 'Discover Britain Your Way')" :subtitle="$page->text('exp_text')" />
-        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="m-carousel grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             @foreach($experiences as $e)
                 <article class="group relative isolate flex min-h-[420px] flex-col justify-end overflow-hidden text-white on-dark">
                     <x-picture :src="$e->image" :alt="$e->image_alt ?: $e->title" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" class="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />

@@ -36,6 +36,7 @@
     @include('partials.cta')
 @endif
 @include('partials.footer')
+@include('partials.mobile-bar')
 @include('partials.enquiry-modal')
 @stack('scripts')
 </body>

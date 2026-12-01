@@ -43,6 +43,9 @@ Local DB `gobritaintrips`, user `root`, empty password. Admin login comes from `
 ## Conventions
 Server-rendered Blade, one `<h1>` per page, SEO data via `App\Support\Seo` passed as `$seo`. Colours/fonts only via Tailwind tokens, never hard-coded. Keep JS small. Admin: plain Tailwind forms, no JS frameworks; its look copies the goaustriatours.com admin (collapsible sidebar in `layouts/admin.blade.php`, admin-only styles scoped under `body.admin-ui` in `app.css`, status pills `.pill-{status}`). Write a feature test for any new form/rule.
 
+## Mobile (below `md`, 768px)
+Top bar hidden; hero shows only the H1 + quiz (intro text, badges, place strip hidden) so the quiz is above the fold; `partials/mobile-bar` is a sticky call + quote bar (call icon only if `phone_tel` is set; footer has `pb-20` to clear it). Image boxes and package cards use `.m-carousel` (app.css): a swipe row with neighbours peeking on both sides, a normal grid from `md`. `.m-carousel` must stay `position: relative`, or absolutely positioned slide backgrounds escape the scroller and widen the whole page. Package cards: summary hidden and two equal buttons on phones.
+
 ## Gotchas
 - **Performance**: XAMPP ships with OPcache OFF (`;zend_extension=opcache` in php.ini): enable it for realistic speed (TTFB ~1.3s to ~0.5s). Use `CACHE_STORE=file` (not `database`: every `<x-picture>` reads the cache). Below-the-fold sections use `.cv-auto` (content-visibility); skip it on sections whose contrast Lighthouse mis-measures. Keep `picture_info()` caching RELATIVE paths only.
 - **Fonts** (Inter body, Playfair Display headings, same as goaustriatours.com) are self-hosted in `public/fonts` with `@font-face` in `app.css`. Do NOT import Fontsource CSS: on Windows Vite builds broken `C:/...` font URLs and silently ships no font files.
