@@ -68,7 +68,7 @@
             </div>
         @else
             <p class="mb-5 text-sm">Showing 1&ndash;{{ $packages->count() }} of {{ $packages->count() }} {{ \Illuminate\Support\Str::plural('package', $packages->count()) }}</p>
-            <div class="m-carousel grid gap-6 sm:grid-cols-2 lg:grid-cols-3">@foreach($packages as $p)<x-package-card :package="$p" />@endforeach</div>
+            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">@foreach($packages as $p)<x-package-card :package="$p" />@endforeach</div>
         @endif
     </div>
 </section>

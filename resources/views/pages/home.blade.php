@@ -57,7 +57,7 @@
 <section id="journeys" class="section" aria-labelledby="journeys-title">
     <div class="container-x">
         <x-section-heading id="journeys-title" :eyebrow="$page->text('journeys_eyebrow', 'Signature Journeys')" :title="$page->text('journeys_title', 'Journeys Worth The Crossing')" :subtitle="$page->text('journeys_text')" />
-        <div class="m-carousel grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @foreach($packages as $p)<x-package-card :package="$p" />@endforeach
         </div>
         {{ $packages->links('partials.pagination') }}
@@ -67,7 +67,7 @@
 {{-- ============ DESTINATIONS ============ --}}
 <section class="section bg-surface cv-auto" aria-labelledby="dest-title">
     <div class="container-x">
-        <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
+        <div class="mb-10 flex flex-wrap items-end justify-center gap-6 text-center md:justify-between md:text-left">
             <div class="max-w-2xl">
                 <p class="eyebrow">{{ $page->text('dest_eyebrow', 'The British Isles') }}</p>
                 <h2 id="dest-title">{{ $page->text('dest_title', 'A Land Of Timeless Charm.') }}</h2>
@@ -133,7 +133,7 @@
                 @endforeach
             </div>
             {{-- list --}}
-            <div>
+            <div class="max-md:hidden">
                 <p class="mb-3 font-display text-xs font-semibold uppercase tracking-[0.2em] text-accent">{{ $page->text('places_list_label', 'Six Places We Know Best') }}</p>
                 <ul class="border-t border-accent/50">
                     @foreach($places as $i => $pl)
@@ -147,8 +147,8 @@
                     @endforeach
                 </ul>
             </div>
-            {{-- detail card --}}
-            <div>
+            {{-- detail card (a swipe carousel on phones) --}}
+            <div class="m-carousel">
                 @foreach($places as $i => $pl)
                     <article x-show="cur === {{ $i }}" @if($i) x-cloak @endif class="fade-up bg-brand-dark">
                         <div class="relative">
@@ -220,7 +220,7 @@
             <div><p class="eyebrow">{{ $page->text('gallery_eyebrow', 'A Visual Journey') }}</p><h2 id="gallery-title">{{ $page->text('gallery_title', 'Beyond The Postcard') }}</h2></div>
             <p class="text-lg text-brand">{{ $page->text('gallery_text') }}</p>
         </div>
-        <ul class="grid grid-cols-2 gap-3 md:grid-cols-12">
+        <ul class="m-carousel grid grid-cols-2 gap-3 md:grid-cols-12">
             @foreach($gallery as $k => $g)
                 @php($span = [0 => 'md:col-span-3', 1 => 'md:col-span-3', 2 => 'md:col-span-6', 3 => 'md:col-span-6', 4 => 'md:col-span-3', 5 => 'md:col-span-3'][$k % 6])
                 <li class="group relative isolate h-56 overflow-hidden text-white on-dark sm:h-72 md:h-96 {{ $span }} {{ in_array($k % 6, [2, 3]) ? 'col-span-2' : '' }}">

@@ -157,3 +157,14 @@ Alpine.data('quiz', (keys, options, selectKeys = []) => ({
 
 document.documentElement.classList.add('js');
 Alpine.start();
+
+/* Mobile carousels (.m-carousel): thin progress bar under each, like the live site */
+document.querySelectorAll('.m-carousel').forEach((c) => {
+    const bar = document.createElement('div'); bar.className = 'm-progress'; bar.setAttribute('aria-hidden', 'true');
+    const fill = document.createElement('i'); bar.append(fill); c.after(bar);
+    const upd = () => {
+        const max = c.scrollWidth - c.clientWidth; const share = Math.max(max > 0 ? c.clientWidth / c.scrollWidth : 1, 0.15); const pos = max > 0 ? c.scrollLeft / max : 0;
+        fill.style.width = `${share * 100}%`; fill.style.transform = `translateX(${pos * (1 / share - 1) * 100}%)`;
+    };
+    c.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+});

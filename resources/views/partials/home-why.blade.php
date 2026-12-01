@@ -5,7 +5,7 @@
 <section class="section bg-cream" aria-labelledby="why-title">
     <div class="container-x">
         <x-section-heading id="why-title" :eyebrow="$page->text('why_eyebrow', 'Our Difference')" :title="$page->text('why_title', 'Why Choose Britain Trips')" :subtitle="$page->text('why_text')" />
-        <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul class="m-carousel grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             @foreach($lines('why_items', 5) as [$title, $text, $icon, $stat, $label])
                 <li class="flex flex-col bg-brand-soft p-7 text-white on-dark">
                     <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-accent"><x-icon :name="$icon ?: 'compass'" class="h-7 w-7" /></span>
