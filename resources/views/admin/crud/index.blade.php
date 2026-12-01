@@ -27,17 +27,18 @@
                     </td>
                 @endforeach
                 <td class="px-4 py-3">
-                    <div class="flex flex-wrap items-center justify-end gap-2">
+                    {{-- Row buttons: small rounded buttons on one line, filled Edit (goaustriatours.com admin style) --}}
+                    <div class="flex items-center justify-end gap-2 whitespace-nowrap">
                         @if($c['reorder'] ?? false)
-                            <form method="POST" action="{{ route($c['route'].'.move', [$item, 'dir' => 'up']) }}">@csrf<button class="rounded border border-brand/20 px-2 py-1" aria-label="Move up">&uarr;</button></form>
-                            <form method="POST" action="{{ route($c['route'].'.move', [$item, 'dir' => 'down']) }}">@csrf<button class="rounded border border-brand/20 px-2 py-1" aria-label="Move down">&darr;</button></form>
+                            <form method="POST" action="{{ route($c['route'].'.move', [$item, 'dir' => 'up']) }}">@csrf<button class="rounded border border-line bg-white px-2 py-1 hover:border-brand" aria-label="Move up" title="Move up">&uarr;</button></form>
+                            <form method="POST" action="{{ route($c['route'].'.move', [$item, 'dir' => 'down']) }}">@csrf<button class="rounded border border-line bg-white px-2 py-1 hover:border-brand" aria-label="Move down" title="Move down">&darr;</button></form>
                         @endif
-                        <a class="btn btn-outline !min-h-9 !px-3 !py-1" href="{{ route($c['route'].'.edit', $item) }}">Edit</a>
                         @if($c['duplicate'] ?? false)
-                            <form method="POST" action="{{ route($c['route'].'.duplicate', $item) }}">@csrf<button class="btn btn-outline !min-h-9 !px-3 !py-1">Duplicate</button></form>
+                            <form method="POST" action="{{ route($c['route'].'.duplicate', $item) }}">@csrf<button class="rounded border border-line bg-white px-3 py-1 hover:border-brand">Duplicate</button></form>
                         @endif
+                        <a class="rounded bg-brand px-3 py-1 text-white hover:bg-brand-dark" href="{{ route($c['route'].'.edit', $item) }}">Edit</a>
                         <form method="POST" action="{{ route($c['route'].'.destroy', $item) }}" data-confirm="Delete this {{ strtolower($c['label']) }}? This cannot be undone.">@csrf @method('DELETE')
-                            <button class="btn !min-h-9 !px-3 !py-1 border border-danger text-danger hover:bg-danger hover:text-white">Delete</button></form>
+                            <button class="rounded border border-red-300 bg-white px-3 py-1 text-red-800 hover:bg-red-50">Delete</button></form>
                     </div>
                 </td>
             </tr>

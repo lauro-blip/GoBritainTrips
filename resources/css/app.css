@@ -45,6 +45,7 @@
     --color-ink: #3C4045;            /* body text (AA on white and cream) */
     --color-success: #215339;        /* forest green: links, eyebrow dots */
     --color-danger: #B42318;
+    --color-line: #E5E1DA;           /* hairline borders (admin cards, tables, fields) */
 
     --shadow-card: 0 6px 24px -8px rgb(27 44 68 / 0.25);
     --breakpoint-xs: 30rem;
@@ -92,6 +93,28 @@
     .tile[aria-pressed='true'] { @apply border-highlight bg-surface; }
 
     .card { @apply overflow-hidden bg-white shadow-card ring-1 ring-brand/5; }
+
+    /* ADMIN ONLY (body.admin-ui): same look as the goaustriatours.com admin. Rounded cards with hairline borders,
+       pill buttons in sentence case, rounded fields, sand table headers. Public pages never carry .admin-ui. */
+    .admin-ui .card { @apply rounded-xl border border-line shadow-sm ring-0; }
+    .admin-ui main h1 { @apply text-[32px] leading-tight; }
+    .admin-ui .btn { @apply min-h-10 rounded-full px-5 py-2 font-sans text-sm normal-case tracking-normal; }
+    .admin-ui .btn-primary, .admin-ui .btn-dark { @apply bg-brand text-white hover:bg-brand-dark; }
+    .admin-ui .btn-outline { @apply border-2; }
+    .admin-ui .field-input { @apply rounded-lg border-line py-2.5 focus:ring-brand/20; }
+    .admin-ui .field-label { @apply text-ink; }
+    .admin-ui table thead { @apply bg-surface-alt; }
+    .admin-ui table th { @apply font-semibold text-brand; }
+    .admin-ui table tbody tr { @apply border-line; }
+    .admin-ui .link { @apply text-brand; }
+    .admin-ui trix-editor { @apply rounded-lg border-line bg-white; }
+    /* Enquiry status pills (dashboard + inbox) */
+    .pill { @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize; }
+    .pill-new { @apply bg-amber-100 text-amber-900; }
+    .pill-contacted { @apply bg-blue-100 text-blue-900; }
+    .pill-quoted { @apply bg-indigo-100 text-indigo-900; }
+    .pill-won { @apply bg-green-100 text-green-900; }
+    .pill-lost { @apply bg-red-100 text-red-900; }
 
     /* Section label: green dot + rule + uppercase text (live site "eyebrow") */
     .eyebrow { @apply mb-4 inline-flex items-center gap-2 font-sans text-[12px] font-semibold uppercase tracking-[0.2em] text-success; }

@@ -30,7 +30,7 @@
                 <td>{{ $e->email }}<br><span class="text-xs">{{ $e->phone_e164 }}</span></td>
                 <td>{{ $e->form_name }}@if($e->package_name)<br><span class="text-xs">{{ $e->package_name }}</span>@endif</td>
                 <td>{{ $e->tracking_last['utm_source'] ?? ($e->tracking_last['gclid'] ?? false ? 'google (gclid)' : '-') }}</td>
-                <td><span class="rounded-full bg-surface-alt px-2 py-0.5 text-xs font-semibold capitalize">{{ $e->status }}</span></td>
+                <td><span class="pill pill-{{ $e->status }}">{{ $e->status }}</span></td>
                 <td><span @class(['text-xs font-semibold', 'text-danger' => $e->ghl_status === 'failed', 'text-success' => $e->ghl_status === 'synced'])>{{ $e->ghl_status }}</span></td>
             </tr>
         @empty<tr><td colspan="7" class="px-4 py-6">No enquiries match.</td></tr>@endforelse

@@ -41,7 +41,7 @@ Local DB `gobritaintrips`, user `root`, empty password. Admin login comes from `
 10. `thank-you` is noindex and fires dataLayer `generate_lead` once (flashed session event). Form JS pushes `enquiry_submit`.
 
 ## Conventions
-Server-rendered Blade, one `<h1>` per page, SEO data via `App\Support\Seo` passed as `$seo`. Colours/fonts only via Tailwind tokens, never hard-coded. Keep JS small. Admin: plain Tailwind forms, no JS frameworks. Write a feature test for any new form/rule.
+Server-rendered Blade, one `<h1>` per page, SEO data via `App\Support\Seo` passed as `$seo`. Colours/fonts only via Tailwind tokens, never hard-coded. Keep JS small. Admin: plain Tailwind forms, no JS frameworks; its look copies the goaustriatours.com admin (collapsible sidebar in `layouts/admin.blade.php`, admin-only styles scoped under `body.admin-ui` in `app.css`, status pills `.pill-{status}`). Write a feature test for any new form/rule.
 
 ## Gotchas
 - **Performance**: XAMPP ships with OPcache OFF (`;zend_extension=opcache` in php.ini): enable it for realistic speed (TTFB ~1.3s to ~0.5s). Use `CACHE_STORE=file` (not `database`: every `<x-picture>` reads the cache). Below-the-fold sections use `.cv-auto` (content-visibility); skip it on sections whose contrast Lighthouse mis-measures. Keep `picture_info()` caching RELATIVE paths only.
