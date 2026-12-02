@@ -49,12 +49,12 @@ return [
         'api_version' => '2021-07-28',
     ],
 
-    // Countries offered on the phone field: [ISO code, label, dial code]. The first-listed US is the default.
+    // Countries offered on the phone field: [ISO code, label, dial code, optional text put in the number field (default = dial code)]. The first-listed US is the default.
     // Number rules per country live in App\Support\PhoneNumber (add rules there before adding a country here).
     'dial_codes' => [
         ['AU', 'Australia (+61)', '+61'],
         ['CA', 'Canada (+1)', '+1'],
-        ['VI', 'US Virgin Islands (+1)', '+1'],
+        ['VI', 'US Virgin Islands (+1-340)', '+1', '+1 340'],
         ['US', 'United States (+1)', '+1'],
     ],
     'default_country' => 'US',

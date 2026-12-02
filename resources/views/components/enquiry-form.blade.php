@@ -66,8 +66,8 @@
                 <div>
                     <label for="{{ $form }}-country_code" class="sr-only">Country</label>
                     <select id="{{ $form }}-country_code" name="country_code" class="field-input" @change="dialChange()">
-                        @foreach(config('gotour.dial_codes') as [$iso, $text, $dial])
-                            <option value="{{ $iso }}" data-dial="{{ $dial }}" @selected(old('country_code', config('gotour.default_country')) === $iso)>{{ $text }}</option>
+                        @foreach(config('gotour.dial_codes') as $c)
+                            <option value="{{ $c[0] }}" data-dial="{{ $c[2] }}" data-fill="{{ $c[3] ?? $c[2] }}" @selected(old('country_code', config('gotour.default_country')) === $c[0])>{{ $c[1] }}</option>
                         @endforeach
                     </select>
                 </div>

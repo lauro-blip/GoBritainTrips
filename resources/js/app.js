@@ -62,12 +62,16 @@ Alpine.data('enquiryForm', (formName) => ({
         const sel = this.$root.querySelector("select[name=country_code]");
         const input = this.$root.querySelector("input[name=phone]");
         if (!sel || !input) return;
-        const dials = [...sel.options].map((o) => o.dataset.dial).filter(Boolean);
-        const dial = sel.selectedOptions[0]?.dataset.dial || '';
+        const opt = sel.selectedOptions[0];
+        const fill = opt?.dataset.fill || '';
         let rest = input.value.trim();
-        const old = dials.sort((a, b) => b.length - a.length).find((d) => rest.startsWith(d));
-        if (old) rest = rest.slice(old.length).trim();
-        input.value = dial + ' ' + rest;
+        // drop the previous country's base code (+1 / +61), keep the digits after it
+        const base = [...new Set([...sel.options].map((o) => o.dataset.dial).filter(Boolean))].sort((x, y) => y.length - x.length).find((d) => rest.startsWith(d));
+        if (base) rest = rest.slice(base.length).trim();
+        // an area code already in the fill (+1 340) is not repeated
+        const area = fill.slice((opt?.dataset.dial || '').length).trim();
+        if (area && rest.startsWith(area)) rest = rest.slice(area.length).trim();
+        input.value = fill + ' ' + rest;
         if (this.errors.phone) this.errors.phone = '';
     },
     // Typing/pasting a different country's code ("+61...") switches the country to match; the code can't be deleted by accident.
@@ -76,8 +80,8 @@ Alpine.data('enquiryForm', (formName) => ({
         const input = this.$root.querySelector("input[name=phone]");
         if (!sel || !input) return;
         const v = input.value.trim();
-        if (v === '' ) { input.value = sel.selectedOptions[0]?.dataset.dial + ' '; return; }
-        if (!v.startsWith('+')) { input.value = (sel.selectedOptions[0]?.dataset.dial || '') + ' ' + v; return; }
+        if (v === '') { input.value = (sel.selectedOptions[0]?.dataset.fill || '') + ' '; return; }
+        if (!v.startsWith('+')) { input.value = (sel.selectedOptions[0]?.dataset.fill || '') + ' ' + v; return; }
         const dial = sel.selectedOptions[0]?.dataset.dial || '';
         if (v.startsWith(dial)) return;
         const match = [...sel.options].find((o) => v.startsWith(o.dataset.dial || '#'));
