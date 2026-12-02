@@ -76,4 +76,16 @@ class SiteTest extends TestCase
         $this->get("/packages/from-stonehenge-to-st-ives-a-7-day-chauffeur-journey")->assertOk()
             ->assertSee("Day 2: Stonehenge", false)->assertSee(",099", false)->assertSee("People going", false);
     }
+
+    public function test_quiz_shows_progress_text_and_tucks_optional_fields_away(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+        $this->assertStringContainsString('class="quiz-count', $html);                 // "Question 2 of 8" (filled in by the quiz script)
+        $this->assertStringContainsString('Add more details', $html);                  // travel date, second quote and special request are optional
+        $this->assertStringNotContainsString('value="both"', $html);                   // England / Wales only
+        // The required parts stay in the form: contact fields, the exact consent text and the captcha.
+        foreach (['name="first_name"', 'name="email"', 'name="phone"', 'name="consent"', 'captcha-slot'] as $needle) {
+            $this->assertStringContainsString($needle, $html);
+        }
+    }
 }

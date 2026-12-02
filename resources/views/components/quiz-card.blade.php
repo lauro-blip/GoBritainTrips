@@ -8,13 +8,15 @@
 <div x-data="quiz(@js($keys), @js($map), @js($steps->where('type', '!=', 'tiles')->pluck('key')->values()->all()))" x-ref="card" class="border-4 border-highlight bg-white p-5 text-ink shadow-card sm:p-6" id="quiz">
     <p class="text-center text-sm font-bold uppercase tracking-[0.2em] text-brand">Start your adventure</p>
 
-    <div class="mt-3 h-2 overflow-hidden rounded-full bg-surface-alt" role="progressbar" aria-label="Quiz progress" :aria-valuenow="progress" aria-valuemin="0" aria-valuemax="100">
+    <p class="quiz-count mt-2 text-center text-xs font-semibold uppercase tracking-wider text-ink" x-text="counter" aria-live="polite"></p>
+
+    <div class="mt-2 h-2 overflow-hidden rounded-full bg-surface-alt" role="progressbar" aria-label="Quiz progress" :aria-valuenow="progress" aria-valuemin="0" aria-valuemax="100">
         <div class="h-full rounded-full bg-accent transition-all" :style="`width:${progress}%`" style="width:0%"></div>
     </div>
 
-    <div class="quiz-steps mt-5 min-h-[17rem]">
+    <div class="quiz-steps mt-5 min-h-[17rem]" x-show="!final">
         @foreach($steps as $i => $step)
-            <fieldset x-show="step === {{ $i }}" x-cloak>
+            <fieldset x-show="step === {{ $i }}" x-cloak class="fade-up">
                 <legend class="mb-4 w-full text-center font-serif text-2xl font-semibold text-brand">
                     <span data-step-heading tabindex="-1" class="outline-none">{{ $step->question }}</span>
                 </legend>
@@ -44,6 +46,7 @@
 
                 <div class="mt-4 text-center">
                     <button type="button" class="link text-sm" x-show="step > 0" @click="back()">&larr; Back</button>
+                    <button type="button" class="ml-4 text-sm text-ink underline underline-offset-2 hover:text-brand" x-show="step > 1" x-cloak @click="restart()">Start again</button>
                 </div>
             </fieldset>
         @endforeach

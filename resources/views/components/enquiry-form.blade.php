@@ -76,6 +76,30 @@
             @if($submitted && $errors->first('phone'))<p class="field-error">{{ $errors->first('phone') }}</p>@endif
         </div>
 
+        @if($quiz)
+        <details class="group border border-brand-soft/20 bg-surface" @if($submitted && ($errors->has('travel_date') || $errors->has('second_quote') || $errors->has('message'))) open @endif>
+            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-sm font-semibold text-brand"><span>Add more details <span class="font-normal text-ink">(optional)</span></span><x-icon name="chevron-down" class="h-4 w-4 transition group-open:rotate-180" /></summary>
+            <div class="space-y-4 px-3 pb-4 pt-2">
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <x-field name="travel_date" label="Preferred travel date (approx.)" :form="$form" placeholder="e.g. June 2027" :old="$submitted" />
+                    <x-field name="second_quote" type="select" label="Would you like a second quote from a partner?" :form="$form"
+                             :options="['' => 'Select…'] + config('gotour.second_quote_options')" :old="$submitted" />
+                </div>
+
+                @if($extras && ! $quiz)
+                    <div class="grid gap-4 sm:grid-cols-3">
+                        <x-field name="time_of_year" type="select" label="Time of year" :form="$form" :old="$submitted"
+                                 :options="['' => 'Select', 'Spring' => 'Spring', 'Summer' => 'Summer', 'Autumn' => 'Autumn', 'Winter' => 'Winter']" />
+                        <x-field name="group_size" label="Group size" :form="$form" placeholder="e.g. 2" :old="$submitted" />
+                        <x-field name="nights" label="Nights" :form="$form" placeholder="e.g. 7" :old="$submitted" />
+                    </div>
+                @endif
+
+                <x-field name="message" type="textarea" label="Special request" :form="$form" placeholder="Anything we should know?" :old="$submitted" />
+
+            </div>
+        </details>
+        @else
         <div class="grid gap-4 sm:grid-cols-2">
             <x-field name="travel_date" label="Preferred travel date (approx.)" :form="$form" placeholder="e.g. June 2027" :old="$submitted" />
             <x-field name="second_quote" type="select" label="Would you like a second quote from a partner?" :form="$form"
@@ -92,6 +116,8 @@
         @endif
 
         <x-field name="message" type="textarea" label="Special request" :form="$form" placeholder="Anything we should know?" :old="$submitted" />
+
+        @endif
 
         {{-- Required consent: unticked by default, wording fixed in config/gotour.php --}}
         <div>

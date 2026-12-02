@@ -94,6 +94,7 @@ Alpine.data('enquiryForm', (formName) => ({
             } else if (res.ok) {
                 const body = await res.json();
                 this.success = true;
+                try { sessionStorage.removeItem('gbt_quiz'); } catch (e) { /* ignore */ }
                 pushEvent({ event: 'enquiry_submit', form_name: formName, ...(body.event || {}) });
                 setTimeout(() => (window.location.href = body.redirect), 400);
                 return;
@@ -116,7 +117,34 @@ Alpine.data('quiz', (keys, options, selectKeys = []) => ({
     step: 0,
     total: keys.length,
     answers: {},
+    advancing: false, // true for a moment after a tile is picked, so a double tap cannot skip a question
+    started: false,
     browsing: false, // true while the visitor arrows through a closed dropdown (Windows fires `change` per key press)
+    init() {
+        // Resume where the visitor left off if they navigated away and came back (this tab only).
+        try {
+            const saved = JSON.parse(sessionStorage.getItem('gbt_quiz') || 'null');
+            if (saved && saved.keys === keys.join(',') && saved.step > 0 && saved.step <= this.total) {
+                this.answers = saved.answers || {};
+                this.step = saved.step;
+                this.started = true;
+            }
+        } catch (e) { /* storage blocked: start fresh */ }
+        this.$watch('step', () => this.save());
+        this.$watch('answers', () => this.save());
+    },
+    save() {
+        try {
+            if (this.step === 0 && !Object.keys(this.answers).length) sessionStorage.removeItem('gbt_quiz');
+            else sessionStorage.setItem('gbt_quiz', JSON.stringify({ keys: keys.join(','), step: this.step, answers: this.answers }));
+        } catch (e) { /* ignore */ }
+    },
+    restart() {
+        this.answers = {};
+        this.step = 0;
+        this.started = false;
+        this.focusStep();
+    },
     get labels() {
         const out = {};
         keys.forEach((k) => { if (this.answers[k]) out[k] = options[k]?.[this.answers[k]] ?? this.answers[k]; });
@@ -124,9 +152,14 @@ Alpine.data('quiz', (keys, options, selectKeys = []) => ({
     },
     get final() { return this.step >= this.total; },
     get progress() { return Math.round((this.step / (this.total + 1)) * 100); },
+    get counter() { return this.final ? 'Last step: where to send your quote' : `Question ${this.step + 1} of ${this.total}`; },
     pick(key, value, auto = true) {
+        if (this.advancing) return;
         this.answers[key] = value;
-        if (auto) this.next();
+        if (!auto) return;
+        // A short pause so the chosen tile visibly "takes" before the next question appears.
+        this.advancing = true;
+        setTimeout(() => { this.advancing = false; this.next(); }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180);
     },
     // Dropdown steps advance on their own: on a mouse/touch pick straight away, from the keyboard on Enter
     // (arrow keys only browse the options).
@@ -138,7 +171,15 @@ Alpine.data('quiz', (keys, options, selectKeys = []) => ({
         if (this.browsing) { this.browsing = false; return; }
         if (e.target.value && this.step === index) this.next();
     },
-    next() { if (this.step < this.total) this.step++; this.focusStep(); },
+    next() {
+        if (this.step >= this.total) return;
+        const key = keys[this.step];
+        if (!this.started) { this.started = true; pushEvent({ event: 'quiz_start' }); }
+        pushEvent({ event: 'quiz_step', quiz_step: this.step + 1, quiz_step_key: key, quiz_answer: this.labels[key] || '' });
+        this.step++;
+        if (this.final) pushEvent({ event: 'quiz_complete', quiz_steps: this.total });
+        this.focusStep();
+    },
     back() {
         if (this.step > 0) this.step--;
         // No Next button, and re-choosing the same option fires no `change`, so reset a dropdown step on the way back.
@@ -150,7 +191,7 @@ Alpine.data('quiz', (keys, options, selectKeys = []) => ({
     focusStep() {
         this.$nextTick(() => {
             const heads = [...(this.$refs.card?.querySelectorAll('[data-step-heading]') ?? [])];
-            heads.find((el) => el.offsetParent !== null)?.focus();
+            heads.find((el) => el.offsetParent !== null)?.focus({ preventScroll: true });
         });
     },
 }));
