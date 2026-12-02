@@ -14,7 +14,7 @@
 @php
     $groups = [
         'overview' => ['Overview', [['admin.dashboard', 'Dashboard'], ['admin.enquiries.index', 'Enquiries']]],
-        'website' => ['Website', [['admin.pages.index', 'Pages'], ['admin.home-items.index', 'Home blocks'], ['admin.content-pages.index', 'Inner pages'], ['admin.design.edit', 'Design'], ['admin.media.index', 'Media']]],
+        'website' => ['Website', [['admin.pages.index', 'Pages'], ['admin.home-items.index', 'Home blocks'], ['admin.content-pages.index', 'Inner pages'], ['admin.menus.edit', 'Menus'], ['admin.design.edit', 'Design'], ['admin.media.index', 'Media']]],
         'tours' => ['Tours', [['admin.packages.index', 'Packages'], ['admin.tour-types.index', 'Tour types'], ['admin.destinations.index', 'Destinations'], ['admin.quiz.index', 'Quiz']]],
         'stories' => ['Stories', [['admin.blog.index', 'Blog'], ['admin.testimonials.index', 'Testimonials'], ['admin.faqs.index', 'FAQs']]],
         'settings' => ['Settings', [['admin.settings.edit', 'Site settings'], ['admin.trust.edit', 'Trust & tracking'], ['admin.ghl.edit', 'GoHighLevel'], ['admin.sheets.edit', 'Google Sheet'], ['admin.users.index', 'Admin users']]],
@@ -28,6 +28,7 @@
         'admin.pages.index' => '<path d="M14 3.5H6.8A1.8 1.8 0 0 0 5 5.3v13.4a1.8 1.8 0 0 0 1.8 1.8h10.4a1.8 1.8 0 0 0 1.8-1.8V8.5z"/><path d="M14 3.5v5h5M8.5 12.5h7M8.5 16h4.5"/>',
         'admin.home-items.index' => '<path d="m3.5 10.5 8.5-7 8.5 7"/><path d="M5.5 9v10.7a.8.8 0 0 0 .8.8h11.4a.8.8 0 0 0 .8-.8V9"/><path d="M9.5 20.5v-6h5v6"/>',
         'admin.content-pages.index' => '<path d="M8 3.5h9.2A1.8 1.8 0 0 1 19 5.3v12.4"/><path d="M15.5 7.5H6.3a1.8 1.8 0 0 0-1.8 1.8v9.4a1.8 1.8 0 0 0 1.8 1.8h7.4a1.8 1.8 0 0 0 1.8-1.8z"/><path d="M8 12h4M8 15.5h4"/>',
+        'admin.menus.edit' => '<path d="M4 6.5h16M4 12h16M4 17.5h10"/>',
         'admin.design.edit' => '<path d="M12 3a9 9 0 0 0 0 18c.9 0 1.4-.7 1.4-1.4 0-.4-.1-.7-.4-1-.2-.3-.4-.6-.4-1 0-.8.7-1.5 1.5-1.5h1.8A5.1 5.1 0 0 0 21 11c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11.5" r=".9"/><circle cx="10" cy="7.5" r=".9"/><circle cx="14.5" cy="7.5" r=".9"/><circle cx="17" cy="11" r=".9"/>',
         'admin.media.index' => '<rect x="3.5" y="4" width="17" height="16" rx="1.8"/><circle cx="9" cy="9.5" r="1.8"/><path d="m20.5 15.5-4.2-4.2a1.6 1.6 0 0 0-2.3 0L5.5 20"/>',
         'admin.packages.index' => '<rect x="3.5" y="7.5" width="17" height="12.5" rx="1.8"/><path d="M8.5 7.5V5.6a1.6 1.6 0 0 1 1.6-1.6h3.8a1.6 1.6 0 0 1 1.6 1.6v1.9M3.5 13h17"/>',

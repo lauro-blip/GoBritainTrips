@@ -12,7 +12,8 @@
         </div>
         <div class="flex items-center gap-4">
             <a href="{{ route('contact') }}" class="hidden underline underline-offset-2 hover:text-highlight sm:inline">Get Instant Quote</a>
-            <button type="button" class="btn btn-primary !min-h-8 !px-4 !py-1.5 !text-[12px]" data-enquiry>Start Your Adventure</button>
+            @php($hdr = \App\Support\Menus::header())
+            @if($hdr['cta_url'] !== '')<a href="{{ \App\Support\Menus::href($hdr['cta_url']) }}" class="btn btn-primary !min-h-8 !px-4 !py-1.5 !text-[12px]">{{ $hdr['cta_label'] }}</a>@else<button type="button" class="btn btn-primary !min-h-8 !px-4 !py-1.5 !text-[12px]" data-enquiry>{{ $hdr['cta_label'] }}</button>@endif
         </div>
     </div>
 </div>

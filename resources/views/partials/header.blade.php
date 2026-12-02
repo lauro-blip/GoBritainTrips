@@ -19,6 +19,10 @@
         ['Testimonials', 'Hear from travelers who have explored Britain with us and shared their unforgettable experiences.', route('testimonials'), 'img/ip-castles-history.webp'],
         ['Terms and Conditions', 'Find the essential details about our bookings, travel policies, and journey arrangements.', route('terms'), 'img/ip-cliffs-of-dover.webp'],
     ];
+    // Header items (Admin > Menus): order, labels, hidden items and custom links
+    $menuItems = collect(\App\Support\Menus::header()['items'])->reject(fn ($i) => $i['hidden'])->values();
+    $navHref = ['home' => route('home'), 'destinations' => url('/destinations'), 'vacations' => url('/vacations-experiences'), 'styles' => url('/travel-styles'), 'about' => route('about'), 'contact' => route('contact')];
+    $megaKey = ['destinations' => 'dest', 'vacations' => 'vac', 'styles' => 'style', 'about' => 'about'];
     $navBtn = 'nav-link flex min-h-11 items-center gap-1';
     $link = 'block py-2 text-sm font-medium text-brand hover:text-cta';
 @endphp
@@ -32,8 +36,14 @@
         </a>
 
         <nav class="hidden items-center lg:flex" aria-label="Main" @focusout="if (!$el.closest('header').contains($event.relatedTarget)) menu = null">
-            <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? '!text-highlight' : '' }}" @mouseenter="menu = null">Home</a>
-            @foreach([['dest', 'Destinations', url('/destinations')], ['vac', 'Vacations & Experiences', url('/vacations-experiences')], ['style', 'Travel Styles', url('/travel-styles')], ['about', 'About Us', route('about')]] as [$key, $label, $href])
+            @foreach($menuItems as $it)
+                @php
+                    $ik = $it['key'];
+                    $href = $ik === 'link' ? \App\Support\Menus::href($it['url']) : $navHref[$ik];
+                    $label = $it['label'];
+                @endphp
+                @if(isset($megaKey[$ik]))
+                    @php $key = $megaKey[$ik]; @endphp
                 {{-- Label = real link (hover opens the mega menu; on touch screens the first tap opens it, the second follows the link).
                      Chevron = separate toggle so keyboard users can open the menu without leaving the page. --}}
                 <div class="flex items-center" @pointerenter="if ($event.pointerType === 'mouse') menu = '{{ $key }}'">
@@ -44,8 +54,10 @@
                             :aria-expanded="menu === '{{ $key }}'" aria-label="{{ $label }} menu"
                             @click="menu = menu === '{{ $key }}' ? null : '{{ $key }}'"><x-icon name="chevron-down" class="h-4 w-4 transition" ::class="menu === '{{ $key }}' && 'rotate-180'" /></button>
                 </div>
+                @else
+                    <a href="{{ $href }}" class="nav-link {{ ($ik === 'home' ? request()->routeIs('home') : url()->current() === $href) ? '!text-highlight' : '' }}" @mouseenter="menu = null">{{ $label }}</a>
+                @endif
             @endforeach
-            <a href="{{ route('contact') }}" class="nav-link" @mouseenter="menu = null">Contact Us</a>
         </nav>
 
         <button type="button" class="inline-flex h-11 w-11 items-center justify-center text-white lg:hidden" @click="open = !open" :aria-expanded="open" aria-controls="mobile-nav" aria-label="Menu">
@@ -162,13 +174,22 @@
     {{-- ================= MOBILE NAV ================= --}}
     <nav id="mobile-nav" x-show="open" x-cloak class="max-h-[80vh] overflow-y-auto border-t border-white/10 bg-brand-dark lg:hidden" aria-label="Mobile">
         <ul class="container-x space-y-1 pb-24 pt-4 font-display text-sm uppercase tracking-wide">
-            <li><a href="{{ route('home') }}" class="block py-2.5">Home</a></li>
-            @foreach([
-                ['Destinations', url('/destinations'), [['England', url('/england')], ['Wales', url('/wales')]], $cities],
-                ['Vacations & Experiences', url('/vacations-experiences'), [['England’s Signature Locations', url('/signature-locations/england-signature-locations')], ['Wales’ Signature Locations', url('/signature-locations/wales-signature-locations')], ['By Traveler', url('/by-traveler')], ['All packages', route('packages.index')]], collect()],
-                ['Travel Styles', url('/travel-styles'), $styles->map(fn ($s) => [$s->name, $s->url()])->all(), collect()],
-                ['About Us', route('about'), [['Meet Our Team', url('/meet-our-team')], ['Testimonials', route('testimonials')], ['FAQs', route('faqs')], ['Terms and Conditions', route('terms')]], collect()],
-            ] as [$label, $href, $subs, $more])
+            @php
+                $mobileGroups = [
+                    'destinations' => [[['England', url('/england')], ['Wales', url('/wales')]], $cities],
+                    'vacations' => [[['England’s Signature Locations', url('/signature-locations/england-signature-locations')], ['Wales’ Signature Locations', url('/signature-locations/wales-signature-locations')], ['By Traveler', url('/by-traveler')], ['All packages', route('packages.index')]], collect()],
+                    'styles' => [$styles->map(fn ($s) => [$s->name, $s->url()])->all(), collect()],
+                    'about' => [[['Meet Our Team', url('/meet-our-team')], ['Testimonials', route('testimonials')], ['FAQs', route('faqs')], ['Terms and Conditions', route('terms')]], collect()],
+                ];
+            @endphp
+            @foreach($menuItems as $it)
+                @php
+                    $ik = $it['key'];
+                    $href = $ik === 'link' ? \App\Support\Menus::href($it['url']) : $navHref[$ik];
+                    $label = $it['label'];
+                @endphp
+                @if(isset($mobileGroups[$ik]))
+                    @php [$subs, $more] = $mobileGroups[$ik]; @endphp
                 <li x-data="{ o: false }">
                     <div class="flex items-center justify-between"><a href="{{ $href }}" class="block flex-1 py-2.5">{{ $label }}</a>
                         <button type="button" class="flex h-11 w-11 items-center justify-center" @click="o = !o" :aria-expanded="o" aria-label="{{ $label }} submenu"><x-icon name="chevron-down" class="h-5 w-5 transition" ::class="o && 'rotate-180'" /></button></div>
@@ -177,8 +198,10 @@
                         @foreach($more as $c)<li><a href="{{ $c->url() }}" class="block py-1.5 pl-3 text-white/70">{{ $c->name }}</a></li>@endforeach
                     </ul>
                 </li>
+                @else
+                    <li><a href="{{ $href }}" class="block py-2.5">{{ $label }}</a></li>
+                @endif
             @endforeach
-            <li><a href="{{ route('contact') }}" class="block py-2.5">Contact Us</a></li>
         </ul>
     </nav>
 </header>

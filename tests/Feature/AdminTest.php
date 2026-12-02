@@ -43,7 +43,7 @@ class AdminTest extends TestCase
     {
         $this->actingAs($this->admin, 'admin');
         foreach (['/admin', '/admin/enquiries', '/admin/packages', '/admin/packages/create', '/admin/tour-types', '/admin/destinations', '/admin/quiz', '/admin/pages',
-            '/admin/home-items', '/admin/home-items/create', '/admin/content-pages', '/admin/content-pages/create', '/admin/testimonials', '/admin/faqs', '/admin/blog', '/admin/media', '/admin/settings', '/admin/users', '/admin/users/create'] as $url) {
+            '/admin/home-items', '/admin/home-items/create', '/admin/content-pages', '/admin/content-pages/create', '/admin/testimonials', '/admin/faqs', '/admin/blog', '/admin/media', '/admin/settings', '/admin/trust', '/admin/ghl', '/admin/sheets', '/admin/design', '/admin/menus', '/admin/users', '/admin/users/create'] as $url) {
             $this->get($url)->assertOk();
         }
         $this->get('/admin/packages/'.Package::first()->id.'/edit')->assertOk();
@@ -214,6 +214,42 @@ class AdminTest extends TestCase
         $this->get('/admin/design')->assertOk();
         $this->get('/')->assertDontSee('--color-cta: #0000ff', false);
         $this->assertNull(\App\Models\Setting::get('design_cta'));   // preview never saved
+    }
+
+    public function test_menus_screen_controls_the_header_top_bar_and_footer(): void
+    {
+        $this->actingAs($this->admin, 'admin');
+        $this->get('/')->assertOk()->assertSee('Vacations &amp; Experiences', false)->assertSee('Start Your Adventure')->assertSee('All rights reserved');
+        $this->get('/admin/menus')->assertOk()->assertSee('Header menu');
+
+        $header = \App\Support\Menus::defaultHeader();
+        $header['items'][2]['hidden'] = true;                     // hide "Vacations & Experiences"
+        $header['items'][1]['label'] = 'Where to go';             // rename "Destinations"
+        $header['items'][] = ['key' => 'link', 'label' => 'Spring offers', 'url' => '/packages', 'hidden' => false];
+        $header['items'][] = ['key' => 'link', 'label' => 'Bad link', 'url' => 'javascript:alert(1)', 'hidden' => false];   // dropped
+        $header['cta_label'] = 'Get a quote'; $header['cta_url'] = '/contact-us';
+        $footer = \App\Support\Menus::defaultFooter();
+        $footer['columns'][1]['hidden'] = true;                   // hide Explore
+        $footer['columns'][] = ['key' => 'links', 'title' => 'Plan', 'hidden' => false, 'links' => [['label' => 'Our FAQs', 'url' => '/faqs']]];
+        $footer['bottom_links'][] = ['label' => 'Blog', 'url' => '/blog'];
+        $footer['copyright'] = '(c) {year} {brand}';
+
+        $this->put('/admin/menus', ['header_json' => json_encode($header), 'footer_json' => json_encode($footer)])->assertRedirect('/admin/menus');
+
+        $html = $this->get('/')->assertOk()->getContent();
+        $this->assertStringContainsString('Where to go', $html);
+        $this->assertStringContainsString('Spring offers', $html);
+        $this->assertStringNotContainsString('javascript:alert', $html);
+        $this->assertStringNotContainsString('aria-label="Vacations &amp; Experiences menu"', $html);   // hidden item is gone
+        $this->assertStringContainsString('Get a quote', $html);
+        $this->assertStringContainsString('(c) '.date('Y').' ', $html);
+        $this->assertStringContainsString('>Plan<', $html);
+        $this->assertStringContainsString('Our FAQs', $html);
+        $this->assertStringContainsString('>Blog<', $html);
+        $this->assertStringNotContainsString('>Explore<', $html);
+
+        $this->post('/admin/menus/reset')->assertRedirect('/admin/menus');
+        $this->get('/')->assertSee('Vacations &amp; Experiences', false)->assertSee('Start Your Adventure');
     }
 
     public function test_enquiry_status_notes_and_csv_export(): void

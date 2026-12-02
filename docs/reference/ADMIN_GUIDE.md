@@ -62,3 +62,11 @@ Add people (password at least 10 characters). You cannot delete yourself or the 
 
 ## Things that are not in the admin
 The GoHighLevel token, database details and mail settings live in the server's `.env` file and are changed by a developer.
+
+
+## Menus, Design, Trust & tracking, GoHighLevel, Google Sheet
+- **Menus**: rename, reorder or hide the header items, add your own links, change the top bar button, and arrange the footer columns, bottom links and copyright line. "Reset" brings back the original.
+- **Design**: pick a palette or set each colour, choose fonts and the button shape. "Readability" turns red when text would be hard to read. "Preview on the site" shows it only to you until you press Save.
+- **Trust & tracking**: phone, email, memberships, review summary, response promise and the tracking IDs (Tag Manager, Google Ads, Meta Pixel, Clarity). Leave a field blank to keep it off the site.
+- **GoHighLevel**: paste the token and Location ID, press Test connection, then Create missing fields (once).
+- **Google Sheet**: follow `GOOGLE_SHEET.md`, paste the web app URL and secret, press Send a test row.

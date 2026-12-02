@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\GhlController;
 use App\Http\Controllers\Admin\HomeItemController;
 use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\PackageController;
 use App\Http\Controllers\Admin\PackageImageController;
 use App\Http\Controllers\Admin\PageController;
@@ -90,6 +91,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('pages', [PageController::class, 'index'])->name('pages.index');
         Route::get('pages/{page}/edit', [PageController::class, 'edit'])->name('pages.edit');
         Route::put('pages/{page}', [PageController::class, 'update'])->name('pages.update');
+
+        Route::get('menus', [MenuController::class, 'edit'])->name('menus.edit');
+        Route::put('menus', [MenuController::class, 'update'])->name('menus.update');
+        Route::post('menus/reset', [MenuController::class, 'reset'])->name('menus.reset');
 
         Route::get('design', [DesignController::class, 'edit'])->name('design.edit');
         Route::put('design', [DesignController::class, 'update'])->name('design.update');
