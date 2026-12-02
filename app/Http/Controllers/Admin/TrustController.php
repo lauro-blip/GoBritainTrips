@@ -45,9 +45,8 @@ class TrustController extends Controller
             'review_summary' => ['Summary (e.g. "Rated 4.9 from 120 Google reviews")', 'text'],
             'review_url' => ['Link to the reviews page (optional)', 'text'],
         ],
-        'Quiz box (the heading above the quiz and the three reassurance lines under it; blank = the default wording)' => [
-            'quiz_heading' => ['Heading above the quiz', 'text'],
-            'quiz_review_line' => ['Review line under the heading (only claim what is true and current)', 'text'],
+        'Quiz box (the title in the navy band and the three reassurance lines at the bottom; blank = the default wording)' => [
+            'quiz_heading' => ['Title in the navy band', 'text'],
             'quiz_assure_1' => ['Reassurance 1', 'text'],
             'quiz_assure_2' => ['Reassurance 2', 'text'],
             'quiz_assure_3' => ['Reassurance 3', 'text'],

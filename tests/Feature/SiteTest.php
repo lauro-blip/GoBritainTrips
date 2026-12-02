@@ -81,9 +81,9 @@ class SiteTest extends TestCase
     {
         $html = $this->get('/')->assertOk()->getContent();
         $this->assertStringNotContainsString('role="progressbar"', $html);          // no progress bar or text
-        $this->assertStringContainsString('Complete the Survey Below to Unlock Our Best Travel Packages', $html);
-        $this->assertStringContainsString('4.9/5 from 456+ verified Google reviews', $html);
-        foreach (['Free. No Obligation', 'Your Data Stays Private', 'Support All The Way'] as $line) {
+        $this->assertStringContainsString('Your Britain Trip, In 30 Seconds', $html);
+        $this->assertStringContainsString('Traveler Rating', $html);
+        foreach (['Free. No Obligation', 'Your Data Stays Private', 'Support All the Way'] as $line) {
             $this->assertStringContainsString($line, $html);
         }
         $this->assertStringContainsString('Add more details', $html);                  // travel date, second quote and special request are optional

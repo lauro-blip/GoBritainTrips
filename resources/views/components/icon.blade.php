@@ -58,8 +58,8 @@
         'quiz-help' => '<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"><circle cx="24" cy="24" r="19"/><path d="M17.500 19.500a6.500 6.500 0 1 1 9.500 5.700c-2 1.200-3 2.300-3 4.800"/></g><circle cx="24" cy="35" r="2.200" fill="currentColor"/>',
     ];
     $flags = [
-        'england' => '<svg viewBox="0 0 24 16" class="'.e($class).'" aria-hidden="true" focusable="false"><rect width="24" height="16" fill="#fff" stroke="#c9ccd1"/><rect x="10" width="4" height="16" fill="#C8102E"/><rect y="6" width="24" height="4" fill="#C8102E"/></svg>',
-        'wales' => '<svg viewBox="0 0 24 16" class="'.e($class).'" aria-hidden="true" focusable="false"><rect width="24" height="8" fill="#fff" stroke="#c9ccd1"/><rect y="8" width="24" height="8" fill="#00B140"/><circle cx="12" cy="8" r="3.2" fill="#C8102E"/></svg>',
+        'england' => '<svg viewBox="0 0 24 16" preserveAspectRatio="xMidYMid slice" class="'.e($class).'" aria-hidden="true" focusable="false"><rect width="24" height="16" fill="#fff" stroke="#c9ccd1"/><rect x="10" width="4" height="16" fill="#C8102E"/><rect y="6" width="24" height="4" fill="#C8102E"/></svg>',
+        'wales' => '<svg viewBox="0 0 24 16" preserveAspectRatio="xMidYMid slice" class="'.e($class).'" aria-hidden="true" focusable="false"><rect width="24" height="8" fill="#fff" stroke="#c9ccd1"/><rect y="8" width="24" height="8" fill="#00B140"/><circle cx="12" cy="8" r="3.2" fill="#C8102E"/></svg>',
     ];
 @endphp
 @if(isset($quiz[$name]))
