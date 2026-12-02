@@ -107,9 +107,9 @@
                     <div class="p-6 pt-24">
                         <h3 class="!text-4xl !text-white"><a href="{{ route('tours.show', $t->slug) }}" class="hover:text-highlight">{{ $t->name }}</a></h3>
                         <p class="mt-2 text-sm">{{ $t->short_description }}</p>
-                        <div class="mt-5 flex flex-wrap gap-3">
-                            <button type="button" class="btn btn-primary !px-4 !py-2.5 !text-[12px]" data-enquiry data-topic="I am interested in a {{ $t->name }} tour.">Get a Quote</button>
-                            <button type="button" class="btn btn-outline-light !px-4 !py-2.5 !text-[12px]" data-enquiry data-topic="I have a question about {{ $t->name }} tours: ">Ask Us a Question</button>
+                        <div class="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3">
+                            <button type="button" class="btn btn-primary !px-2 !py-2.5 !text-[11px] max-sm:leading-tight sm:!px-4 sm:!text-[12px]" data-enquiry data-topic="I am interested in a {{ $t->name }} tour.">Get a Quote</button>
+                            <button type="button" class="btn btn-outline-light !px-2 !py-2.5 !text-[11px] max-sm:leading-tight sm:!px-4 sm:!text-[12px]" data-enquiry data-topic="I have a question about {{ $t->name }} tours: ">Ask Us a Question</button>
                         </div>
                     </div>
                 </article>
