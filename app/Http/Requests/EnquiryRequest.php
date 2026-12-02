@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Services\RecaptchaVerifier;
+use App\Support\PhoneNumber;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -26,7 +27,7 @@ class EnquiryRequest extends FormRequest
 
     public function rules(): array
     {
-        $codes = collect(config('gotour.dial_codes'))->pluck(0)->unique()->all();
+        $codes = collect(config('gotour.dial_codes'))->pluck(0)->all();
 
         return [
             'form_name' => ['required', Rule::in(self::FORMS)],
@@ -35,10 +36,10 @@ class EnquiryRequest extends FormRequest
             'last_name' => ['required', 'string', 'max:80'],
             'email' => ['required', 'email:rfc', 'max:190'],
             'country_code' => ['required', Rule::in($codes)],
-            'phone' => ['required', 'string', 'max:30', 'regex:/^[0-9 ()\-.]+$/', function ($attr, $value, $fail) {
-                $digits = strlen(preg_replace('/\D/', '', $value));
-                if ($digits < 5 || $digits > 14) {
-                    $fail('Please enter a valid phone number.');
+            'phone' => ['required', 'string', 'max:30', 'regex:/^\+?[0-9 ()\-.]+$/', function ($attr, $value, $fail) {
+                $result = PhoneNumber::parse((string) $this->input('country_code'), $value);
+                if (! $result['ok']) {
+                    $fail($result['error']);
                 }
             }],
             'travel_date' => ['nullable', 'string', 'max:60'],
@@ -65,6 +66,7 @@ class EnquiryRequest extends FormRequest
             'email.email' => 'Please enter a valid email address.',
             'phone.required' => 'Please enter your phone number.',
             'phone.regex' => 'Please enter a valid phone number (digits only).',
+            'country_code.in' => 'Please choose a country for your phone number.',
             'consent.accepted' => 'You must tick the consent box to send your enquiry.',
             'g-recaptcha-response.required' => 'Please tick "I\'m not a robot".',
         ];

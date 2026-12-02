@@ -1,13 +1,17 @@
-@props(['name', 'label', 'form', 'type' => 'text', 'required' => false, 'options' => null, 'placeholder' => null, 'autocomplete' => null, 'rows' => 3, 'value' => null, 'old' => false])
+@props(['name', 'label', 'form', 'type' => 'text', 'required' => false, 'options' => null, 'placeholder' => null, 'autocomplete' => null, 'rows' => 3, 'value' => null, 'old' => false, 'compact' => false])
 @php
     $id = $form.'-'.$name;
     // Server errors/old input only for the form that was actually submitted (non-JS fallback).
     $serverError = $old ? $errors->first($name) : null;
     $current = $old ? old($name, $value) : $value;
     $describedBy = $id.'-error';
+    // compact (popup forms): the label is visually hidden (still read by screen readers) and the placeholder carries it.
+    if ($compact && $type !== 'select') {
+        $placeholder = $label.($required ? ' *' : '');
+    }
 @endphp
 <div {{ $attributes->only('class') }}>
-    <label for="{{ $id }}" class="field-label">{{ $label }}@if($required) <span aria-hidden="true">*</span><span class="sr-only">(required)</span>@endif</label>
+    <label for="{{ $id }}" class="{{ $compact ? 'sr-only' : 'field-label' }}">{{ $label }}@if($required) <span aria-hidden="true">*</span><span class="sr-only">(required)</span>@endif</label>
     @if($type === 'select')
         <select id="{{ $id }}" name="{{ $name }}" class="field-input" @required($required) aria-describedby="{{ $describedBy }}"
                 :aria-invalid="errors.{{ $name }} ? 'true' : 'false'" @if($serverError) aria-invalid="true" @endif>

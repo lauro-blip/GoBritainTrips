@@ -57,7 +57,35 @@ Alpine.data('enquiryForm', (formName) => ({
     sending: false,
     success: false,
     formError: '',
+    // Phone: the selected country's dial code lives IN the number field ("+61 431 862 705"). The server checks the whole number.
+    dialChange() {
+        const sel = this.$root.querySelector("select[name=country_code]");
+        const input = this.$root.querySelector("input[name=phone]");
+        if (!sel || !input) return;
+        const dials = [...sel.options].map((o) => o.dataset.dial).filter(Boolean);
+        const dial = sel.selectedOptions[0]?.dataset.dial || '';
+        let rest = input.value.trim();
+        const old = dials.sort((a, b) => b.length - a.length).find((d) => rest.startsWith(d));
+        if (old) rest = rest.slice(old.length).trim();
+        input.value = dial + ' ' + rest;
+        if (this.errors.phone) this.errors.phone = '';
+    },
+    // Typing/pasting a different country's code ("+61...") switches the country to match; the code can't be deleted by accident.
+    phoneTyped() {
+        const sel = this.$root.querySelector("select[name=country_code]");
+        const input = this.$root.querySelector("input[name=phone]");
+        if (!sel || !input) return;
+        const v = input.value.trim();
+        if (v === '' ) { input.value = sel.selectedOptions[0]?.dataset.dial + ' '; return; }
+        if (!v.startsWith('+')) { input.value = (sel.selectedOptions[0]?.dataset.dial || '') + ' ' + v; return; }
+        const dial = sel.selectedOptions[0]?.dataset.dial || '';
+        if (v.startsWith(dial)) return;
+        const match = [...sel.options].find((o) => v.startsWith(o.dataset.dial || '#'));
+        if (match) { sel.value = match.value; }
+    },
     init() {
+        const phone = this.$root.querySelector("input[name=phone]");
+        if (phone && !phone.value.trim()) this.dialChange();
         const slot = this.$el.querySelector('.captcha-slot');
         if (!slot) return;
         // Render the checkbox when the form is actually on screen (also true when the modal opens).

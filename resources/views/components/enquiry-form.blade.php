@@ -7,6 +7,7 @@
     'quiz' => false,            // inside the hero quiz: add the quiz answers as hidden fields
     'quizKeys' => [],
     'bindPackage' => false,     // modal: package_id / form_name come from the parent Alpine scope (packageId)
+    'compact' => false,         // popup: labels hidden (placeholders instead) so the form fits without scrolling
 ])
 @php
     $form = $uid ?: $formName.($package ? '-'.$package->id : '');
@@ -21,7 +22,7 @@
         <p>Taking you to the next step&hellip;</p>
     </div>
 
-    <form method="POST" action="{{ route('enquiry.store') }}" x-show="!success" @submit.prevent="submit" novalidate class="space-y-4" aria-label="Enquiry form">
+    <form method="POST" action="{{ route('enquiry.store') }}" x-show="!success" @submit.prevent="submit" novalidate class="{{ $compact ? 'space-y-3' : 'space-y-4' }}" aria-label="Enquiry form">
         @csrf
         @if($bindPackage)
             <input type="hidden" name="form_name" :value="packageId ? 'package_quote' : '{{ $formName }}'">
@@ -48,27 +49,32 @@
             <p class="bg-danger/10 p-3 text-sm font-semibold text-danger" role="alert">Please check the highlighted fields.</p>
         @endif
 
-        <div class="grid gap-4 sm:grid-cols-2">
-            <x-field name="first_name" label="First name" :form="$form" required autocomplete="given-name" :old="$submitted" />
-            <x-field name="last_name" label="Last name" :form="$form" required autocomplete="family-name" :old="$submitted" />
+        <div class="grid gap-4 sm:grid-cols-2 {{ $compact ? '!gap-3' : '' }}">
+            <x-field name="first_name" label="First name" :form="$form" required autocomplete="given-name" :old="$submitted" :compact="$compact" />
+            <x-field name="last_name" label="Last name" :form="$form" required autocomplete="family-name" :old="$submitted" :compact="$compact" />
         </div>
-        <x-field name="email" type="email" label="Email" :form="$form" required autocomplete="email" :old="$submitted" />
+        <x-field name="email" type="email" label="Email" :form="$form" required autocomplete="email" :old="$submitted" :compact="$compact" />
 
         <div>
-            <span class="field-label" id="{{ $form }}-phone-label">Phone <span aria-hidden="true">*</span><span class="sr-only">(required)</span></span>
-            <div class="grid grid-cols-[minmax(0,9rem)_1fr] gap-2" role="group" aria-labelledby="{{ $form }}-phone-label">
+            @if($compact)
+                <span class="sr-only" id="{{ $form }}-phone-label">Phone (required)</span>
+            @else
+                <span class="field-label" id="{{ $form }}-phone-label">Phone <span aria-hidden="true">*</span><span class="sr-only">(required)</span></span>
+            @endif
+            {{-- Picking a country writes its dial code into the number field (enquiryForm.dialChange in app.js); the server then checks the whole number. --}}
+            <div class="grid grid-cols-[minmax(0,10.5rem)_1fr] gap-2" role="group" aria-labelledby="{{ $form }}-phone-label">
                 <div>
-                    <label for="{{ $form }}-country_code" class="sr-only">Country code</label>
-                    <select id="{{ $form }}-country_code" name="country_code" class="field-input" autocomplete="tel-country-code">
-                        @foreach(config('gotour.dial_codes') as $c)
-                            <option value="{{ $c[0] }}" @selected(old('country_code', '+1') === $c[0])>{{ $c[1] }}</option>
+                    <label for="{{ $form }}-country_code" class="sr-only">Country</label>
+                    <select id="{{ $form }}-country_code" name="country_code" class="field-input" @change="dialChange()">
+                        @foreach(config('gotour.dial_codes') as [$iso, $text, $dial])
+                            <option value="{{ $iso }}" data-dial="{{ $dial }}" @selected(old('country_code', config('gotour.default_country')) === $iso)>{{ $text }}</option>
                         @endforeach
                     </select>
                 </div>
                 <div>
                     <label for="{{ $form }}-phone" class="sr-only">Phone number</label>
-                    <input id="{{ $form }}-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" class="field-input" required
-                           placeholder="Phone number" value="{{ $submitted ? old('phone') : '' }}"
+                    <input id="{{ $form }}-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" class="field-input" required maxlength="30"
+                           placeholder="Phone number *" value="{{ $submitted ? old('phone') : '' }}" @input="phoneTyped()"
                            aria-describedby="{{ $form }}-phone-error" :aria-invalid="errors.phone || errors.country_code ? 'true' : 'false'">
                 </div>
             </div>
@@ -100,22 +106,22 @@
             </div>
         </details>
         @else
-        <div class="grid gap-4 sm:grid-cols-2">
-            <x-field name="travel_date" label="Preferred travel date (approx.)" :form="$form" placeholder="e.g. June 2027" :old="$submitted" />
-            <x-field name="second_quote" type="select" label="Would you like a second quote from a partner?" :form="$form"
-                     :options="['' => 'Select…'] + config('gotour.second_quote_options')" :old="$submitted" />
+        <div class="grid gap-4 {{ $compact ? 'grid-cols-2 !gap-3' : 'sm:grid-cols-2' }}">
+            <x-field name="travel_date" :label="$compact ? 'Travel date (approx.)' : 'Preferred travel date (approx.)'" :form="$form" placeholder="e.g. June 2027" :old="$submitted" :compact="$compact" />
+            <x-field name="second_quote" type="select" label="Would you like a second quote from a partner?" :form="$form" :compact="$compact"
+                     :options="['' => $compact ? 'Second partner quote?' : 'Select…'] + config('gotour.second_quote_options')" :old="$submitted" />
         </div>
 
         @if($extras && ! $quiz)
-            <div class="grid gap-4 sm:grid-cols-3">
-                <x-field name="time_of_year" type="select" label="Time of year" :form="$form" :old="$submitted"
-                         :options="['' => 'Select', 'Spring' => 'Spring', 'Summer' => 'Summer', 'Autumn' => 'Autumn', 'Winter' => 'Winter']" />
-                <x-field name="group_size" label="Group size" :form="$form" placeholder="e.g. 2" :old="$submitted" />
-                <x-field name="nights" label="Nights" :form="$form" placeholder="e.g. 7" :old="$submitted" />
+            <div class="grid gap-4 {{ $compact ? 'grid-cols-3 !gap-2' : 'sm:grid-cols-3' }}">
+                <x-field name="time_of_year" type="select" label="Time of year" :form="$form" :old="$submitted" :compact="$compact"
+                         :options="['' => $compact ? 'Time of year' : 'Select', 'Spring' => 'Spring', 'Summer' => 'Summer', 'Autumn' => 'Autumn', 'Winter' => 'Winter']" />
+                <x-field name="group_size" label="Group size" :form="$form" placeholder="e.g. 2" :old="$submitted" :compact="$compact" />
+                <x-field name="nights" label="Nights" :form="$form" placeholder="e.g. 7" :old="$submitted" :compact="$compact" />
             </div>
         @endif
 
-        <x-field name="message" type="textarea" label="Special request" :form="$form" placeholder="Anything we should know?" :old="$submitted" />
+        <x-field name="message" type="textarea" label="Special request" :form="$form" placeholder="Anything we should know?" :old="$submitted" :compact="$compact" :rows="$compact ? 2 : 3" />
 
         @endif
 

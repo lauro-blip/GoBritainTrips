@@ -6,11 +6,11 @@
             <button type="button" class="absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center text-brand hover:bg-surface" @click="open = false" aria-label="Close">
                 <x-icon name="close" />
             </button>
-            <h2 id="modal-title" class="pr-10 text-2xl sm:text-3xl">{{ setting('modal_heading') }}</h2>
-            <p class="mb-5 mt-1 text-sm">Takes less than a minute. No obligation.</p>
+            <h2 id="modal-title" class="pr-10 text-xl sm:text-3xl">{{ setting('modal_heading') }}</h2>
+            <p class="mb-4 mt-1 text-sm">Takes less than a minute. No obligation.</p>
             <template x-if="open">
                 <div x-init="if (topic) $nextTick(() => { const t = $el.querySelector('textarea[name=message]'); if (t && !t.value) t.value = topic; })">
-                    <x-enquiry-form form-name="header_modal" uid="modal" :extras="true" :bind-package="true" submit="Get my free quote" />
+                    <x-enquiry-form form-name="header_modal" uid="modal" :extras="true" :compact="true" :bind-package="true" submit="Get my free quote" />
                 </div>
             </template>
         </div>

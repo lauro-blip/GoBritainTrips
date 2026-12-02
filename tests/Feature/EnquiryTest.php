@@ -24,7 +24,7 @@ class EnquiryTest extends TestCase
         return array_merge([
             'form_name' => 'contact_page',
             'first_name' => 'Jane', 'last_name' => 'Doe', 'email' => 'jane@example.com',
-            'country_code' => '+44', 'phone' => '07700 900123',
+            'country_code' => 'AU', 'phone' => '+61 431 862 705',
             'consent' => '1', 'g-recaptcha-response' => 'token',
         ], $over);
     }
@@ -80,10 +80,67 @@ class EnquiryTest extends TestCase
         $this->assertNotNull($e->ip_address);
         $this->assertSame('PHPUnit-UA', $e->user_agent);
         $this->assertSame('https://gobritaintrips.test/packages/x', $e->page_url);
-        $this->assertSame('+447700900123', $e->phone_e164);
+        $this->assertSame('+61431862705', $e->phone_e164);
+        $this->assertSame('+61', $e->phone_country_code);
+        $this->assertSame('431862705', $e->phone_national);
         $this->assertSame($package->id, $e->package_id);
         $this->assertSame($package->title, $e->package_name);
         $this->assertSame('disabled', $e->ghl_status);
+    }
+
+    /** @dataProvider goodPhones */
+    public function test_real_looking_phone_numbers_are_accepted(string $country, string $phone, string $e164): void
+    {
+        $this->captcha(true);
+        $this->postJson('/enquiry', $this->payload(['country_code' => $country, 'phone' => $phone]))->assertOk();
+        $this->assertSame($e164, Enquiry::firstOrFail()->phone_e164);
+    }
+
+    public static function goodPhones(): array
+    {
+        return [
+            'US typed with the code' => ['US', '+1 415 867 2043', '+14158672043'],
+            'US national only (no JS)' => ['US', '(415) 867-2043', '+14158672043'],
+            'US with trunk 1' => ['US', '1 415 867 2043', '+14158672043'],
+            'Canada' => ['CA', '+1 604 782 9145', '+16047829145'],
+            'US Virgin Islands' => ['VI', '+1 340 774 6283', '+13407746283'],
+            'Australia mobile' => ['AU', '+61 431 862 705', '+61431862705'],
+            'Australia national with 0' => ['AU', '0431 862 705', '+61431862705'],
+            'Australia landline' => ['AU', '+61 2 9374 4821', '+61293744821'],
+        ];
+    }
+
+    /** @dataProvider badPhones */
+    public function test_spam_and_invalid_phone_numbers_are_rejected(string $country, string $phone): void
+    {
+        $this->captcha(true);
+        $this->postJson('/enquiry', $this->payload(['country_code' => $country, 'phone' => $phone]))
+            ->assertStatus(422)->assertJsonValidationErrors('phone');
+        $this->assertSame(0, Enquiry::count());
+    }
+
+    public static function badPhones(): array
+    {
+        return [
+            'too short' => ['US', '+1 415 867'],
+            'too long' => ['US', '+1 415 867 2043 99'],
+            'area code starts with 1' => ['US', '+1 115 867 2043'],
+            'exchange starts with 0' => ['US', '+1 415 067 2043'],
+            'all the same digit' => ['US', '+1 555 555 5555'],
+            'ascending run' => ['US', '+1 212 345 6789'],
+            '1234567890' => ['US', '+1 123 456 7890'],
+            'fictional 555-01xx' => ['US', '+1 212 555 0123'],
+            'toll free' => ['US', '+1 800 867 2043'],
+            'N11 area code' => ['US', '+1 911 867 2043'],
+            'repeating pair' => ['US', '+1 415 212 1212'],
+            'VI must be 340' => ['VI', '+1 415 867 2043'],
+            'code does not match country' => ['AU', '+1 415 867 2043'],
+            'AU too short' => ['AU', '+61 431 862'],
+            'AU bad leading digit' => ['AU', '+61 931 862 705'],
+            'AU repeated' => ['AU', '0444 444 444'],
+            'letters' => ['US', '+1 415 abc 2043'],
+            'unknown country' => ['GB', '+44 7700 900123'],
+        ];
     }
 
     public function test_honeypot_stores_nothing(): void
@@ -100,8 +157,7 @@ class EnquiryTest extends TestCase
         $request = \Illuminate\Http\Request::create('/enquiry', 'POST', [], ['gt_first' => $first, 'gt_last' => $last]);
 
         $data = $this->payload();
-        $data['country_code'] = '+44';
-        $e = app(\App\Services\EnquiryService::class)->create($request, $data);
+        $e =app(\App\Services\EnquiryService::class)->create($request, $data);
 
         $this->assertSame('google', $e->tracking_first['utm_source']);
         $this->assertSame('facebook', $e->tracking_last['utm_source']);

@@ -7,6 +7,7 @@ use App\Jobs\SyncEnquiryToSheet;
 use App\Mail\NewEnquiryNotification;
 use App\Models\Enquiry;
 use App\Models\Package;
+use App\Support\PhoneNumber;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -19,6 +20,7 @@ class EnquiryService
     {
         $package = ! empty($data['package_id']) ? Package::find($data['package_id']) : null;
         $quiz = $this->quizAnswers($data);
+        $phone = PhoneNumber::parse($data['country_code'], $data['phone']); // already validated by EnquiryRequest
 
         $enquiry = Enquiry::create([
             'form_name' => $data['form_name'],
@@ -27,9 +29,9 @@ class EnquiryService
             'first_name' => $data['first_name'],
             'last_name' => $data['last_name'],
             'email' => strtolower($data['email']),
-            'phone_country_code' => $data['country_code'],
-            'phone_national' => $data['phone'],
-            'phone_e164' => self::e164($data['country_code'], $data['phone']),
+            'phone_country_code' => $phone['dial'],
+            'phone_national' => $phone['national'],
+            'phone_e164' => $phone['e164'],
             'travel_date' => $data['travel_date'] ?? null,
             'second_quote' => $data['second_quote'] ?? null,
             'message' => $data['message'] ?? null,
@@ -65,15 +67,6 @@ class EnquiryService
         }
 
         return $enquiry;
-    }
-
-    /** E.164: country code + national digits, with the trunk "0" dropped. */
-    public static function e164(string $countryCode, string $phone): string
-    {
-        $digits = preg_replace('/\D/', '', $phone);
-        $digits = ltrim($digits, '0');
-
-        return '+'.preg_replace('/\D/', '', $countryCode).$digits;
     }
 
     /** Quiz answers as [stepKey => ['value' => ..., 'label' => ...]] */

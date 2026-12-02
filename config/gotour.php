@@ -49,17 +49,15 @@ return [
         'api_version' => '2021-07-28',
     ],
 
-    // Country dial codes offered on forms: [code, label].
+    // Countries offered on the phone field: [ISO code, label, dial code]. The first-listed US is the default.
+    // Number rules per country live in App\Support\PhoneNumber (add rules there before adding a country here).
     'dial_codes' => [
-        ['+1', 'US / Canada (+1)'], ['+44', 'United Kingdom (+44)'],
-        ['+353', 'Ireland (+353)'], ['+61', 'Australia (+61)'], ['+64', 'New Zealand (+64)'],
-        ['+27', 'South Africa (+27)'], ['+49', 'Germany (+49)'], ['+33', 'France (+33)'],
-        ['+31', 'Netherlands (+31)'], ['+34', 'Spain (+34)'], ['+39', 'Italy (+39)'],
-        ['+41', 'Switzerland (+41)'], ['+46', 'Sweden (+46)'], ['+45', 'Denmark (+45)'],
-        ['+47', 'Norway (+47)'], ['+91', 'India (+91)'], ['+65', 'Singapore (+65)'],
-        ['+852', 'Hong Kong (+852)'], ['+81', 'Japan (+81)'], ['+971', 'UAE (+971)'],
-        ['+52', 'Mexico (+52)'], ['+55', 'Brazil (+55)'],
+        ['AU', 'Australia (+61)', '+61'],
+        ['CA', 'Canada (+1)', '+1'],
+        ['VI', 'US Virgin Islands (+1)', '+1'],
+        ['US', 'United States (+1)', '+1'],
     ],
+    'default_country' => 'US',
 
     'second_quote_options' => [
         'yes' => 'Yes, please send me a second quote from a partner',
