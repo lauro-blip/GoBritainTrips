@@ -80,6 +80,24 @@ class AdminTest extends TestCase
         $this->assertDatabaseMissing('admin_users', ['id' => $other->id]);
     }
 
+    public function test_dashboard_shows_period_stats_sources_and_site_health(): void
+    {
+        $this->actingAs($this->admin, 'admin');
+        $make = fn (array $extra) => Enquiry::create($extra + [
+            'form_name' => 'hero_quiz', 'first_name' => 'Ann', 'last_name' => 'B', 'email' => 'a@b.com',
+            'phone_country_code' => '+1', 'phone_national' => '5551234567', 'phone_e164' => '+15551234567',
+            'consent_given' => true, 'consent_text' => 'x', 'terms_version' => 'v1', 'consented_at' => now(),
+        ]);
+        $make(['tracking_last' => ['utm_source' => 'google', 'utm_medium' => 'cpc', 'utm_campaign' => 'spring-wales'], 'package_name' => 'Wales Grand Self-Drive', 'status' => 'won']);
+        $make(['created_at' => now()->subDays(45), 'package_name' => 'Old one']);   // outside the default 30 days
+
+        $this->get('/admin')->assertOk()->assertSee('Enquiries per day')->assertSee('google / cpc')->assertSee('spring-wales')
+            ->assertSee('Wales Grand Self-Drive')->assertSee('Real reCAPTCHA keys')->assertSee('GoHighLevel connected')
+            ->assertViewHas('total', 1)->assertViewHas('paidCount', 1)->assertViewHas('won', 1);   // the 45-day-old one is outside the default 30 days
+        $this->get('/admin?range=90')->assertOk()->assertViewHas('total', 2);
+        $this->get('/admin?range=5')->assertOk()->assertViewHas('range', 30);   // unknown period falls back to 30   // unknown period falls back to 30
+    }
+
     public function test_enquiry_status_notes_and_csv_export(): void
     {
         $this->actingAs($this->admin, 'admin');

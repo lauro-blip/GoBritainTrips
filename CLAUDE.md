@@ -15,7 +15,7 @@ php artisan serve        # http://127.0.0.1:8000   (npm run dev for live editing
 Local DB `gobritaintrips`, user `root`, empty password. Admin login comes from `ADMIN_SEED_EMAIL` / `ADMIN_SEED_PASSWORD` in `.env`.
 
 ## Folder map
-- `app/Http/Controllers/` public controllers; `Admin/` admin (`CrudController` is a generic field-driven CRUD base for packages, tour types, destinations, FAQs, testimonials, blog).
+- `app/Http/Controllers/` public controllers; `Admin/` admin (`DashboardController` = the goaustriatours/dreamtripsireland dashboard: 7/30/90-day switcher, KPIs vs previous period, per-day chart, source/campaign/form/package breakdowns, site-health checklist; `CrudController` is a generic field-driven CRUD base for packages, tour types, destinations, FAQs, testimonials, blog).
 - `app/Services/EnquiryService.php` the ONLY place enquiries are created. `RecaptchaVerifier`, `ImageProcessor` / `ImageStore` (GD to WebP), `Ghl/` (CRM).
 - `app/Http/Requests/EnquiryRequest.php` validation for every form. `app/Http/Middleware/CaptureTracking.php` first/last touch cookies.
 - `app/helpers.php` `setting()`, `company_name()`, `consent_text()`, `picture_info()`, `asset_img()`.
