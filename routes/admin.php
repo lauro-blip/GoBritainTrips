@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DestinationController;
 use App\Http\Controllers\Admin\EnquiryController;
 use App\Http\Controllers\Admin\FaqController;
+use App\Http\Controllers\Admin\GhlController;
 use App\Http\Controllers\Admin\HomeItemController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\PackageController;
@@ -89,6 +90,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('trust', [TrustController::class, 'edit'])->name('trust.edit');
         Route::put('trust', [TrustController::class, 'update'])->name('trust.update');
+
+        Route::get('ghl', [GhlController::class, 'edit'])->name('ghl.edit');
+        Route::put('ghl', [GhlController::class, 'update'])->name('ghl.update');
+        Route::post('ghl/test', [GhlController::class, 'test'])->middleware('throttle:10,1')->name('ghl.test');
+        Route::post('ghl/fields', [GhlController::class, 'createFields'])->middleware('throttle:10,1')->name('ghl.fields');
 
         Route::get('settings', [SettingController::class, 'edit'])->name('settings.edit');
         Route::put('settings', [SettingController::class, 'update'])->name('settings.update');

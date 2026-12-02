@@ -89,7 +89,7 @@ class SyncEnquiryToGhl implements ShouldQueue
 
     private function scrub(string $msg): string
     {
-        $token = (string) config('gotour.ghl.token');
+        $token = \App\Services\Ghl\GhlClient::token();
 
         return $token !== '' ? str_replace($token, '[token]', $msg) : $msg;
     }

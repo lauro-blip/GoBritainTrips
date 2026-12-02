@@ -124,6 +124,33 @@ class AdminTest extends TestCase
         $this->put('/admin/trust', ['google_ads_id' => 'AW-1'])->assertSessionHasErrors('google_ads_id');
     }
 
+    public function test_ghl_screen_stores_the_token_encrypted_and_tests_the_connection(): void
+    {
+        $this->actingAs($this->admin, 'admin');
+        $this->assertFalse(\App\Services\Ghl\GhlClient::enabled());   // blank in tests
+        $this->post('/admin/ghl/test')->assertSessionHasErrors('ghl');   // nothing saved yet
+
+        $this->put('/admin/ghl', ['ghl_location_id' => 'LOC123abc', 'ghl_api_token' => 'pit-secret-token-9999'])->assertSessionHasNoErrors();
+        $stored = \App\Models\Setting::get('ghl_api_token');
+        $this->assertNotSame('pit-secret-token-9999', $stored);   // encrypted at rest
+        $this->assertSame('pit-secret-token-9999', \App\Services\Ghl\GhlClient::savedToken());
+        $this->assertTrue(\App\Services\Ghl\GhlClient::enabled());
+        $this->get('/admin/ghl')->assertOk()->assertSee('...9999')->assertDontSee('pit-secret-token-9999');
+        $this->put('/admin/ghl', ['ghl_api_token' => 'has space'])->assertSessionHasErrors('ghl_api_token');
+
+        \Illuminate\Support\Facades\Http::fake([
+            '*/customFields*' => \Illuminate\Support\Facades\Http::sequence()
+                ->push(['customFields' => [['id' => 'f1', 'name' => 'Some Field']]])
+                ->push(['customFields' => [['id' => 'f1', 'name' => 'Some Field']]])
+                ->push(['customField' => ['id' => 'new']])->whenEmpty(\Illuminate\Support\Facades\Http::response(['customField' => ['id' => 'new'], 'customFields' => []])),
+        ]);
+        $this->post('/admin/ghl/test')->assertSessionHas('status');
+        \Illuminate\Support\Facades\Http::assertSent(fn ($r) => $r->hasHeader('Authorization', 'Bearer pit-secret-token-9999') && str_contains($r->url(), '/locations/LOC123abc/'));
+
+        $this->put('/admin/ghl', ['clear' => 1])->assertSessionHasNoErrors();
+        $this->assertFalse(\App\Services\Ghl\GhlClient::enabled());
+    }
+
     public function test_enquiry_status_notes_and_csv_export(): void
     {
         $this->actingAs($this->admin, 'admin');

@@ -42,8 +42,8 @@
         <div><label class="field-label" for="s-rc1">reCAPTCHA v2 site key</label><input id="s-rc1" name="recaptcha_site_key" value="" placeholder="{{ setting('recaptcha_site_key') ? 'Set (enter a new one to replace)' : ($envCaptcha ? 'Using the key from .env' : 'Not set') }}" class="field-input"></div>
         <div><label class="field-label" for="s-rc2">reCAPTCHA v2 secret key</label><input id="s-rc2" type="password" autocomplete="new-password" name="recaptcha_secret_key" value="" placeholder="{{ setting('recaptcha_secret_key') ? 'Set (hidden)' : 'Using .env or not set' }}" class="field-input"></div>
         <p class="text-xs sm:col-span-2">Leave both blank to keep the current keys. Keys here override the values in <code>.env</code>.</p>
-        <div class="rounded-lg bg-surface p-4 sm:col-span-2"><p class="font-semibold text-brand">GoHighLevel: <span class="{{ $ghl ? 'text-success' : 'text-danger' }}">{{ $ghl ? 'ON (token and location ID found in .env)' : 'OFF' }}</span></p>
-            <p class="mt-1 text-sm">The token and location ID are set only in the server <code>.env</code> file (GHL_API_TOKEN, GHL_LOCATION_ID), never here. Then run <code>php artisan ghl:setup</code>.</p></div>
+        <div class="rounded-lg bg-surface p-4 sm:col-span-2"><p class="font-semibold text-brand">GoHighLevel: <span class="{{ $ghl ? 'text-success' : 'text-danger' }}">{{ $ghl ? 'ON' : 'OFF' }}</span></p>
+            <p class="mt-1 text-sm">The token and Location ID are managed in <a class="link" href="{{ route('admin.ghl.edit') }}">GoHighLevel</a>.</p></div>
     </section>
 
     <button class="btn btn-dark btn-lg">Save settings</button>

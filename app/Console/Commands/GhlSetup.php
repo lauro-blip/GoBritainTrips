@@ -15,7 +15,7 @@ class GhlSetup extends Command
     public function handle(GhlClient $ghl): int
     {
         if (! GhlClient::enabled()) {
-            $this->error('GHL_API_TOKEN and GHL_LOCATION_ID must both be set in .env first.');
+            $this->error('Set the token and Location ID in Admin > GoHighLevel (or GHL_API_TOKEN and GHL_LOCATION_ID in .env) first.');
 
             return self::FAILURE;
         }

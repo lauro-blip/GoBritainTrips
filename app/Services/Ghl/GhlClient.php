@@ -2,28 +2,60 @@
 
 namespace App\Services\Ghl;
 
+use App\Models\Setting;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
 /** Thin GoHighLevel API v2 client (Private Integration Token). Never logs the token. */
 class GhlClient
 {
+    /** Values saved in Admin > GoHighLevel win; the .env values are the fallback. */
     public static function enabled(): bool
     {
-        return filled(config('gotour.ghl.token')) && filled(config('gotour.ghl.location_id'));
+        return filled(self::token()) && filled(self::resolvedLocationId());
+    }
+
+    /** The token saved in the admin (stored encrypted), or null. Never returned to a browser. */
+    public static function savedToken(): ?string
+    {
+        $v = Setting::get('ghl_api_token');
+        if (blank($v)) {
+            return null;
+        }
+        try {
+            return Crypt::decryptString($v);
+        } catch (\Throwable) {
+            return null;   // saved under a different APP_KEY: treat as not set
+        }
+    }
+
+    public static function token(): string
+    {
+        return (string) (self::savedToken() ?: config('gotour.ghl.token'));
+    }
+
+    public static function resolvedLocationId(): string
+    {
+        return (string) (Setting::get('ghl_location_id') ?: config('gotour.ghl.location_id'));
+    }
+
+    public static function fieldCacheKey(string $location): string
+    {
+        return 'ghl.field_ids.'.$location;
     }
 
     public function locationId(): string
     {
-        return (string) config('gotour.ghl.location_id');
+        return self::resolvedLocationId();
     }
 
     private function http(): PendingRequest
     {
         return Http::baseUrl(config('gotour.ghl.base_url'))
-            ->withToken((string) config('gotour.ghl.token'))
+            ->withToken(self::token())
             ->withHeaders(['Version' => config('gotour.ghl.api_version')])
             ->acceptJson()->asJson()->timeout(20);
     }
@@ -43,7 +75,7 @@ class GhlClient
     /** Custom fields for contacts: name => id. Cached for an hour. */
     public function fieldIds(bool $fresh = false): array
     {
-        $key = 'ghl.field_ids.'.$this->locationId();
+        $key = self::fieldCacheKey($this->locationId());
         if ($fresh) {
             Cache::forget($key);
         }

@@ -19,7 +19,7 @@ class SettingController extends Controller
     public function edit()
     {
         return view('admin.settings', [
-            'ghl' => filled(config('gotour.ghl.token')) && filled(config('gotour.ghl.location_id')),
+            'ghl' => \App\Services\Ghl\GhlClient::enabled(),
             'envCaptcha' => filled(config('gotour.recaptcha.site_key')),
         ]);
     }
