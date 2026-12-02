@@ -151,8 +151,6 @@ Alpine.data('quiz', (keys, options, selectKeys = []) => ({
         return out;
     },
     get final() { return this.step >= this.total; },
-    get progress() { return Math.round((this.step / (this.total + 1)) * 100); },
-    get counter() { return this.final ? 'Last step: where to send your quote' : `Question ${this.step + 1} of ${this.total}`; },
     pick(key, value, auto = true) {
         if (this.advancing) return;
         this.answers[key] = value;

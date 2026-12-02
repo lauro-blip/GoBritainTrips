@@ -158,7 +158,6 @@
 /* Quiz: without JavaScript only the plain contact form is shown (every lead is still captured). */
 html:not(.js) .quiz-steps { display: none; }
 html.js .quiz-final:not(.is-shown) { display: none; }
-html:not(.js) .quiz-count { display: none; }
 .quiz-final.is-shown { animation: fadeUp 0.35s ease both; }
 .captcha-slot { min-height: 78px; }
 

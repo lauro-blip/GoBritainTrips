@@ -22,11 +22,6 @@
         <div class="hero-copy max-md:mb-5 text-center lg:text-left">
             <h1 id="hero-title" class="!text-white max-sm:!text-[1.85rem]">{{ $page->text('hero_title', 'Uncover The Timeless') }} <span class="hero-em">{{ $page->text('hero_title_em', 'Spirit Of Britain') }}</span></h1>
             <p class="mx-auto mt-8 hidden max-w-xl text-lg md:block leading-relaxed text-white/95 lg:mx-0 lg:text-xl">{{ $page->text('hero_subtitle') }}</p>
-            <ul class="mt-8 hidden flex-wrap justify-center gap-x-6 md:flex gap-y-3 text-sm font-semibold lg:justify-start">
-                @foreach(['badge_1' => 'check', 'badge_2' => 'lock', 'badge_3' => 'headset'] as $k => $icon)
-                    <li class="flex items-center gap-2"><x-icon :name="$icon" class="h-5 w-5 text-highlight" /> {{ $page->text($k) }}</li>
-                @endforeach
-            </ul>
         </div>
         <div><x-quiz-card :steps="$quizSteps" /></div>
     </div>
