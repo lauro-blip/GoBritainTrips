@@ -32,11 +32,7 @@
         @if($packages->isEmpty())
             <p class="text-lg">No packages match those filters yet. <a class="link" href="{{ route('contact') }}">Tell us what you want</a> and we will plan it for you.</p>
         @else
-            <p class="mb-6 text-sm" role="status">{{ $packages->total() }} {{ \Illuminate\Support\Str::plural('package', $packages->total()) }}</p>
-            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                @foreach($packages as $p)<x-package-card :package="$p" />@endforeach
-            </div>
-            {{ $packages->links('partials.pagination') }}
+            <div data-ajax-list>@include('partials.package-list', ['showCount' => true])</div>
         @endif
     </div>
 </section>

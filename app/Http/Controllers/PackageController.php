@@ -19,8 +19,14 @@ class PackageController extends Controller
         $type && $query->where('tour_type_id', $type->id);
         $destination && $query->where('destination_id', $destination->id);
 
+        $packages = $query->paginate(12)->withQueryString();
+        if ($request->ajax()) {   // "load more" without a page reload (progressive: plain links still work)
+            return response(view('partials.package-list', ['packages' => $packages, 'showCount' => true])->render())
+                ->header('Cache-Control', 'no-store')->header('Vary', 'X-Requested-With');
+        }
+
         return view('pages.packages-index', [
-            'packages' => $query->paginate(12)->withQueryString(),
+            'packages' => $packages,
             'tourTypes' => TourType::active()->get(),
             'destinations' => Destination::active()->get(),
             'activeType' => $type, 'activeDestination' => $destination,

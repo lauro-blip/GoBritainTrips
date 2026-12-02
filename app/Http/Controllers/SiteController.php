@@ -11,11 +11,18 @@ use App\Models\QuizStep;
 use App\Models\Testimonial;
 use App\Models\TourType;
 use App\Support\Seo;
+use Illuminate\Http\Request;
 
 class SiteController extends Controller
 {
-    public function home()
+    public function home(Request $request)
     {
+        $packages = Package::published()->with(['tourType', 'destination'])->paginate(6)->withQueryString()->fragment('journeys');
+        if ($request->ajax()) {   // pagination without a page reload (the plain links still work without JS)
+            return response(view('partials.package-list', ['packages' => $packages])->render())
+                ->header('Cache-Control', 'no-store')->header('Vary', 'X-Requested-With');
+        }
+
         $page = Page::byKey('home');
         $faqs = Faq::active()->get();
 
@@ -35,7 +42,7 @@ class SiteController extends Controller
             'seo' => $seo, 'page' => $page, 'faqs' => $faqs,
             'tourTypes' => TourType::active()->get(),
             'destinations' => Destination::active()->withCount(['packages' => fn ($q) => $q->where('is_published', true)])->get(),
-            'packages' => Package::published()->with(['tourType', 'destination'])->paginate(6)->withQueryString()->fragment('journeys'),
+            'packages' => $packages,
             'places' => HomeItem::forGroup('place'),
             'experiences' => HomeItem::forGroup('experience'),
             'gallery' => HomeItem::forGroup('gallery'),

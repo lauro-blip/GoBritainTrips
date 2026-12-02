@@ -71,6 +71,21 @@ class SiteTest extends TestCase
         $this->assertStringNotContainsString("From Stonehenge To St Ives: A 7-Day", $page2);
     }
 
+    public function test_package_pagination_loads_by_ajax_as_a_partial(): void
+    {
+        foreach (['/?page=2', '/packages?page=2'] as $url) {
+            $res = $this->get($url, ['X-Requested-With' => 'XMLHttpRequest'])->assertOk();
+            $html = $res->getContent();
+            $this->assertStringNotContainsString('<html', $html, "$url should return only the list");
+            $this->assertStringContainsString('aria-label="Pagination"', $html);
+            $this->assertStringContainsString('aria-current="page"', $html);
+            $this->assertStringContainsString('no-store', (string) $res->headers->get('Cache-Control'));
+            $this->assertSame('X-Requested-With', $res->headers->get('Vary'));
+        }
+        // a normal request still gets the full page, with the hook for the script
+        $this->get('/packages')->assertOk()->assertSee('data-ajax-list', false)->assertSee('<html', false);
+    }
+
     public function test_package_page_has_itinerary_and_struck_through_price(): void
     {
         $this->get("/packages/from-stonehenge-to-st-ives-a-7-day-chauffeur-journey")->assertOk()

@@ -239,3 +239,34 @@ document.querySelectorAll('.m-carousel').forEach((c) => {
     };
     c.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
 });
+
+/* Package pagination without a reload: swap the list from the server's partial; plain links still work without JS. */
+document.addEventListener('click', (e) => {
+    const link = e.target.closest('[data-ajax-list] nav[aria-label="Pagination"] a[href]');
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    loadList(link.href, true);
+});
+window.addEventListener('popstate', () => {
+    const box = document.querySelector('[data-ajax-list]');
+    if (box && box.dataset.ajaxReady) loadList(location.href, false);
+});
+async function loadList(url, push) {
+    const box = document.querySelector('[data-ajax-list]');
+    if (!box) { location.href = url; return; }
+    box.dataset.ajaxReady = '1';
+    box.setAttribute('aria-busy', 'true'); box.style.opacity = '.5'; box.style.transition = 'opacity .15s';
+    try {
+        const res = await fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' }, cache: 'no-store', credentials: 'same-origin' });
+        if (!res.ok) throw new Error(res.status);
+        box.innerHTML = await res.text();
+        if (push) history.pushState({}, '', url);
+        const top = (box.closest('section') || box).getBoundingClientRect().top + window.scrollY - 90;
+        window.scrollTo({ top: Math.max(top, 0), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        box.querySelector('[aria-current="page"]')?.closest('nav')?.setAttribute('tabindex', '-1');
+    } catch (err) {
+        location.href = url; // fall back to a normal page load
+        return;
+    }
+    box.removeAttribute('aria-busy'); box.style.opacity = '';
+}

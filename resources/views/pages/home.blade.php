@@ -56,10 +56,7 @@
 <section id="journeys" class="section" aria-labelledby="journeys-title">
     <div class="container-x">
         <x-section-heading id="journeys-title" :eyebrow="$page->text('journeys_eyebrow', 'Signature Journeys')" :title="$page->text('journeys_title', 'Journeys Worth The Crossing')" :subtitle="$page->text('journeys_text')" />
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            @foreach($packages as $p)<x-package-card :package="$p" />@endforeach
-        </div>
-        {{ $packages->links('partials.pagination') }}
+        <div data-ajax-list>@include('partials.package-list')</div>
     </div>
 </section>
 
