@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Jobs\SyncEnquiryToSheet;
 use App\Models\Enquiry;
 use App\Models\Setting;
 use App\Services\Ghl\GhlClient;
+use App\Support\SheetRow;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 
@@ -59,10 +61,11 @@ class DashboardController extends Controller
             'byCampaign' => $top($cur->map(fn ($e) => ($e->tracking_last['utm_campaign'] ?? null) ?: ($e->tracking_first['utm_campaign'] ?? null))),
             'byPackage' => $top($cur->pluck('package_name')),
             'statuses' => collect(Enquiry::STATUSES)->mapWithKeys(fn ($s) => [$s => $cur->where('status', $s)->count()]),
-            'failedSync' => Enquiry::where('ghl_status', 'failed')->count(),
+            'failedSync' => Enquiry::where(fn ($q) => $q->where('ghl_status', 'failed')->orWhere('sheet_status', 'failed'))->count(),
             'checks' => [
                 ['ok' => filled($siteKey) && $siteKey !== '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI', 'label' => 'Real reCAPTCHA keys', 'hint' => 'Google\'s public test keys (or none) are in use, so spam protection is off.', 'route' => 'admin.settings.edit'],
                 ['ok' => GhlClient::enabled(), 'label' => 'GoHighLevel connected', 'hint' => 'Enquiries are not being sent to your CRM.', 'route' => 'admin.ghl.edit'],
+                ['ok' => SyncEnquiryToSheet::enabled(), 'label' => 'Google Sheet log connected', 'hint' => 'Enquiries are not being added to the sheet.', 'route' => 'admin.sheets.edit'],
                 ['ok' => $phone !== '' && ! str_contains($phone, '[CONFIRM') && filled(Setting::get('phone_tel')), 'label' => 'Phone number set', 'hint' => 'The call buttons and the mobile phone icon stay hidden until the phone and click-to-call number are set.', 'route' => 'admin.trust.edit'],
                 ['ok' => filled(Setting::get('gtm_id')), 'label' => 'Google Tag Manager ID set', 'hint' => 'Conversion events (enquiry_submit, generate_lead) are not being sent.', 'route' => 'admin.trust.edit'],
                 ['ok' => filled(Setting::get('notification_emails')), 'label' => 'Notification email set', 'hint' => 'Nobody is emailed when an enquiry arrives.', 'route' => 'admin.settings.edit'],
@@ -74,10 +77,7 @@ class DashboardController extends Controller
 
     public static function formLabel(?string $form): string
     {
-        return match ($form) {
-            'hero_quiz' => 'Hero quiz', 'package_quote' => 'Package quote', 'contact' => 'Contact page', 'modal' => 'Quote pop-up',
-            default => ucfirst(str_replace('_', ' ', (string) $form)) ?: 'Other',
-        };
+        return SheetRow::TABS[$form] ?? ucfirst(str_replace('_', ' ', (string) $form)) ?: 'Other';
     }
 
     /** "google / cpc", "facebook", the referring site, or "direct": latest touch first. */

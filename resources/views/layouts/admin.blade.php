@@ -17,7 +17,7 @@
         'website' => ['Website', [['admin.pages.index', 'Pages'], ['admin.home-items.index', 'Home blocks'], ['admin.content-pages.index', 'Inner pages'], ['admin.media.index', 'Media']]],
         'tours' => ['Tours', [['admin.packages.index', 'Packages'], ['admin.tour-types.index', 'Tour types'], ['admin.destinations.index', 'Destinations'], ['admin.quiz.index', 'Quiz']]],
         'stories' => ['Stories', [['admin.blog.index', 'Blog'], ['admin.testimonials.index', 'Testimonials'], ['admin.faqs.index', 'FAQs']]],
-        'settings' => ['Settings', [['admin.settings.edit', 'Site settings'], ['admin.trust.edit', 'Trust & tracking'], ['admin.ghl.edit', 'GoHighLevel'], ['admin.users.index', 'Admin users']]],
+        'settings' => ['Settings', [['admin.settings.edit', 'Site settings'], ['admin.trust.edit', 'Trust & tracking'], ['admin.ghl.edit', 'GoHighLevel'], ['admin.sheets.edit', 'Google Sheet'], ['admin.users.index', 'Admin users']]],
     ];
     $me = auth('admin')->user();
     $isOn = fn (string $r) => request()->routeIs($r === 'admin.dashboard' ? $r : Str::beforeLast($r, '.').'*');
@@ -39,6 +39,7 @@
         'admin.settings.edit' => '<path d="M4 20.5v-6.5M4 10V3.5M12 20.5V12M12 8V3.5M20 20.5V16M20 12V3.5M1.8 14h4.4M9.8 8h4.4M17.8 16h4.4"/>',
         'admin.trust.edit' => '<path d="M12 21s7.5-3.6 7.5-9.4V5.4L12 2.6 4.5 5.4v6.2C4.5 17.4 12 21 12 21z"/><path d="m9 11.8 2.1 2.1 3.9-3.9"/>',
         'admin.ghl.edit' => '<path d="M10 13.5a4.6 4.6 0 0 0 6.9.5l2.8-2.8a4.6 4.6 0 0 0-6.5-6.5l-1.6 1.6"/><path d="M14 10.5a4.6 4.6 0 0 0-6.9-.5l-2.8 2.8a4.6 4.6 0 0 0 6.5 6.5l1.6-1.6"/>',
+        'admin.sheets.edit' => '<rect x="3.5" y="3.5" width="17" height="17" rx="1.8"/><path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17"/>',
         'admin.users.index' => '<path d="M15.5 20.5v-1.8a3.7 3.7 0 0 0-3.7-3.7H6.2a3.7 3.7 0 0 0-3.7 3.7v1.8"/><circle cx="9" cy="7.7" r="3.6"/><path d="M21.5 20.5v-1.8a3.7 3.7 0 0 0-2.8-3.6M15.6 4.2a3.6 3.6 0 0 1 0 7"/>',
         'site' => '<path d="M14.5 3.5h6v6M10 14 20.5 3.5M18 13.5v5.2a1.8 1.8 0 0 1-1.8 1.8H5.3a1.8 1.8 0 0 1-1.8-1.8V7.8A1.8 1.8 0 0 1 5.3 6h5.2"/>',
         'logout' => '<path d="M9 20.5H5.3a1.8 1.8 0 0 1-1.8-1.8V5.3a1.8 1.8 0 0 1 1.8-1.8H9M15.5 16.5 20 12l-4.5-4.5M20 12H9"/>',

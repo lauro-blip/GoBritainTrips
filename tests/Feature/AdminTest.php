@@ -151,6 +151,38 @@ class AdminTest extends TestCase
         $this->assertFalse(\App\Services\Ghl\GhlClient::enabled());
     }
 
+    public function test_google_sheet_log_saves_encrypted_secret_sends_rows_and_retries(): void
+    {
+        $this->actingAs($this->admin, 'admin');
+        $this->assertFalse(\App\Jobs\SyncEnquiryToSheet::enabled());   // blank in tests
+        $this->post('/admin/sheets/test')->assertSessionHasErrors('sheets');
+        $this->put('/admin/sheets', ['sheets_webhook_url' => 'https://example.com/exec', 'sheets_secret' => 'a-long-secret-123'])->assertSessionHasErrors('sheets_webhook_url');
+
+        $this->put('/admin/sheets', ['sheets_webhook_url' => 'https://script.google.com/macros/s/ABC/exec', 'sheets_secret' => 'a-long-secret-123'])->assertSessionHasNoErrors();
+        $this->assertNotSame('a-long-secret-123', \App\Models\Setting::get('sheets_secret'));   // encrypted at rest
+        $this->get('/admin/sheets')->assertOk()->assertSee('Saved (...123)')->assertDontSee('a-long-secret-123');
+        $this->assertTrue(\App\Jobs\SyncEnquiryToSheet::enabled());
+
+        \Illuminate\Support\Facades\Http::fake(['script.google.com/*' => \Illuminate\Support\Facades\Http::response(['ok' => true])]);
+        $this->post('/admin/sheets/test')->assertSessionHas('status');
+
+        $e = Enquiry::create([
+            'form_name' => 'hero_quiz', 'first_name' => 'Ann', 'last_name' => 'B', 'email' => 'a@b.com', 'quiz_answers' => ['destination' => ['value' => 'wales', 'label' => 'Wales']],
+            'phone_country_code' => '+1', 'phone_national' => '5551234567', 'phone_e164' => '+15551234567', 'tracking_last' => ['utm_source' => 'google'],
+            'consent_given' => true, 'consent_text' => 'x', 'terms_version' => 'v1', 'consented_at' => now(), 'sheet_status' => 'failed',
+        ]);
+        $this->post("/admin/enquiries/{$e->id}/sheet")->assertSessionHas('status');
+        $this->assertSame('synced', $e->fresh()->sheet_status);   // queue is sync in tests
+        \Illuminate\Support\Facades\Http::assertSent(fn ($r) => ($r['tab'] ?? null) === 'Hero Quiz' && ($r['secret'] ?? null) === 'a-long-secret-123'
+            && ($r['row']['Quiz - Destination'] ?? null) === 'Wales' && ($r['row']['UTM Source Last'] ?? null) === 'google' && ($r['row']['Enquiry ID'] ?? null) === (string) $e->id);
+
+        \Illuminate\Support\Facades\Http::swap(new \Illuminate\Http\Client\Factory);   // drop the earlier fake (the first matching stub wins)
+        \Illuminate\Support\Facades\Http::fake(['script.google.com/*' => \Illuminate\Support\Facades\Http::response(['ok' => false, 'error' => 'wrong secret'])]);
+        $this->post("/admin/enquiries/{$e->id}/sheet");
+        $this->assertSame('failed', $e->fresh()->sheet_status);
+        $this->assertStringContainsString('wrong secret', $e->fresh()->sheet_error);
+    }
+
     public function test_enquiry_status_notes_and_csv_export(): void
     {
         $this->actingAs($this->admin, 'admin');

@@ -31,7 +31,7 @@
     <p class="font-semibold">Needs your attention</p>
     <ul class="mt-2 space-y-1">
         @if($stale > 0)<li>{{ $stale }} new {{ Str::plural('enquiry', $stale) }} {{ $stale === 1 ? 'has' : 'have' }} waited more than 24 hours. <a class="underline" href="{{ route('admin.enquiries.index', ['status' => 'new']) }}">Open {{ $stale === 1 ? 'it' : 'them' }}</a></li>@endif
-        @if($failedSync > 0)<li>{{ $failedSync }} {{ Str::plural('enquiry', $failedSync) }} failed to sync to GoHighLevel. <a class="underline" href="{{ route('admin.enquiries.index') }}">Review and retry</a></li>@endif
+        @if($failedSync > 0)<li>{{ $failedSync }} {{ Str::plural('enquiry', $failedSync) }} failed to sync to GoHighLevel or the Google Sheet. <a class="underline" href="{{ route('admin.enquiries.index') }}">Review and retry</a></li>@endif
     </ul>
 </div>
 @endif

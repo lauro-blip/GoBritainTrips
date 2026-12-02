@@ -52,6 +52,12 @@
             @if($enquiry->ghl_error)<p class="mt-1 text-xs text-danger">{{ $enquiry->ghl_error }}</p>@endif
             <form method="POST" action="{{ route('admin.enquiries.ghl', $enquiry) }}" class="mt-3">@csrf<button class="btn btn-outline">Retry sync</button></form></section>
 
+        <section class="card p-5"><h2 class="!text-xl">Google Sheet</h2>
+            <p class="mt-2 text-sm">Status: <strong @class(['text-danger' => $enquiry->sheet_status === 'failed', 'text-success' => $enquiry->sheet_status === 'synced'])>{{ $enquiry->sheet_status }}</strong></p>
+            @if($enquiry->sheet_synced_at)<p class="text-xs">Added {{ $enquiry->sheet_synced_at->format('j M Y, H:i') }}</p>@endif
+            @if($enquiry->sheet_error)<p class="mt-1 text-xs text-danger">{{ $enquiry->sheet_error }}</p>@endif
+            <form method="POST" action="{{ route('admin.enquiries.sheet', $enquiry) }}" class="mt-3">@csrf<button class="btn btn-outline">Send to Google Sheet again</button></form></section>
+
         <section class="card p-5"><h2 class="!text-xl">Internal notes</h2>
             <form method="POST" action="{{ route('admin.enquiries.note', $enquiry) }}" class="mt-3">@csrf
                 <label for="note" class="sr-only">Add a note</label>

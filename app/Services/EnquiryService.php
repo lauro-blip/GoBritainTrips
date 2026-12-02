@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Jobs\SyncEnquiryToGhl;
+use App\Jobs\SyncEnquiryToSheet;
 use App\Mail\NewEnquiryNotification;
 use App\Models\Enquiry;
 use App\Models\Package;
@@ -51,12 +52,16 @@ class EnquiryService
 
             'status' => 'new',
             'ghl_status' => SyncEnquiryToGhl::isEnabled() ? 'pending' : 'disabled',
+            'sheet_status' => SyncEnquiryToSheet::enabled() ? 'pending' : 'disabled',
         ]);
 
         $this->notifyStaff($enquiry);
 
         if (SyncEnquiryToGhl::isEnabled()) {
             SyncEnquiryToGhl::dispatch($enquiry->id)->afterResponse();
+        }
+        if (SyncEnquiryToSheet::enabled()) {
+            SyncEnquiryToSheet::dispatch($enquiry->id)->afterResponse();
         }
 
         return $enquiry;

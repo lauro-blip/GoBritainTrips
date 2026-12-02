@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\PackageImageController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\QuizController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\SheetsController;
 use App\Http\Controllers\Admin\TrustController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\TourTypeController;
@@ -38,6 +39,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('enquiries/{enquiry}/status', [EnquiryController::class, 'status'])->name('enquiries.status');
         Route::post('enquiries/{enquiry}/notes', [EnquiryController::class, 'note'])->name('enquiries.note');
         Route::post('enquiries/{enquiry}/ghl', [EnquiryController::class, 'retryGhl'])->name('enquiries.ghl');
+        Route::post('enquiries/{enquiry}/sheet', [EnquiryController::class, 'retrySheet'])->name('enquiries.sheet');
         Route::delete('enquiries/{enquiry}', [EnquiryController::class, 'destroy'])->name('enquiries.destroy');
 
         // Generic CRUD resources
@@ -95,6 +97,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('ghl', [GhlController::class, 'update'])->name('ghl.update');
         Route::post('ghl/test', [GhlController::class, 'test'])->middleware('throttle:10,1')->name('ghl.test');
         Route::post('ghl/fields', [GhlController::class, 'createFields'])->middleware('throttle:10,1')->name('ghl.fields');
+
+        Route::get('sheets', [SheetsController::class, 'edit'])->name('sheets.edit');
+        Route::put('sheets', [SheetsController::class, 'update'])->name('sheets.update');
+        Route::post('sheets/test', [SheetsController::class, 'test'])->middleware('throttle:10,1')->name('sheets.test');
 
         Route::get('settings', [SettingController::class, 'edit'])->name('settings.edit');
         Route::put('settings', [SettingController::class, 'update'])->name('settings.update');
