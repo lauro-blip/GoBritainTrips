@@ -1,5 +1,6 @@
 @props(['steps', 'formName' => 'hero_quiz'])
 @php
+    $quizIcons = ['spring' => 'quiz-spring', 'summer' => 'quiz-summer', 'autumn' => 'quiz-autumn', 'winter' => 'quiz-winter', 'coach' => 'quiz-coach', 'car' => 'quiz-car', 'chauffeur' => 'quiz-chauffeur', 'help' => 'quiz-help'];
     $keys = $steps->pluck('key')->values()->all();
     $map = $steps->mapWithKeys(fn ($s) => [$s->key => $s->activeOptions->pluck('label', 'value')->all()])->all();
 @endphp
@@ -23,7 +24,7 @@
                         @foreach($step->activeOptions as $opt)
                             <button type="button" class="tile" :aria-pressed="answers['{{ $step->key }}'] === @js($opt->value) ? 'true' : 'false'"
                                     @click="pick('{{ $step->key }}', @js($opt->value))">
-                                @if($opt->icon)<x-icon :name="$opt->icon" class="{{ in_array($opt->icon, ['england', 'wales']) ? 'h-8 w-12' : 'h-8 w-8 text-accent-dark' }}" />@endif
+                                @if($opt->icon)<x-icon :name="$quizIcons[$opt->icon] ?? $opt->icon" class="{{ in_array($opt->icon, ['england', 'wales']) ? 'h-8 w-12' : (isset($quizIcons[$opt->icon]) ? 'h-12 w-12 text-black' : 'h-10 w-10 text-black') }}" />@endif
                                 <span>{{ $opt->label }}</span>
                             </button>
                         @endforeach

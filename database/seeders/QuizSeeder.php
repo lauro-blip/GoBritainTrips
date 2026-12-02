@@ -19,7 +19,7 @@ class QuizSeeder extends Seeder
 
         $steps = [
             ['destination', 'Would you like to visit England or Wales?', 'tiles', [
-                ['England', 'england', 'england'], ['Wales', 'wales', 'wales'], ['Both', 'both', 'both'],
+                ['England', 'england', 'england'], ['Wales', 'wales', 'wales'],
             ]],
             ['time_of_year', 'What time of year do you want to travel?', 'tiles', [
                 ['Spring', 'spring', 'spring'], ['Summer', 'summer', 'summer'],

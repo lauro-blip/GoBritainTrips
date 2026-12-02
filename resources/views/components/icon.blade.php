@@ -42,12 +42,29 @@
         'star-fill' => '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
         'google' => '<path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>',
     ];
+    // Quiz illustrations (48x48): detailed line art for seasons, solid shapes for ways to travel. Used by <x-quiz-card> only.
+    $ln = fn ($inner) => '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'.$inner.'</g>';
+    $arm = 'M24 24V5M24 11l-4-4M24 11l4-4M24 17l-3.5-3.5M24 17l3.5-3.5';
+    $flake = ''; foreach (range(0, 5) as $k) { $flake .= '<path transform="rotate('.($k * 60).' 24 24)" d="'.$arm.'"/>'; }
+    $petals = ''; foreach (range(0, 5) as $k) { $petals .= '<ellipse cx="24" cy="9.5" rx="3.4" ry="5" transform="rotate('.($k * 60).' 24 17)"/>'; }
+    $quiz = [
+        'quiz-spring' => $ln($petals.'<circle cx="24" cy="17" r="2.6"/><path d="M24 26v17M24 36c-6 0-10-3.5-10-8 5 0 9.5 3 10 8zM24 33c5 0 9-3 9-7.5-4.500 0-8.500 3-9 7.500z"/>'),
+        'quiz-summer' => $ln('<path d="M5 28a19 15 0 0 1 38 0zM24 13c-5 4-7 9.500-7 15M24 13c5 4 7 9.500 7 15M24 28V43M5 28q4 3 7.500 0t7 0 7 0 7 0 7 0"/><circle cx="40" cy="8" r="3.500"/><path d="M40 1.500v1.500M40 13v1.500M33.500 8H35M45 8h1.500M35.400 3.400l1 1M43.600 11.600l1 1M44.600 3.400l-1 1"/><path d="M4 44h40"/>'),
+        'quiz-autumn' => $ln('<path d="M27 10l3 7 6-2-2 8 8-1-5 7 4 3h-9l1 7-6-4-6 4 1-7h-9l4-3-5-7 8 1-2-8 6 2z"/><path d="M27 37v8M8 9c4-3 8-1 9 3-4 2-8 1-9-3zM3 19q3-2 7 0M4 25q3-2 6 0"/>'),
+        'quiz-winter' => $ln($flake.'<circle cx="24" cy="24" r="2.200"/>'),
+        'quiz-coach' => '<path fill="currentColor" fill-rule="evenodd" d="M12 4h24a4 4 0 0 1 4 4v28a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V8a4 4 0 0 1 4-4zM12 9v11h24V9zM13.500 30a2.500 2.500 0 1 0 5 0 2.500 2.500 0 1 0-5 0zM29.500 30a2.500 2.500 0 1 0 5 0 2.500 2.500 0 1 0-5 0z"/><path fill="currentColor" d="M11 38h6v6h-6zM31 38h6v6h-6zM3.500 13h3v9h-3zM41.500 13h3v9h-3z"/>',
+        'quiz-car' => '<path fill="currentColor" fill-rule="evenodd" d="M4 38v-8c0-2.500 1.500-4 4-4l3-6.500c1-2.200 2.500-3 5-3h16c2.500 0 4 .8 5 3L40 26c2.500 0 4 1.500 4 4v8zM13 26l2.500-6H23v6zM26 20h6.500L35 26H26z"/><circle cx="13.500" cy="38" r="5" fill="currentColor"/><circle cx="34.500" cy="38" r="5" fill="currentColor"/>',
+        'quiz-chauffeur' => '<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="19" stroke-width="5"/><path stroke-width="5" d="M6 27c8-4 14-4 18-2 4-2 10-2 18 2M24 26v17"/></g><circle cx="24" cy="25" r="5" fill="currentColor"/>',
+        'quiz-help' => '<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"><circle cx="24" cy="24" r="19"/><path d="M17.500 19.500a6.500 6.500 0 1 1 9.500 5.700c-2 1.200-3 2.300-3 4.800"/></g><circle cx="24" cy="35" r="2.200" fill="currentColor"/>',
+    ];
     $flags = [
         'england' => '<svg viewBox="0 0 24 16" class="'.e($class).'" aria-hidden="true" focusable="false"><rect width="24" height="16" fill="#fff" stroke="#c9ccd1"/><rect x="10" width="4" height="16" fill="#C8102E"/><rect y="6" width="24" height="4" fill="#C8102E"/></svg>',
         'wales' => '<svg viewBox="0 0 24 16" class="'.e($class).'" aria-hidden="true" focusable="false"><rect width="24" height="8" fill="#fff" stroke="#c9ccd1"/><rect y="8" width="24" height="8" fill="#00B140"/><circle cx="12" cy="8" r="3.2" fill="#C8102E"/></svg>',
     ];
 @endphp
-@if(isset($flags[$name]))
+@if(isset($quiz[$name]))
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" class="{{ $class }}" aria-hidden="true" focusable="false" {{ $attributes }}>{!! $quiz[$name] !!}</svg>
+@elseif(isset($flags[$name]))
     {!! $flags[$name] !!}
 @elseif(isset($filled[$name]))
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="{{ $name === 'google' ? 'none' : 'currentColor' }}" class="{{ $class }}" aria-hidden="true" focusable="false" {{ $attributes }}>{!! $filled[$name] !!}</svg>
