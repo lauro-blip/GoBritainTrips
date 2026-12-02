@@ -10,8 +10,8 @@ use Illuminate\Http\Request;
 class SettingController extends Controller
 {
     private const TEXT = [
-        'brand_name', 'company_name', 'tagline', 'email', 'phone', 'phone_tel', 'address', 'opening_hours',
-        'notification_emails', 'social_facebook', 'social_instagram', 'social_youtube', 'gtm_id',
+        'brand_name', 'company_name', 'tagline', 'address', 'opening_hours',
+        'notification_emails', 'social_facebook', 'social_instagram', 'social_youtube',
         'footer_text', 'rating_score', 'modal_heading', 'default_meta_title', 'default_meta_description',
     ];
     private const IMAGES = ['logo', 'favicon', 'default_og_image'];
@@ -28,7 +28,6 @@ class SettingController extends Controller
     {
         $request->validate([
             'brand_name' => ['required', 'max:100'], 'company_name' => ['required', 'max:150'],
-            'email' => ['nullable', 'email'], 'phone_tel' => ['nullable', 'regex:/^\+?[0-9]{6,15}$/'],
             'notification_emails' => ['nullable', 'max:500', function ($a, $v, $fail) {
                 foreach (array_filter(array_map('trim', explode(',', (string) $v))) as $e) {
                     if (! filter_var($e, FILTER_VALIDATE_EMAIL)) {
@@ -36,14 +35,11 @@ class SettingController extends Controller
                     }
                 }
             }],
-            'gtm_id' => ['nullable', 'regex:/^GTM-[A-Z0-9]{4,10}$/'],
             'social_facebook' => ['nullable', 'url'], 'social_instagram' => ['nullable', 'url'], 'social_youtube' => ['nullable', 'url'],
             'logo' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'favicon' => ['nullable', 'file', 'mimes:png,webp,jpg,jpeg', 'max:2048'],
             'default_og_image' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:8192'],
         ], [
-            'phone_tel.regex' => 'Use digits only with an optional leading +, e.g. +441234567890.',
-            'gtm_id.regex' => 'A GTM container ID looks like GTM-XXXXXXX.',
         ]);
 
         foreach (self::TEXT as $key) {

@@ -62,4 +62,5 @@
     </div>
 
     <p class="mt-4 flex items-center justify-center gap-1.5 text-center text-xs font-medium text-ink"><x-icon name="lock" class="h-4 w-4" /> Takes less than 30 seconds</p>
+    @if(($promise = trim((string) setting('response_promise'))) !== '' && ! str_contains($promise, '[CONFIRM'))<p class="mt-1 text-center text-xs font-medium text-brand">{{ $promise }}</p>@endif
 </div>

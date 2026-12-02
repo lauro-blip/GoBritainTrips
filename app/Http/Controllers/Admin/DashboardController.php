@@ -63,8 +63,8 @@ class DashboardController extends Controller
             'checks' => [
                 ['ok' => filled($siteKey) && $siteKey !== '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI', 'label' => 'Real reCAPTCHA keys', 'hint' => 'Google\'s public test keys (or none) are in use, so spam protection is off.', 'route' => 'admin.settings.edit'],
                 ['ok' => GhlClient::enabled(), 'label' => 'GoHighLevel connected', 'hint' => 'Enquiries are not being sent to your CRM (set GHL_API_TOKEN and GHL_LOCATION_ID in .env).', 'route' => null],
-                ['ok' => $phone !== '' && ! str_contains($phone, '[CONFIRM') && filled(Setting::get('phone_tel')), 'label' => 'Phone number set', 'hint' => 'The call buttons and the mobile phone icon stay hidden until the phone and click-to-call number are set.', 'route' => 'admin.settings.edit'],
-                ['ok' => filled(Setting::get('gtm_id')), 'label' => 'Google Tag Manager ID set', 'hint' => 'Conversion events (enquiry_submit, generate_lead) are not being sent.', 'route' => 'admin.settings.edit'],
+                ['ok' => $phone !== '' && ! str_contains($phone, '[CONFIRM') && filled(Setting::get('phone_tel')), 'label' => 'Phone number set', 'hint' => 'The call buttons and the mobile phone icon stay hidden until the phone and click-to-call number are set.', 'route' => 'admin.trust.edit'],
+                ['ok' => filled(Setting::get('gtm_id')), 'label' => 'Google Tag Manager ID set', 'hint' => 'Conversion events (enquiry_submit, generate_lead) are not being sent.', 'route' => 'admin.trust.edit'],
                 ['ok' => filled(Setting::get('notification_emails')), 'label' => 'Notification email set', 'hint' => 'Nobody is emailed when an enquiry arrives.', 'route' => 'admin.settings.edit'],
                 ['ok' => $placeholders === 0, 'label' => 'No [CONFIRM] placeholders in settings', 'hint' => $placeholders.' setting(s) still hold a placeholder (hidden on the public site).', 'route' => 'admin.settings.edit'],
             ],

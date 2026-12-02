@@ -18,9 +18,7 @@
     </section>
 
     <section class="card grid gap-4 p-5 sm:grid-cols-2 sm:p-8"><h2 class="!text-2xl sm:col-span-2">Contact details</h2>
-        {!! $input('email', 'Public email', null, 'email') !!}
-        {!! $input('phone', 'Phone (as displayed)') !!}
-        {!! $input('phone_tel', 'Phone for tap-to-call', 'Digits only with a leading +, e.g. +441234567890. Leave blank to show the phone without a link.') !!}
+        <p class="text-sm sm:col-span-2">Phone, tap-to-call number and public email are in <a class="link" href="{{ route('admin.trust.edit') }}">Trust &amp; tracking</a>.</p>
         {!! $input('opening_hours', 'Opening hours') !!}
         <div class="sm:col-span-2">{!! $input('address', 'Address') !!}</div>
         <div class="sm:col-span-2">{!! $input('notification_emails', 'Staff notification emails', 'Comma separated. Every new enquiry is emailed here.') !!}</div>
@@ -40,8 +38,7 @@
         <div class="sm:col-span-2">{!! $input('default_meta_description', 'Default meta description') !!}</div>
     </section>
 
-    <section class="card grid gap-4 p-5 sm:grid-cols-2 sm:p-8"><h2 class="!text-2xl sm:col-span-2">Tracking and security</h2>
-        <div class="sm:col-span-2">{!! $input('gtm_id', 'Google Tag Manager ID', 'e.g. GTM-ABC1234. The snippet only appears on the site when this is set.') !!}</div>
+    <section class="card grid gap-4 p-5 sm:grid-cols-2 sm:p-8"><h2 class="!text-2xl sm:col-span-2">Security</h2>
         <div><label class="field-label" for="s-rc1">reCAPTCHA v2 site key</label><input id="s-rc1" name="recaptcha_site_key" value="" placeholder="{{ setting('recaptcha_site_key') ? 'Set (enter a new one to replace)' : ($envCaptcha ? 'Using the key from .env' : 'Not set') }}" class="field-input"></div>
         <div><label class="field-label" for="s-rc2">reCAPTCHA v2 secret key</label><input id="s-rc2" type="password" autocomplete="new-password" name="recaptcha_secret_key" value="" placeholder="{{ setting('recaptcha_secret_key') ? 'Set (hidden)' : 'Using .env or not set' }}" class="field-input"></div>
         <p class="text-xs sm:col-span-2">Leave both blank to keep the current keys. Keys here override the values in <code>.env</code>.</p>

@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\PackageImageController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\QuizController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\TrustController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\TourTypeController;
 use Illuminate\Support\Facades\Route;
@@ -85,6 +86,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('pages', [PageController::class, 'index'])->name('pages.index');
         Route::get('pages/{page}/edit', [PageController::class, 'edit'])->name('pages.edit');
         Route::put('pages/{page}', [PageController::class, 'update'])->name('pages.update');
+
+        Route::get('trust', [TrustController::class, 'edit'])->name('trust.edit');
+        Route::put('trust', [TrustController::class, 'update'])->name('trust.update');
 
         Route::get('settings', [SettingController::class, 'edit'])->name('settings.edit');
         Route::put('settings', [SettingController::class, 'update'])->name('settings.update');

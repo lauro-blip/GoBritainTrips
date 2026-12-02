@@ -53,6 +53,9 @@
     </div>
 </section>
 
+{{-- trust strip: memberships, review proof, established line (Admin > Trust & tracking; hidden when empty) --}}
+@include('partials.trust-strip')
+
 {{-- ============ SIGNATURE JOURNEYS (package cards, paginated) ============ --}}
 <section id="journeys" class="section" aria-labelledby="journeys-title">
     <div class="container-x">
@@ -209,6 +212,8 @@
 @include('partials.home-why')
 
 @include('partials.home-how')
+
+@include('partials.home-planner')
 
 @include('partials.home-testimonials')
 

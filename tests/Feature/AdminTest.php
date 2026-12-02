@@ -98,6 +98,32 @@ class AdminTest extends TestCase
         $this->get('/admin?range=5')->assertOk()->assertViewHas('range', 30);   // unknown period falls back to 30   // unknown period falls back to 30
     }
 
+    public function test_trust_and_tracking_screen_drives_the_public_site(): void
+    {
+        $this->actingAs($this->admin, 'admin');
+        $this->get('/admin/trust')->assertOk()->assertSee('Trust &amp; tracking', false);
+        $this->get('/')->assertDontSee('Meet your planner')->assertDontSee('googletagmanager.com/gtag/js')->assertDontSee('clarity.ms');
+
+        $this->put('/admin/trust', [
+            'phone' => '+1 800 555 0100', 'phone_tel' => '+18005550100', 'email' => 'hello@example.com',
+            'established_line' => 'Planning Britain journeys since 2012', 'review_summary' => 'Rated 4.9 from 120 Google reviews',
+            'trust_mark_1_label' => 'Fully Bonded', 'planner_name' => 'Jane Smith', 'planner_role' => 'Founder', 'planner_bio' => "First paragraph.\n\nSecond paragraph.",
+            'response_promise' => 'A personal reply within 1 business day',
+            'google_ads_id' => 'AW-123456789', 'google_ads_conversion_label' => 'AbC-D_efG', 'meta_pixel_id' => '123456789012', 'clarity_id' => 'abc123xyz9',
+        ])->assertSessionHasNoErrors();
+
+        $this->get('/')->assertOk()->assertSee('Planning Britain journeys since 2012')->assertSee('Fully Bonded')->assertSee('Rated 4.9 from 120 Google reviews')
+            ->assertSee('Meet your planner')->assertSee('Jane Smith')->assertSee('A personal reply within 1 business day')
+            ->assertSee('googletagmanager.com/gtag/js?id=AW-123456789', false)->assertSee('fbevents.js', false)->assertSee('clarity.ms/tag/', false);
+
+        // The site settings screen no longer carries (or wipes) the contact numbers.
+        $this->put('/admin/settings', ['brand_name' => 'Go Britain Trips', 'company_name' => 'GoTour Ltd'])->assertSessionHasNoErrors();
+        $this->assertSame('+18005550100', \App\Models\Setting::get('phone_tel'));
+
+        $this->put('/admin/trust', ['gtm_id' => 'not-a-gtm-id'])->assertSessionHasErrors('gtm_id');
+        $this->put('/admin/trust', ['google_ads_id' => 'AW-1'])->assertSessionHasErrors('google_ads_id');
+    }
+
     public function test_enquiry_status_notes_and_csv_export(): void
     {
         $this->actingAs($this->admin, 'admin');
