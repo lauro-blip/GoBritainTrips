@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BlogPostController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\DesignController;
 use App\Http\Controllers\Admin\DestinationController;
 use App\Http\Controllers\Admin\EnquiryController;
 use App\Http\Controllers\Admin\FaqController;
@@ -89,6 +90,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('pages', [PageController::class, 'index'])->name('pages.index');
         Route::get('pages/{page}/edit', [PageController::class, 'edit'])->name('pages.edit');
         Route::put('pages/{page}', [PageController::class, 'update'])->name('pages.update');
+
+        Route::get('design', [DesignController::class, 'edit'])->name('design.edit');
+        Route::put('design', [DesignController::class, 'update'])->name('design.update');
+        Route::match(['post', 'put'], 'design/preview', [DesignController::class, 'preview'])->name('design.preview');
+        Route::post('design/reset', [DesignController::class, 'reset'])->name('design.reset');
 
         Route::get('trust', [TrustController::class, 'edit'])->name('trust.edit');
         Route::put('trust', [TrustController::class, 'update'])->name('trust.update');

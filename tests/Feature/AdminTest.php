@@ -183,6 +183,39 @@ class AdminTest extends TestCase
         $this->assertStringContainsString('wrong secret', $e->fresh()->sheet_error);
     }
 
+    public function test_design_screen_overrides_theme_variables_previews_and_resets(): void
+    {
+        // Every ready-made palette stays readable.
+        foreach (\App\Support\Design::PRESETS as $key => $p) {
+            $this->assertGreaterThanOrEqual(4.5, \App\Support\Design::contrast($p['ink'], $p['surface']), "$key body text");
+            $this->assertGreaterThanOrEqual(4.5, \App\Support\Design::contrast($p['brand'], $p['surface']), "$key headings");
+            $this->assertGreaterThanOrEqual(4.5, \App\Support\Design::contrast('#ffffff', $p['cta']), "$key button text");
+            $this->assertGreaterThanOrEqual(4.5, \App\Support\Design::contrast($p['accent_ink'], $p['surface']), "$key small gold text");
+            $this->assertGreaterThanOrEqual(4.5, \App\Support\Design::contrast('#ffffff', $p['brand_dark']), "$key dark sections");
+        }
+
+        $this->actingAs($this->admin, 'admin');
+        $this->get('/')->assertOk()->assertDontSee('--color-cta:', false);   // brand default adds nothing
+        $this->get('/admin/design')->assertOk()->assertSee('Colour palettes');
+
+        $all = \App\Support\Design::PRESETS['highland'];
+        unset($all['label']);
+        $this->put('/admin/design', $all + ['font_heading' => 'georgia', 'font_body' => 'system', 'buttons' => 'pill'])->assertSessionHasNoErrors();
+        $this->get('/')->assertSee('--color-brand: #1f3d33', false)->assertSee('--color-cta: #b3261e', false)->assertSee('--color-cta-dark:', false)
+            ->assertSee('--font-serif: Georgia', false)->assertSee('border-radius: 999px', false);
+
+        $this->put('/admin/design', ['brand' => 'navy'] + $all)->assertSessionHasErrors('brand');   // not a hex colour
+
+        // An unsaved preview is shown to this admin only, then discarded when they go back to the form.
+        $this->put('/admin/design/reset')->assertStatus(405);
+        $this->post('/admin/design/reset')->assertRedirect('/admin/design');
+        $this->post('/admin/design/preview', ['cta' => '#0000ff'] + $all)->assertRedirect('/');
+        $this->get('/')->assertSee('--color-cta: #0000ff', false)->assertSee('Previewing an unsaved design');
+        $this->get('/admin/design')->assertOk();
+        $this->get('/')->assertDontSee('--color-cta: #0000ff', false);
+        $this->assertNull(\App\Models\Setting::get('design_cta'));   // preview never saved
+    }
+
     public function test_enquiry_status_notes_and_csv_export(): void
     {
         $this->actingAs($this->admin, 'admin');
