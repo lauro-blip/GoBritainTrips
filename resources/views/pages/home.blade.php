@@ -20,6 +20,7 @@
 
     <div class="container-x grid w-full flex-1 content-center items-center gap-10 pb-14 pt-32 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pb-12 lg:pt-28 max-md:gap-0 max-md:pb-6 max-md:pt-20">
         <div class="hero-copy max-md:mb-5 text-center lg:text-left">
+            <p class="eyebrow hidden !text-white md:inline-flex">{{ $page->text('hero_eyebrow', 'Your Britain Journey') }}</p>
             <h1 id="hero-title" class="!text-white max-sm:!text-[1.85rem]">{{ $page->text('hero_title', 'Uncover The Timeless') }} <span class="hero-em">{{ $page->text('hero_title_em', 'Spirit Of Britain') }}</span></h1>
             <p class="mx-auto mt-8 hidden max-w-xl text-lg md:block leading-relaxed text-white/95 lg:mx-0 lg:text-xl">{{ $page->text('hero_subtitle') }}</p>
         </div>

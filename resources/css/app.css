@@ -144,7 +144,15 @@
 .hero-copy::before { content: ""; position: absolute; inset: -12% -40%; z-index: -1; pointer-events: none;
     background: radial-gradient(closest-side, color-mix(in srgb, var(--color-brand-dark) 70%, transparent), color-mix(in srgb, var(--color-brand-dark) 50%, transparent) 65%, transparent); }
 @media (min-width: 64rem) { .hero-copy::before { inset: -18% -16%; } }
-.hero-em {@apply font-medium italic text-highlight; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 10px; text-decoration-color: var(--color-highlight); }
+/* Headline accent: orange italic phrase on its own line with a hand-drawn swoosh underline (copied from the live site) */
+.hero-em { @apply font-medium italic text-highlight; position: relative; display: block; width: fit-content; padding-bottom: 0.2em; font-size: 1.04em; }
+.hero-em::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: max(10px, 0.19em); background: var(--color-highlight);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8.5C95 3.4 250 2.6 396 5.6' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8.5C95 3.4 250 2.6 396 5.6' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.hero-copy .hero-em { margin-inline: auto; }
+@media (min-width: 64rem) { .hero-copy .hero-em { margin-inline: 0; } }
 
 /* Scrolling strip of place names / partner logos */
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
