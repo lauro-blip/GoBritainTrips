@@ -1,6 +1,6 @@
 {{-- ============ TESTIMONIALS (navy slider) ============ --}}
 @if($testimonials->isNotEmpty())
-<section class="bg-brand py-20 text-center text-white on-dark sm:py-24 cv-auto" aria-label="Traveller reviews"
+<section class="section bg-brand text-center text-white on-dark cv-auto" aria-label="Traveller reviews"
          x-data="{ i: 0, n: {{ $testimonials->count() }}, timer: null }"
          x-init="if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => i = (i + 1) % n, 8000)" @focusin="clearInterval(timer)">
     <div class="container-x max-w-4xl">

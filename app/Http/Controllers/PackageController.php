@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Destination;
 use App\Models\Package;
+use App\Models\Page;
+use App\Models\QuizStep;
+use App\Models\Testimonial;
 use App\Models\TourType;
 use App\Support\Seo;
 use Illuminate\Http\Request;
@@ -64,6 +67,9 @@ class PackageController extends Controller
 
         return view('pages.package-show', [
             'package' => $package,
+            'quizSteps' => QuizStep::forQuiz(),
+            'testimonials' => Testimonial::active()->get(),
+            'page' => Page::byKey('home'),   // wording for the shared How It Works section
             'related' => Package::published()->where('id', '!=', $package->id)->where('tour_type_id', $package->tour_type_id)->take(3)->get(),
             'seo' => Seo::make($package->seo_title ?: $package->title.' | '.setting('brand_name'), $package->meta_description ?: (string) $package->summary, [
                 'image' => $package->og_image ?: $package->featured_image,

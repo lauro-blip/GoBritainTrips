@@ -3,7 +3,6 @@
 @section('content')
 <x-page-hero eyebrow="Testimonials" title="Moments Worth Remembering" text="Every journey leaves a story worth sharing. Read about the places, people, and experiences that made our travelers' time across Britain truly special." image="img/gbt-gal-villages.webp" />
 <section class="section bg-surface"><div class="container-x">
-    @include('partials.breadcrumbs', ['seo' => $seo])
     <x-section-heading eyebrow="Journey Highlights" title="What Our Travelers Say" class="mt-6" />
     <div class="grid gap-6 md:grid-cols-3">
         @foreach($testimonials as $t)

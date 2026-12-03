@@ -4,7 +4,6 @@
 <x-page-hero eyebrow="Contact Us" :title="$page->text('hero_title', 'Your Britain Journey Starts Here')" :text="$page->text('hero_text', 'Tell us what you have in mind, and we will help shape a Britain trip around your interests, pace, and travel style.')" image="img/gbt-dest-england.webp" />
 <section class="section bg-surface"><div class="container-x grid gap-10 lg:grid-cols-[1fr_34rem]">
     <div>
-        @include('partials.breadcrumbs', ['seo' => $seo])
         <div class="prose-content mt-4 text-lg">{!! $page->body !!}</div>
         <address class="mt-8 space-y-4 not-italic">
             <p class="flex items-center gap-3"><x-icon name="mail" class="h-5 w-5 text-accent-ink" /> <a class="link" href="mailto:{{ setting('email') }}">{{ setting('email') }}</a></p>

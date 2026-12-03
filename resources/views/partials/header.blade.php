@@ -26,11 +26,12 @@
     $navBtn = 'nav-link flex min-h-11 items-center gap-1';
     $link = 'block py-2 text-sm font-medium text-brand hover:text-cta';
 @endphp
-<header x-data="{ open: false, scrolled: false, menu: null, country: 'england', city: null, ptype: '' }" @scroll.window.passive="scrolled = window.scrollY > 80"
+<header x-data="{ open: false, section: null, scrolled: false, menu: null, country: 'england', city: null, ptype: '' }" @scroll.window.passive="scrolled = window.scrollY > 80"
+        x-trap.noscroll="open" x-effect="document.documentElement.classList.toggle('menu-open', open)" @resize.window="if (window.innerWidth >= 1024) open = false"
         @keydown.escape="open = false; menu = null" @mouseleave="menu = null"
         class="on-dark z-40 w-full transition-colors duration-300 {{ $overlay ? 'absolute left-0 top-0' : 'sticky top-0 bg-brand-dark/95' }}"
-        @if($overlay) :class="scrolled ? '!fixed bg-brand-dark/95 shadow-lg' : 'bg-gradient-to-b from-brand-dark/70 to-transparent'" @endif>
-    <div class="container-x flex h-16 items-center sm:h-20 justify-between gap-4">
+        :class="[open && '!fixed inset-0 z-50 flex h-dvh flex-col !bg-brand-dark'{!! $overlay ? ", scrolled ? '!fixed bg-brand-dark/95 shadow-lg' : 'bg-gradient-to-b from-brand-dark/70 to-transparent'" : '' !!}]">
+    <div class="container-x flex h-16 shrink-0 items-center justify-between gap-4 sm:h-20">
         <a href="{{ route('home') }}" class="shrink-0" aria-label="{{ setting('brand_name') }} home">
             <img src="{{ $logo }}" alt="{{ setting('brand_name') }}" width="556" height="152" class="h-10 w-auto sm:h-14">
         </a>
@@ -60,7 +61,7 @@
             @endforeach
         </nav>
 
-        <button type="button" class="inline-flex h-11 w-11 items-center justify-center text-white lg:hidden" @click="open = !open" :aria-expanded="open" aria-controls="mobile-nav" aria-label="Menu">
+        <button type="button" class="inline-flex h-11 w-11 items-center justify-center text-white lg:hidden" @click="open = !open; section = null" :aria-expanded="open" aria-controls="mobile-nav" aria-label="Menu">
             <x-icon name="menu" x-show="!open" /><x-icon name="close" x-show="open" x-cloak />
         </button>
     </div>
@@ -171,37 +172,5 @@
         </div>
     </div>
 
-    {{-- ================= MOBILE NAV ================= --}}
-    <nav id="mobile-nav" x-show="open" x-cloak class="max-h-[80vh] overflow-y-auto border-t border-white/10 bg-brand-dark lg:hidden" aria-label="Mobile">
-        <ul class="container-x space-y-1 pb-24 pt-4 font-display text-sm uppercase tracking-wide">
-            @php
-                $mobileGroups = [
-                    'destinations' => [[['England', url('/england')], ['Wales', url('/wales')]], $cities],
-                    'vacations' => [[['England’s Signature Locations', url('/signature-locations/england-signature-locations')], ['Wales’ Signature Locations', url('/signature-locations/wales-signature-locations')], ['By Traveler', url('/by-traveler')], ['All packages', route('packages.index')]], collect()],
-                    'styles' => [$styles->map(fn ($s) => [$s->name, $s->url()])->all(), collect()],
-                    'about' => [[['Meet Our Team', url('/meet-our-team')], ['Testimonials', route('testimonials')], ['FAQs', route('faqs')], ['Terms and Conditions', route('terms')]], collect()],
-                ];
-            @endphp
-            @foreach($menuItems as $it)
-                @php
-                    $ik = $it['key'];
-                    $href = $ik === 'link' ? \App\Support\Menus::href($it['url']) : $navHref[$ik];
-                    $label = $it['label'];
-                @endphp
-                @if(isset($mobileGroups[$ik]))
-                    @php [$subs, $more] = $mobileGroups[$ik]; @endphp
-                <li x-data="{ o: false }">
-                    <div class="flex items-center justify-between"><a href="{{ $href }}" class="block flex-1 py-2.5">{{ $label }}</a>
-                        <button type="button" class="flex h-11 w-11 items-center justify-center" @click="o = !o" :aria-expanded="o" aria-label="{{ $label }} submenu"><x-icon name="chevron-down" class="h-5 w-5 transition" ::class="o && 'rotate-180'" /></button></div>
-                    <ul x-show="o" x-cloak class="space-y-0.5 pb-2 pl-4 normal-case tracking-normal text-white/85">
-                        @foreach($subs as [$sl, $su])<li><a href="{{ $su }}" class="block py-2">{{ $sl }}</a></li>@endforeach
-                        @foreach($more as $c)<li><a href="{{ $c->url() }}" class="block py-1.5 pl-3 text-white/70">{{ $c->name }}</a></li>@endforeach
-                    </ul>
-                </li>
-                @else
-                    <li><a href="{{ $href }}" class="block py-2.5">{{ $label }}</a></li>
-                @endif
-            @endforeach
-        </ul>
-    </nav>
+    @include('partials.mobile-nav')
 </header>

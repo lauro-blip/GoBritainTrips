@@ -88,8 +88,17 @@ class SiteTest extends TestCase
 
     public function test_package_page_has_itinerary_and_struck_through_price(): void
     {
-        $this->get("/packages/from-stonehenge-to-st-ives-a-7-day-chauffeur-journey")->assertOk()
-            ->assertSee("Day 2: Stonehenge", false)->assertSee(",099", false)->assertSee("People going", false);
+        $slug = "from-stonehenge-to-st-ives-a-7-day-chauffeur-journey";
+        $html = $this->get("/packages/$slug")->assertOk()->assertSee(",099", false)->assertSee("People going", false)->getContent();
+        foreach (["Package Itinerary", "Itinerary Details", "Tour Highlights", "Overnights", "Package Includes", "Stonehenge", "img/pk-day-", "img/pk-map-"] as $text) {
+            $this->assertStringContainsString($text, $html, "package page should contain: $text");
+        }
+        $this->assertSame(1, substr_count($html, "<h1"));
+        $this->assertSame(1, substr_count($html, "id=\"cta-title\""));
+        // the hero quiz sends the package with the enquiry
+        $id = \App\Models\Package::where("slug", $slug)->value("id");
+        $this->assertStringContainsString('name="form_name" value="package_quote"', $html);
+        $this->assertStringContainsString('name="package_id" value="'.$id.'"', $html);
     }
 
     public function test_quiz_has_heading_reassurances_and_tucks_optional_fields_away(): void

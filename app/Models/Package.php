@@ -11,6 +11,7 @@ class Package extends Model
     protected $casts = [
         'highlights' => 'array', 'itinerary' => 'array', 'inclusions' => 'array',
         'exclusions' => 'array', 'faqs' => 'array',
+        'tour_highlights' => 'array', 'day_images' => 'array',
         'is_published' => 'boolean', 'is_featured' => 'boolean', 'is_sample' => 'boolean', 'noindex' => 'boolean',
     ];
 

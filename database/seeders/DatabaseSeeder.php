@@ -17,5 +17,7 @@ class DatabaseSeeder extends Seeder
             PagesSeeder::class,        // pages, FAQs, testimonials, blog starter
             AdminSeeder::class,
         ]);
+
+        \App\Support\PackageDetails::fill(); // package page tabs and day photos
     }
 }

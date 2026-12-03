@@ -1,4 +1,4 @@
-@props(['steps', 'formName' => 'hero_quiz'])
+@props(['steps', 'formName' => 'hero_quiz', 'package' => null])
 @php
     $qHeading = trim((string) setting('quiz_heading')) ?: 'Your Britain Trip, In 30 Seconds';
     $qAssure = array_values(array_filter([
@@ -11,7 +11,7 @@
     $map = $steps->mapWithKeys(fn ($s) => [$s->key => $s->activeOptions->pluck('label', 'value')->all()])->all();
 @endphp
 {{-- Hero quiz. Steps and options come from the database (admin > Quiz). Without JavaScript only the final contact form shows. --}}
-<div x-data="quiz(@js($keys), @js($map), @js($steps->where('type', '!=', 'tiles')->pluck('key')->values()->all()))" x-ref="card" class="overflow-hidden bg-white text-ink shadow-card" id="quiz">
+<div x-data="quiz(@js($keys), @js($map), @js($steps->where('type', '!=', 'tiles')->pluck('key')->values()->all()))" x-ref="card" class="relative z-10 overflow-hidden bg-white text-ink shadow-card" id="quiz">
     {{-- Navy header band: rating pill + title (title editable in Admin > Trust & tracking > Quiz box) --}}
     <div class="on-dark bg-brand px-5 py-6 text-center text-white sm:px-6">
         <p class="inline-flex max-w-full items-center justify-center gap-x-2 rounded-full border border-white/30 bg-white/10 px-3 py-1.5 text-[11px] sm:gap-x-3 sm:text-sm">
@@ -74,7 +74,7 @@
                 <template x-for="(label, key) in labels" :key="key"><li class="rounded-full bg-surface-alt px-2.5 py-1 font-medium text-brand" x-text="label"></li></template>
             </ul>
         </template>
-        <x-enquiry-form :form-name="$formName" uid="quiz" :quiz="true" :quiz-keys="$keys" submit="Get my free quote" />
+        <x-enquiry-form :form-name="$formName" :package="$package" uid="quiz" :quiz="true" :quiz-keys="$keys" submit="Get my free quote" />
         <div class="mt-3 text-center"><button type="button" class="link text-sm" @click="back()" x-show="final" x-cloak>&larr; Back</button></div>
     </div>
 

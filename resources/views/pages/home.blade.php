@@ -18,7 +18,7 @@
     <div class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-dark/55 via-brand-dark/15 to-brand-dark/35 lg:bg-gradient-to-r lg:from-brand-dark/60 lg:via-brand-dark/20 lg:to-transparent" aria-hidden="true"></div>
     @include('partials.header', ['overlay' => true])
 
-    <div class="container-x grid w-full flex-1 content-center items-center gap-10 pb-14 pt-32 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pb-12 lg:pt-28 max-md:gap-0 max-md:pb-6 max-md:pt-20">
+    <div class="container-x grid w-full flex-1 content-center items-center gap-10 pb-[45px] pt-32 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 md:pb-[90px] lg:pt-28 max-md:gap-0 max-md:pt-20">
         <div class="hero-copy max-md:mb-5 text-center lg:text-left">
             <p class="eyebrow hidden !text-white md:inline-flex">{{ $page->text('hero_eyebrow', 'Your Britain Journey') }}</p>
             <h1 id="hero-title" class="!text-white max-sm:!text-[1.85rem]">{{ $page->text('hero_title', 'Uncover The Timeless') }} <span class="hero-em">{{ $page->text('hero_title_em', 'Spirit Of Britain') }}</span></h1>
@@ -257,7 +257,7 @@
 
 {{-- ============ PARTNERS ============ --}}
 @if($partners->isNotEmpty())
-<section class="bg-brand py-16 text-white on-dark cv-auto" aria-labelledby="partners-title">
+<section class="section bg-brand text-white on-dark cv-auto" aria-labelledby="partners-title">
     <div class="container-x grid items-center gap-10 lg:grid-cols-[1fr_1.6fr]">
         <div class="lg:border-r lg:border-white/15 lg:pr-10">
             <p class="eyebrow">{{ $page->text('partners_eyebrow', 'Our Trusted Global Travel Partners') }}</p>

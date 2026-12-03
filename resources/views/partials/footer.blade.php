@@ -4,7 +4,7 @@
 @endphp
 @php($menu = \App\Support\Menus::footer())
 <footer class="cv-auto bg-brand pb-20 md:pb-0 text-white on-dark">
-    <div class="container-x grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(11rem,1fr))]">
+    <div class="container-x grid gap-10 py-[45px] md:py-[90px] sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(11rem,1fr))]">
         @foreach($menu['columns'] as $col)
             @continue($col['hidden'])
             @switch($col['key'])

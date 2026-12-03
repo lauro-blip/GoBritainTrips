@@ -4,11 +4,10 @@
 <section class="relative isolate overflow-hidden bg-brand text-white on-dark">
     <x-picture :src="$entity->image ?: 'img/gbt-hero.webp'" :alt="$entity->image_alt ?: $entity->name" :eager="true" class="absolute inset-0 -z-20 h-full w-full object-cover" />
     <div class="absolute inset-0 -z-10 bg-gradient-to-r from-brand-dark/90 via-brand-dark/70 to-brand-dark/40" aria-hidden="true"></div>
-    <div class="container-x grid items-center gap-10 py-12 lg:grid-cols-2 lg:py-16">
-        <div>
-            <p class="text-sm"><a href="{{ route('home') }}" class="underline">Home</a> / {{ $entity->name }}</p>
-            <h1 class="mt-3 !text-white">{{ $entity->name }}{{ $kind === 'tour' ? ' Tours' : ' Tours & Trips' }}</h1>
-            <p class="mt-5 max-w-xl text-lg text-white/95 sm:text-xl">{{ $entity->short_description }}</p>
+    <div class="container-x grid items-center gap-10 py-[45px] md:py-[90px] lg:grid-cols-2">
+        <div class="text-center lg:text-left">
+            <h1 class="!text-white">{{ $entity->name }}{{ $kind === 'tour' ? ' Tours' : ' Tours & Trips' }}</h1>
+            <p class="mx-auto mt-5 max-w-xl lg:mx-0 text-lg text-white/95 sm:text-xl">{{ $entity->short_description }}</p>
         </div>
         <div><x-quiz-card :steps="$quizSteps" /></div>
     </div>

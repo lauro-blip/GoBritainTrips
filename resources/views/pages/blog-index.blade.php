@@ -2,8 +2,7 @@
 
 @section('content')
 <section class="section"><div class="container-x">
-    @include('partials.breadcrumbs', ['seo' => $seo])
-    <h1 class="mt-4 !text-4xl sm:!text-5xl">Travel Guides &amp; Tips</h1>
+    <h1 class="!text-4xl max-md:text-center sm:!text-5xl">Travel Guides &amp; Tips</h1>
     @if($posts->isEmpty())
         <p class="mt-6 text-lg">Guides are coming soon. In the meantime, <a class="link" href="{{ route('packages.index') }}">browse our packages</a>.</p>
     @else

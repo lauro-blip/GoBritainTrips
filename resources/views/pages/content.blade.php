@@ -12,11 +12,11 @@
 <section class="relative isolate overflow-hidden bg-brand-dark text-white on-dark" aria-labelledby="page-title">
     <x-picture :src="$cp->hero_image ?: 'img/gbt-hero.webp'" :alt="$cp->hero_alt ?: $cp->name" :eager="true" sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover" />
     <div class="absolute inset-0 -z-10 bg-gradient-to-r from-brand-dark/90 via-brand-dark/65 to-brand-dark/30" aria-hidden="true"></div>
-    <div class="container-x grid items-center gap-6 py-6 lg:grid-cols-2 lg:gap-10 lg:py-20">
-        <div>
+    <div class="container-x grid items-center gap-6 py-[45px] md:py-[90px] lg:grid-cols-2 lg:gap-10">
+        <div class="hero-copy text-center lg:text-left">
             @if($cp->eyebrow)<p class="eyebrow !text-white">{{ $cp->eyebrow }}</p>@endif
             <h1 id="page-title" class="!text-white"><span class="hero-em">{{ $cp->title }}</span></h1>
-            @if($cp->text)<p class="mt-6 hidden max-w-xl text-lg leading-relaxed text-white/95 md:block">{{ $cp->text }}</p>@endif
+            @if($cp->text)<p class="mx-auto mt-6 hidden max-w-xl text-lg lg:mx-0 leading-relaxed text-white/95 md:block">{{ $cp->text }}</p>@endif
             <p class="mt-8 hidden items-center gap-3 text-sm md:inline-flex">
                 <x-icon name="google" class="h-5 w-5" /><span class="h-5 w-px bg-white/30" aria-hidden="true"></span>
                 <span class="flex text-highlight" role="img" aria-label="5 stars">@for($i = 0; $i < 5; $i++)<x-icon name="star-fill" class="h-4 w-4" />@endfor</span>
@@ -26,8 +26,6 @@
         <div><x-quiz-card :steps="$quizSteps" /></div>
     </div>
 </section>
-
-<div class="border-b border-accent/30 bg-surface"><div class="container-x py-3">@include('partials.breadcrumbs', ['seo' => $seo])</div></div>
 
 {{-- ============ SPLIT: photo + heading + bullets + CTA ============ --}}
 @if($cp->split)

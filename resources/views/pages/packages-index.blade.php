@@ -5,8 +5,7 @@
 
 <section class="bg-surface py-8">
     <div class="container-x">
-        @include('partials.breadcrumbs', ['seo' => $seo])
-        <form method="GET" action="{{ route('packages.index') }}" class="mt-5 flex flex-wrap items-end gap-4" aria-label="Filter packages">
+        <form method="GET" action="{{ route('packages.index') }}" class="flex flex-wrap items-end gap-4" aria-label="Filter packages">
             <div>
                 <label for="f-type" class="field-label">Tour type</label>
                 <select id="f-type" name="type" class="field-input min-w-52" onchange="this.form.submit()">
