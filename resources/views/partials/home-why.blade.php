@@ -17,7 +17,7 @@
                     <span class="absolute inset-x-0 top-0 h-1 origin-left scale-x-[.25] bg-accent transition-transform duration-500 group-hover:scale-x-100" aria-hidden="true"></span>
                     <div class="flex items-start justify-between gap-4">
                         <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-accent/60 bg-white/10 text-accent transition-colors group-hover:bg-accent group-hover:text-brand-dark"><x-icon :name="$icon ?: 'compass'" class="h-7 w-7" /></span>
-                        <span class="select-none font-serif text-5xl leading-none text-white/15" aria-hidden="true">{{ sprintf('%02d', $i + 1) }}</span>
+                        <span class="select-none font-serif text-5xl leading-none text-white/35" aria-hidden="true">{{ sprintf('%02d', $i + 1) }}</span>
                     </div>
                     <h3 class="mt-6 !text-[26px] !leading-tight !text-white">{{ $title }}</h3>
                     <p class="mt-3 flex-1 text-[15px] leading-relaxed text-white/90">{{ $text }}</p>
