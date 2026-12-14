@@ -1,4 +1,4 @@
-@props(['name', 'label', 'form', 'type' => 'text', 'required' => false, 'options' => null, 'placeholder' => null, 'autocomplete' => null, 'rows' => 3, 'value' => null, 'old' => false, 'compact' => false])
+@props(['name', 'label', 'form', 'type' => 'text', 'required' => false, 'options' => null, 'placeholder' => null, 'autocomplete' => null, 'rows' => 3, 'value' => null, 'old' => false, 'compact' => false, 'icon' => null])
 @php
     $id = $form.'-'.$name;
     // Server errors/old input only for the form that was actually submitted (non-JS fallback).
@@ -11,9 +11,12 @@
     }
 @endphp
 <div {{ $attributes->only('class') }}>
+    @php $ic = $compact && $icon && $type !== 'textarea'; @endphp
     <label for="{{ $id }}" class="{{ $compact ? 'sr-only' : 'field-label' }}">{{ $label }}@if($required) <span aria-hidden="true">*</span><span class="sr-only">(required)</span>@endif</label>
+ <div class="{{ $ic ? 'field-wrap' : '' }}">
+    @if($ic)<x-icon :name="$icon" class="field-icon" />@endif
     @if($type === 'select')
-        <select id="{{ $id }}" name="{{ $name }}" class="field-input" @required($required) aria-describedby="{{ $describedBy }}"
+        <select id="{{ $id }}" name="{{ $name }}" class="field-input {{ $ic ? 'has-icon' : '' }}" @required($required) aria-describedby="{{ $describedBy }}"
                 :aria-invalid="errors.{{ $name }} ? 'true' : 'false'" @if($serverError) aria-invalid="true" @endif>
             @foreach($options as $val => $text)
                 <option value="{{ $val }}" @selected((string) $current === (string) $val)>{{ $text }}</option>
@@ -23,10 +26,11 @@
         <textarea id="{{ $id }}" name="{{ $name }}" rows="{{ $rows }}" class="field-input" maxlength="3000" @required($required) placeholder="{{ $placeholder }}"
                   aria-describedby="{{ $describedBy }}" :aria-invalid="errors.{{ $name }} ? 'true' : 'false'">{{ $current }}</textarea>
     @else
-        <input id="{{ $id }}" name="{{ $name }}" type="{{ $type }}" class="field-input" value="{{ $current }}" @required($required)
+        <input id="{{ $id }}" name="{{ $name }}" type="{{ $type }}" class="field-input {{ $ic ? 'has-icon' : '' }}" value="{{ $current }}" @required($required)
                @if($placeholder) placeholder="{{ $placeholder }}" @endif @if($autocomplete) autocomplete="{{ $autocomplete }}" @endif
                aria-describedby="{{ $describedBy }}" :aria-invalid="errors.{{ $name }} ? 'true' : 'false'" @if($serverError) aria-invalid="true" @endif>
     @endif
+    </div>
     <p id="{{ $describedBy }}" class="field-error" x-show="errors.{{ $name }}" x-text="errors.{{ $name }}" x-cloak aria-live="polite"></p>
     @if($serverError)<p class="field-error">{{ $serverError }}</p>@endif
 </div>

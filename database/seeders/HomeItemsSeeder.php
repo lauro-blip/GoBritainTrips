@@ -49,14 +49,14 @@ class HomeItemsSeeder extends Seeder
 
         // Gallery
         foreach ([
-            ['Castles And Highlands', 'gbt-gal-castles', 'A castle on a tidal island among misty hills'],
-            ['Charming Country Villages', 'gbt-gal-villages', 'Stone cottages along a village stream'],
-            ['Royal Sights And City Life', 'gbt-gal-royal', 'Westminster Bridge and the Houses of Parliament'],
-            ['Lakes And Mountain Views', 'gbt-gal-lakes', 'A wooden jetty on a misty lake'],
-            ['Coastal Towns And Cliffs', 'gbt-gal-coast', 'A coastal village and cliffs at low tide'],
-            ['Medieval Streets And Heritage', 'gbt-gal-medieval', 'A cobbled medieval street with timber-framed houses'],
-        ] as [$title, $img, $alt]) {
-            $add('gallery', ['title' => $title, 'image' => "img/{$img}.webp", 'image_alt' => $alt]);
+            ['Castles And Highlands', 'gbt-gal-castles', 'A castle on a tidal island among misty hills', 'castle, snowdon'],
+            ['Charming Country Villages', 'gbt-gal-villages', 'Stone cottages along a village stream', 'cotswold, village, rye, hay-on-wye'],
+            ['Royal Sights And City Life', 'gbt-gal-royal', 'Westminster Bridge and the Houses of Parliament', 'royal, london'],
+            ['Lakes And Mountain Views', 'gbt-gal-lakes', 'A wooden jetty on a misty lake', 'lake, snowdonia, brecon'],
+            ['Coastal Towns And Cliffs', 'gbt-gal-coast', 'A coastal village and cliffs at low tide', 'coast, cliffs, cornwall, st ives, tenby'],
+            ['Medieval Streets And Heritage', 'gbt-gal-medieval', 'A cobbled medieval street with timber-framed houses', 'medieval, canterbury, york, chester, salisbury'],
+        ] as [$title, $img, $alt, $kw]) {
+            $add('gallery', ['title' => $title, 'value' => $kw, 'image' => "img/{$img}.webp", 'image_alt' => $alt]);
         }
 
         // Story stats (copied from the live site: verify before launch)

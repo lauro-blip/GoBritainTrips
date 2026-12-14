@@ -55,7 +55,7 @@
         @endif
         @if($showDescription)<div class="prose-content mt-6 text-left">{!! $package->description !!}</div>@endif
         <p class="mt-6 flex flex-wrap justify-center gap-3">
-            <a href="#enquire" class="btn btn-primary">Get my free quote</a>
+            <button type="button" class="btn btn-primary" data-enquiry data-topic="I would like a quote for: {{ $package->title }}" data-package="{{ $package->id }}">Get my free quote</button>
             <button type="button" class="link text-sm" data-enquiry data-package="{{ $package->id }}" data-topic="I have a question about: {{ $package->title }}">Ask us a question</button>
         </p>
     </div>

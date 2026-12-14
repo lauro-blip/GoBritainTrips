@@ -90,6 +90,14 @@
     .field-label { @apply mb-1 block text-sm font-medium text-brand; }
     .field-input { @apply block min-h-11 w-full border border-brand-soft/40 bg-white px-3 py-2 text-base text-ink placeholder:text-ink/60 focus:border-brand focus:ring-2 focus:ring-highlight/60 focus:outline-none; }
     .field-input[aria-invalid='true'] { @apply border-danger; }
+    .field-input:hover:not(:focus) { @apply border-brand-soft/70; }
+    /* popup forms: icon inside the field (x-field icon="...") */
+    .field-wrap { @apply relative; }
+    .field-icon { @apply pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-brand-soft/70; }
+    .field-wrap:focus-within .field-icon { @apply text-brand; }
+    .field-input.has-icon { @apply pl-10; }
+    .form-group-title { @apply mb-2 flex items-center gap-3 font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-ink; }
+    .form-group-title::after { content: ''; @apply h-px flex-1 bg-brand-soft/15; }
     .field-error { @apply mt-1 text-sm font-medium text-danger; }
 
     /* Quiz tiles */

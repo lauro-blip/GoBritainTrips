@@ -38,6 +38,17 @@ class SiteController extends Controller
             ]
         );
 
+        // "Beyond the postcard" hover lists: a tile's keywords (Value field, comma separated) pick the packages whose title/route/summary mention them
+        $gallery = HomeItem::forGroup('gallery');
+        $all = Package::published()->get(['id', 'title', 'slug', 'nights', 'days_override', 'price_from', 'currency', 'route', 'summary']);
+        $galleryPackages = $gallery->mapWithKeys(function ($g) use ($all) {
+            $words = collect(explode(',', (string) $g->value))->map(fn ($w) => mb_strtolower(trim($w)))->filter();
+
+            $hits = fn ($p) => $words->filter(fn ($w) => str_contains(mb_strtolower($p->title.' '.$p->route.' '.$p->summary), $w))->count();
+
+            return [$g->id => $all->filter(fn ($p) => $hits($p) > 0)->sortByDesc($hits)->values()];   // most keyword hits first
+        });
+
         return view('pages.home', [
             'seo' => $seo, 'page' => $page, 'faqs' => $faqs,
             'tourTypes' => TourType::active()->get(),
@@ -45,7 +56,8 @@ class SiteController extends Controller
             'packages' => $packages,
             'places' => HomeItem::forGroup('place'),
             'experiences' => HomeItem::forGroup('experience'),
-            'gallery' => HomeItem::forGroup('gallery'),
+            'gallery' => $gallery,
+            'galleryPackages' => $galleryPackages,
             'stats' => HomeItem::forGroup('stat'),
             'partners' => HomeItem::forGroup('partner'),
             'testimonials' => Testimonial::active()->get(),

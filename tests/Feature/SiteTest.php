@@ -68,7 +68,10 @@ class SiteTest extends TestCase
 
         $this->assertSame(28, \App\Models\Package::count());
         $page2 = $this->get("/?page=2")->assertOk()->getContent();
-        $this->assertStringNotContainsString("From Stonehenge To St Ives: A 7-Day", $page2);
+        // (the gallery hover lists may mention it on any page, so look at the package cards only)
+        $this->assertStringContainsString('<span class="sr-only"> about From Stonehenge To St Ives', $html);
+        $this->assertStringNotContainsString('<span class="sr-only"> about From Stonehenge To St Ives', $page2);
+        $this->assertMatchesRegularExpression('/\d+ journeys/', $html);   // gallery tile badge
     }
 
     public function test_package_pagination_loads_by_ajax_as_a_partial(): void

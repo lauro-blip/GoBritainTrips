@@ -28,7 +28,7 @@ class HomeItemController extends CrudController
                 ['name' => 'group', 'label' => 'Section', 'type' => 'select', 'options' => HomeItem::GROUPS, 'rules' => ['required', 'in:'.implode(',', array_keys(HomeItem::GROUPS))], 'half' => true],
                 ['name' => 'is_active', 'label' => 'Active (shown on the site)', 'type' => 'checkbox', 'half' => true],
                 ['name' => 'title', 'label' => 'Title', 'type' => 'text', 'rules' => ['required', 'max:150'], 'half' => true],
-                ['name' => 'value', 'label' => 'Value (grid reference or stat number, e.g. TQ 30 80 or 214+)', 'type' => 'text', 'rules' => ['nullable', 'max:60'], 'half' => true],
+                ['name' => 'value', 'label' => 'Value (grid reference or stat number, e.g. TQ 30 80 or 214+. Gallery: keywords, comma separated, that pick the packages listed on hover, e.g. castle, snowdon)', 'type' => 'text', 'rules' => ['nullable', 'max:60'], 'half' => true],
                 ['name' => 'subtitle', 'label' => 'Description / second line', 'type' => 'textarea', 'rows' => 2, 'rules' => ['nullable', 'max:500']],
                 ['name' => 'meta', 'label' => 'Details (one per line: Label | Value)', 'type' => 'lines', 'pairs' => ['label', 'value'], 'rows' => 5],
                 ['name' => 'image', 'label' => 'Main image', 'type' => 'image', 'alt' => 'image_alt'],

@@ -216,15 +216,38 @@
     <div class="container-x">
         <div class="mb-10 grid items-end gap-6 md:grid-cols-2">
             <div><p class="eyebrow">{{ $page->text('gallery_eyebrow', 'A Visual Journey') }}</p><h2 id="gallery-title">{{ $page->text('gallery_title', 'Beyond The Postcard') }}</h2></div>
-            <p class="text-lg text-brand">{{ $page->text('gallery_text') }}</p>
+            <div>
+                <p class="text-lg text-brand">{{ $page->text('gallery_text') }}</p>
+                <a href="{{ route('packages.index') }}" class="btn-link mt-4">Browse all journeys <x-icon name="arrow-right" class="h-3.5 w-3.5" /></a>
+            </div>
         </div>
         <ul class="m-carousel grid grid-cols-2 gap-3 md:grid-cols-12">
             @foreach($gallery as $k => $g)
                 @php($span = [0 => 'md:col-span-3', 1 => 'md:col-span-3', 2 => 'md:col-span-6', 3 => 'md:col-span-6', 4 => 'md:col-span-3', 5 => 'md:col-span-3'][$k % 6])
-                <li class="group relative isolate h-56 overflow-hidden text-white on-dark sm:h-72 md:h-96 {{ $span }} {{ in_array($k % 6, [2, 3]) ? 'col-span-2' : '' }}">
-                    <x-picture :src="$g->image" :alt="$g->image_alt ?: $g->title" sizes="(min-width:768px) 40vw, 50vw" class="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-brand-dark/85 via-transparent to-transparent" aria-hidden="true"></div>
-                    <p class="absolute bottom-0 left-0 p-5 font-serif text-xl font-semibold sm:text-2xl">{{ $g->title }}</p>
+                @php($pk = $galleryPackages[$g->id] ?? collect())
+                <li class="group relative isolate h-56 overflow-hidden text-white on-dark outline-offset-[-3px] sm:h-72 md:h-96 {{ $span }} {{ in_array($k % 6, [2, 3]) ? 'col-span-2' : '' }}" @if($pk->isNotEmpty()) tabindex="0" @endif>
+                    <x-picture :src="$g->image" :alt="$g->image_alt ?: $g->title" sizes="(min-width:768px) 40vw, 50vw" class="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 group-focus-within:scale-105" />
+                    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-brand-dark/90 via-brand-dark/10 to-brand-dark/25 transition-colors duration-300 {{ $pk->isNotEmpty() ? 'group-hover:bg-brand-dark/90 group-focus-within:bg-brand-dark/90' : '' }}" aria-hidden="true"></div>
+                    <span class="pointer-events-none absolute inset-3 border border-accent/0 transition-colors duration-300 group-hover:border-accent/70 group-focus-within:border-accent/70" aria-hidden="true"></span>
+                    <span class="absolute left-5 top-5 font-serif text-lg text-white/80 sm:left-6 sm:top-6" aria-hidden="true">{{ sprintf('%02d', $k + 1) }}</span>
+                    @if($pk->isNotEmpty())
+                        <span class="absolute right-4 top-4 inline-flex items-center gap-2 bg-accent px-3 py-1.5 font-display text-[11px] font-semibold uppercase tracking-wider text-brand-dark transition-opacity group-hover:opacity-0 group-focus-within:opacity-0 sm:right-5 sm:top-5">{{ $pk->count() }} {{ \Illuminate\Support\Str::plural('journey', $pk->count()) }} <x-icon name="arrow-right" class="h-3 w-3" /></span>
+                    @endif
+                    <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                        <p class="font-serif text-xl font-semibold sm:text-2xl">{{ $g->title }}</p>
+                        <span class="mt-2 block h-0.5 w-10 bg-accent transition-all duration-500 group-hover:w-24 group-focus-within:w-24" aria-hidden="true"></span>
+                        @if($pk->isNotEmpty())
+                            {{-- hover / keyboard focus / tap: the packages that match this tile (first 4; the badge shows the real total) --}}
+                            <div class="invisible max-h-0 overflow-hidden opacity-0 transition-all duration-300 group-hover:visible group-hover:mt-3 group-hover:max-h-64 group-hover:opacity-100 group-focus-within:visible group-focus-within:mt-3 group-focus-within:max-h-64 group-focus-within:opacity-100">
+                                <ul class="divide-y divide-white/15 text-sm">
+                                    @foreach($pk->take(4) as $p)
+                                        <li><a href="{{ route('packages.show', $p->slug) }}" class="flex items-start justify-between gap-3 py-1.5 leading-snug hover:text-accent"><span class="line-clamp-2">{{ $p->title }}</span><span class="shrink-0 text-right text-xs text-white/75">{{ $p->days() }} days @if($p->priceLabel())<span class="block font-semibold text-accent">{{ $p->priceLabel() }}</span>@endif</span></a></li>
+                                    @endforeach
+                                </ul>
+                                <a href="{{ route('packages.index') }}" class="btn-link mt-2 !text-white">All {{ $pk->count() }} {{ \Illuminate\Support\Str::plural('journey', $pk->count()) }} <x-icon name="arrow-right" class="h-3.5 w-3.5" /></a>
+                            </div>
+                        @endif
+                    </div>
                 </li>
             @endforeach
         </ul>
@@ -234,23 +257,29 @@
 
 {{-- ============ OUR STORY (stats) ============ --}}
 @if($stats->isNotEmpty())
-<section class="section bg-slate text-white on-dark cv-auto" aria-labelledby="story-title">
-    <div class="container-x grid items-center gap-12 lg:grid-cols-2">
-        <div>
-            <p class="eyebrow">{{ $page->text('story_eyebrow', 'Our Story') }}</p>
+<section class="section relative isolate overflow-hidden bg-slate text-white on-dark cv-auto" aria-labelledby="story-title">
+    {{-- decorative photo under a navy wash --}}
+    <x-picture src="img/gbt-gal-medieval.webp" alt="" sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover opacity-60" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-dark/65 via-slate/55 to-brand-dark/75" aria-hidden="true"></div>
+    <div class="container-x">
+        <div class="mx-auto max-w-3xl text-center">
+            <p class="eyebrow justify-center">{{ $page->text('story_eyebrow', 'Our Story') }}</p>
             <h2 id="story-title" class="!text-white">{{ $page->text('story_title', 'A Legacy Of British Journeys') }}</h2>
-            <p class="mt-5 max-w-lg text-lg leading-relaxed">{{ $page->text('story_text') }}</p>
-            <p class="mt-8"><button type="button" class="btn btn-primary btn-lg" data-enquiry>Request My Free Quote</button></p>
+            <p class="mt-5 text-lg leading-relaxed">{{ $page->text('story_text') }}</p>
         </div>
-        <ul class="border-t border-accent/50">
+        <ul class="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             @foreach($stats as $s)
-                <li class="flex items-center gap-4 border-b border-accent/50 py-5">
-                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-accent text-accent"><x-icon :name="$s->icon ?: 'compass'" class="h-5 w-5" /></span>
-                    <div class="flex-1"><p class="font-medium">{{ $s->title }}</p><p class="text-sm text-white/75">{{ $s->subtitle }}</p></div>
-                    <p class="font-serif text-5xl">{{ $s->value }}</p>
+                <li class="group flex flex-col items-center border border-white/20 bg-brand-dark/55 px-3 py-7 text-center shadow-card backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-accent/70 hover:bg-brand-dark/70 sm:px-5 sm:py-9">
+                    <p class="font-serif text-5xl leading-none text-white sm:text-6xl" @if(preg_match('/^\d+\+?$/', trim($s->value))) data-count="{{ (int) $s->value }}" data-suffix="{{ str_ends_with(trim($s->value), '+') ? '+' : '' }}" @endif>{{ $s->value }}</p>
+                    <span class="mt-4 block h-px w-10 bg-accent transition-all duration-500 group-hover:w-20" aria-hidden="true"></span>
+                    <p class="mt-4 font-display text-xs font-semibold uppercase tracking-[0.14em] sm:text-[13px]">{{ $s->title }}</p>
+                    <p class="mt-1 text-sm text-white/75">{{ $s->subtitle }}</p>
                 </li>
             @endforeach
         </ul>
+        <div class="mx-auto mt-10 max-w-5xl border-t border-white/25 pt-10 text-center">
+            <button type="button" class="btn btn-primary btn-lg" data-enquiry>Request My Free Quote <x-icon name="arrow-right" class="h-4 w-4" /></button>
+        </div>
     </div>
 </section>
 @endif

@@ -10,7 +10,7 @@
                 <h2 id="how-title">{{ $page->text('how_title', 'Your Britain Journey Starts Here') }}</h2>
                 <p class="mt-4 text-lg text-brand">{{ $page->text('how_text') }}</p>
             </div>
-            <a href="#quiz" class="btn btn-primary btn-lg">Plan My Journey</a>
+            <button type="button" class="btn btn-primary btn-lg" data-enquiry>Plan My Journey</button>
         </div>
         <ol class="m-carousel grid gap-10 md:grid-cols-3 md:gap-0">
             @foreach($lines('how_items') as $i => [$title, $text])

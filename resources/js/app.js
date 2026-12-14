@@ -270,3 +270,20 @@ async function loadList(url, push) {
     }
     box.removeAttribute('aria-busy'); box.style.opacity = '';
 }
+
+/* Story stats: count up once when they scroll into view (numbers stay in the HTML, so no-JS / reduced motion show the final value) */
+const counters = document.querySelectorAll('[data-count]');
+if (counters.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        const el = en.target, end = +el.dataset.count, suffix = el.dataset.suffix || '', t0 = performance.now();
+        const tick = (now) => {
+            const k = Math.min((now - t0) / 1200, 1);
+            el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + (k === 1 ? suffix : '');
+            if (k < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+    }), { threshold: 0.5 });
+    counters.forEach((c) => io.observe(c));
+}

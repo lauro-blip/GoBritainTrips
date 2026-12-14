@@ -70,7 +70,7 @@ class PagesSeeder extends Seeder
             'why_eyebrow' => 'Our Difference',
             'why_title' => 'Why Choose Britain Trips',
             'why_text' => 'Personalised journeys, thoughtful details, and genuine local insight make every trip across Britain feel uniquely yours.',
-            'why_items' => "Local UK expertise|Our planners know the back roads, the quiet hours and the right village for lunch.|users|4|Nations Covered\nTailor-made itineraries|Start from a Signature Journey or a blank page. Every route fits your pace and interests.|map|100+|Journeys\nHandpicked stays|Castles, country houses and boutique hotels, chosen for comfort, character and location.|diamond|4|Nations Covered\nLocal UK expertise|Our planners know the back roads, the quiet hours and the right village for lunch.|headset|24h|Quote Turnaround",
+            'why_items' => "Local UK expertise|Our planners know the back roads, the quiet hours and the right village for lunch.|users|4|Nations Covered\nTailor-made itineraries|Start from a Signature Journey or a blank page. Every route fits your pace and interests.|map|100+|Journeys\nHandpicked stays|Castles, country houses and boutique hotels, chosen for comfort, character and location.|diamond|4|Nations Covered\nA planner who replies fast|Tell us what you have in mind and a UK trip planner comes back with a tailored quote.|headset|24h|Quote Turnaround",
             'how_eyebrow' => 'How It Works',
             'how_title' => 'Your Britain Journey Starts Here',
             'how_text' => 'Personalised trips, thoughtfully planned around the places and experiences you love.',
