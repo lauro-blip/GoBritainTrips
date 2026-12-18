@@ -26,7 +26,7 @@
     $navBtn = 'nav-link flex min-h-11 items-center gap-1';
     $link = 'block py-2 text-sm font-medium text-brand hover:text-cta';
 @endphp
-<header x-data="{ open: false, section: null, scrolled: false, menu: null, country: 'england', city: null, ptype: '' }" @scroll.window.passive="scrolled = window.scrollY > 80"
+<header x-data="{ open: false, section: null, scrolled: false, menu: null, country: 'england', city: null, cityUrl: '', ptype: '' }" @scroll.window.passive="scrolled = window.scrollY > 80"
         x-trap.noscroll="open" x-effect="document.documentElement.classList.toggle('menu-open', open)" @resize.window="if (window.innerWidth >= 1024) open = false"
         @keydown.escape="open = false; menu = null" @mouseleave="menu = null"
         class="on-dark z-40 w-full transition-colors duration-300 {{ $overlay ? 'absolute left-0 top-0' : 'sticky top-0 bg-brand-dark/95' }}"
@@ -72,8 +72,8 @@
         <div x-show="menu === 'dest'" x-cloak class="absolute inset-x-0 top-full bg-cream text-ink shadow-xl" @mouseleave="city = null">
             <div class="container-x grid grid-cols-[18rem_1fr_16rem] gap-10 py-8">
                 <div>
-                    <div class="flex items-center gap-3"><span class="flex h-11 w-11 items-center justify-center rounded-full bg-success text-white"><x-icon name="compass" class="h-5 w-5" /></span>
-                        <div><p class="font-serif text-xl text-brand">Explore By Country</p><p class="text-sm text-ink/70">Discover breathtaking countries</p></div></div>
+                    <a href="{{ url('/destinations') }}" class="group flex items-center gap-3"><span class="flex h-11 w-11 items-center justify-center rounded-full bg-success text-white transition group-hover:bg-cta"><x-icon name="compass" class="h-5 w-5" /></span>
+                        <span><span class="block font-serif text-xl text-brand group-hover:text-cta">Explore By Country</span><span class="block text-sm text-ink/70">Discover breathtaking countries</span></span></a>
                     <ul class="mt-6 divide-y divide-accent/30 border-y border-accent/30">
                         @foreach(['england' => 'England', 'wales' => 'Wales'] as $k => $n)
                             <li><a href="{{ url('/'.$k) }}" class="flex items-center justify-between py-3 font-display text-sm font-semibold uppercase tracking-wide text-slate hover:text-cta" @mouseenter="country = '{{ $k }}'" :class="country === '{{ $k }}' && 'text-cta'">{{ $n }} <x-icon name="chevron-right" class="h-4 w-4" /></a></li>
@@ -82,18 +82,19 @@
                     <a href="{{ url('/destinations') }}" class="mt-5 inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-wider text-cta">View All Destinations <x-icon name="arrow-right" class="h-3.5 w-3.5" /></a>
                 </div>
                 <div>
-                    <div class="flex items-center gap-3"><span class="flex h-11 w-11 items-center justify-center rounded-full bg-success text-white"><x-icon name="map" class="h-5 w-5" /></span>
-                        <div><p class="font-serif text-xl text-brand" x-text="country === 'wales' ? 'Wales Destinations' : 'Popular Destinations'">Popular Destinations</p><p class="text-sm text-ink/70">Find Your Britain Adventure</p></div></div>
+                    <a :href="country === 'wales' ? '{{ url('/wales') }}' : '{{ url('/england') }}'" href="{{ url('/england') }}" class="group flex items-center gap-3"><span class="flex h-11 w-11 items-center justify-center rounded-full bg-success text-white transition group-hover:bg-cta"><x-icon name="map" class="h-5 w-5" /></span>
+                        <span><span class="block font-serif text-xl text-brand group-hover:text-cta" x-text="country === 'wales' ? 'Wales Destinations' : 'Popular Destinations'">Popular Destinations</span><span class="block text-sm text-ink/70">Find Your Britain Adventure</span></span></a>
                     <ul class="mt-6 grid grid-cols-4 gap-x-6 gap-y-1" x-show="country === 'england'">
-                        @foreach($engCities->take(16) as $c)<li><a href="{{ $c->url() }}" class="{{ $link }}" @mouseenter="city = '{{ $c->tile() ? asset_img($c->tile()) : '' }}'">{{ $c->name }}</a></li>@endforeach
+                        @foreach($engCities->take(16) as $c)<li><a href="{{ $c->url() }}" class="{{ $link }}" @mouseenter="city = '{{ $c->tile() ? asset_img($c->tile()) : '' }}'; cityUrl = '{{ $c->url() }}'">{{ $c->name }}</a></li>@endforeach
                     </ul>
                     <ul class="mt-6 grid grid-cols-4 gap-x-6 gap-y-1" x-show="country === 'wales'" x-cloak>
-                        @foreach($walCities as $c)<li><a href="{{ $c->url() }}" class="{{ $link }}" @mouseenter="city = '{{ $c->tile() ? asset_img($c->tile()) : '' }}'">{{ $c->name }}</a></li>@endforeach
+                        @foreach($walCities as $c)<li><a href="{{ $c->url() }}" class="{{ $link }}" @mouseenter="city = '{{ $c->tile() ? asset_img($c->tile()) : '' }}'; cityUrl = '{{ $c->url() }}'">{{ $c->name }}</a></li>@endforeach
                     </ul>
                 </div>
-                <div class="relative hidden min-h-[11rem] overflow-hidden bg-surface-alt xl:block">
+                {{-- preview photo of the hovered city: clickable (goes to that city; before any hover, to the country page) --}}
+                <a :href="cityUrl || (country === 'wales' ? '{{ url('/wales') }}' : '{{ url('/england') }}')" href="{{ url('/destinations') }}" tabindex="-1" aria-hidden="true" class="relative hidden min-h-[11rem] overflow-hidden bg-surface-alt xl:block">
                     <template x-if="city"><img :src="city" alt="" class="absolute inset-0 h-full w-full object-cover" loading="lazy"></template>
-                </div>
+                </a>
             </div>
         </div>
 
@@ -106,8 +107,8 @@
                     ['By Traveler', 'Journeys for every travel style.', $travelers, 'View All Traveler Types', url('/by-traveler')],
                 ] as [$h, $sub, $items, $all, $allUrl])
                     <div>
-                        <div class="flex items-center gap-3"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-success text-white"><x-icon name="bookmark" class="h-5 w-5" /></span>
-                            <div><p class="font-serif text-xl text-brand">{{ $h }}</p><p class="text-sm text-ink/70">{{ $sub }}</p></div></div>
+                        <a href="{{ $allUrl }}" class="group flex items-center gap-3"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-success text-white transition group-hover:bg-cta"><x-icon name="bookmark" class="h-5 w-5" /></span>
+                            <span><span class="block font-serif text-xl text-brand group-hover:text-cta">{{ $h }}</span><span class="block text-sm text-ink/70">{{ $sub }}</span></span></a>
                         <ul class="mt-5 divide-y divide-accent/30 border-b border-accent/30">
                             @foreach($items as $it)
                                 <li><a href="{{ $it->url() }}" class="group flex items-center gap-4 py-3">
@@ -129,20 +130,20 @@
                     <x-picture src="img/ip-literary-britain.webp" alt="" sizes="360px" class="absolute inset-0 -z-20 h-full w-full object-cover" />
                     <span class="absolute inset-0 -z-10 bg-brand-dark/55" aria-hidden="true"></span>
                     <p class="eyebrow !text-white">Travel Your Way</p>
-                    <p class="font-serif text-4xl leading-tight">See Britain Differently</p>
+                    <a href="{{ url('/travel-styles') }}" class="font-serif text-4xl leading-tight after:absolute after:inset-0 hover:text-highlight">See Britain Differently</a>
                     <p class="mt-4 text-sm leading-relaxed">Find a travel style that suits you, from scenic countryside escapes to cultural journeys and thoughtfully tailored holidays across Britain.</p>
                 </div>
                 <div>
                     <ul class="grid grid-cols-3 divide-x divide-y divide-accent/30">
                         @foreach($styles as $i => $s)
-                            <li class="p-6"><span class="flex h-11 w-11 items-center justify-center rounded-full border border-success text-success"><x-icon name="{{ $styleIcons[$i] ?? 'compass' }}" class="h-5 w-5" /></span>
+                            <li class="group relative p-6 transition hover:bg-white"><span class="flex h-11 w-11 items-center justify-center rounded-full border border-success text-success transition group-hover:bg-success group-hover:text-white"><x-icon name="{{ $styleIcons[$i] ?? 'compass' }}" class="h-5 w-5" /></span>
                                 <p class="mt-4 font-display text-base font-semibold text-brand">{{ $s->name === 'Nature And Countryside Lovers' ? 'Nature & Countryside Lovers' : $s->name }}</p>
                                 <p class="mt-2 text-sm text-ink/80">{{ $s->nav_tagline }}</p>
-                                <a href="{{ $s->url() }}" class="mt-3 inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-wider text-cta">Explore <x-icon name="arrow-right" class="h-3.5 w-3.5" /></a></li>
+                                <a href="{{ $s->url() }}" class="mt-3 inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-wider text-cta after:absolute after:inset-0">Explore <x-icon name="arrow-right" class="h-3.5 w-3.5" /></a></li>
                         @endforeach
                     </ul>
                     <div class="flex items-center justify-between gap-6 border-t border-accent/30 px-10 py-5">
-                        <p class="flex items-center gap-4 text-sm uppercase tracking-wide"><span class="flex h-11 w-11 items-center justify-center rounded-full border border-success text-success"><x-icon name="compass" class="h-5 w-5" /></span>Your travel style. Your perfect Britain journey.</p>
+                        <a href="{{ url('/travel-styles') }}" class="group flex items-center gap-4 text-sm uppercase tracking-wide hover:text-cta"><span class="flex h-11 w-11 items-center justify-center rounded-full border border-success text-success transition group-hover:bg-success group-hover:text-white"><x-icon name="compass" class="h-5 w-5" /></span>Your travel style. Your perfect Britain journey.</a>
                         <a href="{{ url('/travel-styles') }}" class="inline-flex items-center gap-2 border border-cta px-5 py-2.5 font-display text-xs font-semibold uppercase tracking-wider text-cta hover:bg-cta hover:text-white">Explore all journey <x-icon name="arrow-right" class="h-3.5 w-3.5" /></a>
                     </div>
                 </div>
@@ -156,15 +157,15 @@
                     <x-picture src="img/ip-edinburgh-castle.webp" alt="" sizes="320px" class="absolute inset-0 -z-20 h-full w-full object-cover" />
                     <span class="absolute inset-0 -z-10 bg-brand-dark/60" aria-hidden="true"></span>
                     <p class="eyebrow !text-white">Get To Know Us</p>
-                    <p class="font-serif text-4xl leading-tight">Plan With Peace Of Mind</p>
+                    <a href="{{ route('about') }}" class="font-serif text-4xl leading-tight after:absolute after:inset-0 hover:text-highlight">Plan With Peace Of Mind</a>
                     <p class="mt-4 text-sm leading-relaxed">Learn about our team, explore traveler feedback, and review the important details that help make your Britain trip seamless and stress-free.</p>
                 </div>
                 <ul class="grid grid-cols-4 gap-4 p-5">
                     @foreach($about as [$t, $d, $u, $im])
-                        <li class="flex flex-col bg-white">
-                            <x-picture :src="$im" alt="" sizes="220px" class="h-44 w-full object-cover" />
+                        <li class="group relative flex flex-col bg-white transition hover:shadow-card">
+                            <span class="block h-44 overflow-hidden"><x-picture :src="$im" alt="" sizes="220px" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></span>
                             <div class="flex flex-1 flex-col p-5"><p class="font-serif text-2xl leading-tight text-brand">{{ $t }}</p><p class="mt-3 flex-1 text-sm text-ink/80">{{ $d }}</p>
-                                <a href="{{ $u }}" class="mt-4 inline-flex items-center gap-3 font-display text-[11px] font-semibold uppercase tracking-wider text-cta">Learn More<span class="sr-only"> about {{ $t }}</span> <x-icon name="arrow-right" class="h-4 w-4 text-brand" /></a></div>
+                                <a href="{{ $u }}" class="mt-4 inline-flex items-center gap-3 font-display text-[11px] font-semibold uppercase tracking-wider text-cta after:absolute after:inset-0">Learn More<span class="sr-only"> about {{ $t }}</span> <x-icon name="arrow-right" class="h-4 w-4 text-brand" /></a></div>
                         </li>
                     @endforeach
                 </ul>
