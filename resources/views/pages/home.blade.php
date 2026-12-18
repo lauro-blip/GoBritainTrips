@@ -114,65 +114,7 @@
     </div>
 </section>
 
-{{-- ============ FEATURED PLACES (navy) ============ --}}
-@if($places->isNotEmpty())
-<section class="section bg-brand text-white on-dark cv-auto" aria-labelledby="places-title" x-data="{ cur: 0 }">
-    <div class="container-x">
-        <x-section-heading id="places-title" :dark="true" :eyebrow="$page->text('places_eyebrow', 'Featured Places')" :title="$page->text('places_title', 'A Closer Look At Britain')" :subtitle="$page->text('places_text')" />
-        <div class="grid gap-8 lg:grid-cols-[1fr_1.15fr_1.1fr] lg:items-start">
-            {{-- map with the selected place highlighted --}}
-            <div class="relative hidden aspect-[4/5] overflow-hidden bg-brand-dark lg:block">
-                @foreach($places as $i => $pl)
-                    @if($pl->extra_image)
-                        <div x-show="cur === {{ $i }}" @if($i) x-cloak @endif class="fade-up absolute inset-0"><x-picture :src="$pl->extra_image" :alt="'Map of England highlighting '.$pl->title" sizes="360px" class="h-full w-full object-cover" /></div>
-                    @endif
-                @endforeach
-            </div>
-            {{-- list --}}
-            <div class="max-md:hidden">
-                <p class="mb-3 font-display text-xs font-semibold uppercase tracking-[0.2em] text-accent">{{ $page->text('places_list_label', 'Six Places We Know Best') }}</p>
-                <ul class="border-t border-accent/50">
-                    @foreach($places as $i => $pl)
-                        <li class="border-b border-accent/50">
-                            <button type="button" class="flex w-full items-center justify-between gap-4 px-2 py-5 text-left transition hover:bg-white/5 sm:px-6" :class="cur === {{ $i }} ? 'bg-white/5' : ''"
-                                    @click="cur = {{ $i }}" @mouseenter="cur = {{ $i }}" @focus="cur = {{ $i }}" :aria-pressed="cur === {{ $i }} ? 'true' : 'false'">
-                                <span class="font-serif text-3xl">{{ $pl->title }}</span>
-                                <span class="font-display text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70">{{ $pl->value }}</span>
-                            </button>
-                        </li>
-                    @endforeach
-                </ul>
-            </div>
-            {{-- detail card (a swipe carousel on phones) --}}
-            <div class="m-carousel">
-                @foreach($places as $i => $pl)
-                    <article x-show="cur === {{ $i }}" @if($i) x-cloak @endif class="fade-up bg-brand-dark">
-                        <div class="relative">
-                            <x-picture :src="$pl->image" :alt="$pl->image_alt ?: $pl->title" sizes="(min-width:1024px) 30vw, 100vw" class="aspect-[16/10] w-full object-cover" />
-                            <p class="absolute bottom-3 left-3 bg-brand-dark/80 px-2.5 py-1 font-serif text-sm">{{ $pl->value }}@if($pl->metaValue('County')) &middot; {{ $pl->metaValue('County') }}@endif</p>
-                        </div>
-                        <div class="p-6">
-                            <p class="font-display text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">Featured place</p>
-                            <h3 class="mt-3 !text-4xl !text-white">{{ $pl->title }}</h3>
-                            @if($pl->meta)
-                                <dl class="mt-4">
-                                    @foreach($pl->meta as $row)
-                                        <div class="flex items-baseline justify-between gap-4 border-b border-accent/40 py-2.5">
-                                            <dt class="font-display text-[11px] font-semibold uppercase tracking-[0.15em] text-accent">{{ $row['label'] }}</dt>
-                                            <dd class="text-right font-display text-[11px] font-bold uppercase tracking-wider">{{ $row['value'] }}</dd>
-                                        </div>
-                                    @endforeach
-                                </dl>
-                            @endif
-                            <button type="button" class="mt-5 inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-wider hover:text-highlight" data-enquiry data-topic="I would like to visit {{ ($pl->title) }}.">Discover this place <x-icon name="arrow-right" class="h-4 w-4" /></button>
-                        </div>
-                    </article>
-                @endforeach
-            </div>
-        </div>
-    </div>
-</section>
-@endif
+@include('partials.home-places')
 
 {{-- ============ EXPERIENCES ============ --}}
 @if($experiences->isNotEmpty())
@@ -255,34 +197,7 @@
 </section>
 @endif
 
-{{-- ============ OUR STORY (stats) ============ --}}
-@if($stats->isNotEmpty())
-<section class="section relative isolate overflow-hidden bg-slate text-white on-dark cv-auto" aria-labelledby="story-title">
-    {{-- decorative photo under a navy wash --}}
-    <x-picture src="img/gbt-gal-medieval.webp" alt="" sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover opacity-60" />
-    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-dark/65 via-slate/55 to-brand-dark/75" aria-hidden="true"></div>
-    <div class="container-x">
-        <div class="mx-auto max-w-3xl text-center">
-            <p class="eyebrow justify-center">{{ $page->text('story_eyebrow', 'Our Story') }}</p>
-            <h2 id="story-title" class="!text-white">{{ $page->text('story_title', 'A Legacy Of British Journeys') }}</h2>
-            <p class="mt-5 text-lg leading-relaxed">{{ $page->text('story_text') }}</p>
-        </div>
-        <ul class="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-            @foreach($stats as $s)
-                <li class="group flex flex-col items-center border border-white/20 bg-brand-dark/55 px-3 py-7 text-center shadow-card backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-accent/70 hover:bg-brand-dark/70 sm:px-5 sm:py-9">
-                    <p class="font-serif text-5xl leading-none text-white sm:text-6xl" @if(preg_match('/^\d+\+?$/', trim($s->value))) data-count="{{ (int) $s->value }}" data-suffix="{{ str_ends_with(trim($s->value), '+') ? '+' : '' }}" @endif>{{ $s->value }}</p>
-                    <span class="mt-4 block h-px w-10 bg-accent transition-all duration-500 group-hover:w-20" aria-hidden="true"></span>
-                    <p class="mt-4 font-display text-xs font-semibold uppercase tracking-[0.14em] sm:text-[13px]">{{ $s->title }}</p>
-                    <p class="mt-1 text-sm text-white/75">{{ $s->subtitle }}</p>
-                </li>
-            @endforeach
-        </ul>
-        <div class="mx-auto mt-10 max-w-5xl border-t border-white/25 pt-10 text-center">
-            <button type="button" class="btn btn-primary btn-lg" data-enquiry>Request My Free Quote <x-icon name="arrow-right" class="h-4 w-4" /></button>
-        </div>
-    </div>
-</section>
-@endif
+@include('partials.home-story')
 
 {{-- ============ PARTNERS ============ --}}
 @if($partners->isNotEmpty())

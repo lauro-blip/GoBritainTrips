@@ -112,9 +112,12 @@ class SiteController extends Controller
     {
         return view('pages.destinations', [
             'destinations' => Destination::active()->withCount(['packages' => fn ($q) => $q->where('is_published', true)])->get(),
-            'cities' => \App\Models\ContentPage::section('city')->get(),
+            'cities' => \App\Models\ContentPage::section('city')->get()->sortBy(fn ($c) => (str_starts_with($c->slug, 'wales/') ? '2' : '1').mb_strtolower($c->name))->values(),   // England A-Z, then Wales A-Z (as on the live site)
+            'page' => Page::byKey('home'),   // the shared home sections (places, story) read their text from it
+            'places' => HomeItem::forGroup('place'),
+            'stats' => HomeItem::forGroup('stat'),
             'quizSteps' => QuizStep::forQuiz(),
-            'seo' => Seo::make('Destinations: England & Wales | '.setting('brand_name'), 'Explore England and Wales with tailor-made self drive, chauffeur driven and coach tours.', [
+            'seo' => Seo::make('Destinations: England & Wales | '.setting('brand_name'), 'Explore our curated Britain destinations and bespoke tour routes across England and Wales: self drive, chauffeur driven and coach tours.', [
                 'breadcrumbs' => [['name' => 'Home', 'url' => url('/')], ['name' => 'Destinations', 'url' => route('destinations.index')]],
             ]),
         ]);
