@@ -112,7 +112,7 @@ class SiteController extends Controller
     {
         return view('pages.destinations', [
             'destinations' => Destination::active()->withCount(['packages' => fn ($q) => $q->where('is_published', true)])->get(),
-            'cities' => \App\Models\ContentPage::section('city')->get()->sortBy(fn ($c) => (str_starts_with($c->slug, 'wales/') ? '2' : '1').mb_strtolower($c->name))->values(),   // England A-Z, then Wales A-Z (as on the live site)
+            'cities' => \App\Models\ContentPage::section('city')->withCount('packages')->get()->sortBy(fn ($c) => (str_starts_with($c->slug, 'wales/') ? '2' : '1').mb_strtolower($c->name))->values(),   // England A-Z, then Wales A-Z (as on the live site)
             'page' => Page::byKey('home'),   // the shared home sections (places, story) read their text from it
             'places' => HomeItem::forGroup('place'),
             'stats' => HomeItem::forGroup('stat'),
