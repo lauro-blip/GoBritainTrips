@@ -59,7 +59,7 @@ class SiteTest extends TestCase
     public function test_home_page_shows_live_site_content_and_paginates_packages(): void
     {
         $html = $this->get("/")->assertOk()->getContent();
-        foreach (["Spirit Of Britain", "Journeys Worth The Crossing", "A Land Of Timeless Charm.", "A Closer Look At Britain", "Discover Britain Your Way", "Why Choose Britain Trips", "Beyond The Postcard", "A Legacy Of British Journeys", "Our Partners"] as $text) {
+        foreach (["Spirit Of Britain", "Journeys Worth The Crossing", "Explore Iconic Britain Destinations", "A Closer Look At Britain", "Discover Britain Your Way", "Why Choose Go Britain Trips", "Beyond The Postcard", "A Legacy Of British Journeys", "Our Partners"] as $text) {
             $this->assertStringContainsString($text, $html, "home should contain: $text");
         }
         $this->assertStringContainsString("From Stonehenge To St Ives", $html);

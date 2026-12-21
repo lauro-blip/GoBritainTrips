@@ -35,6 +35,24 @@ Route::redirect('/about-us', '/about', 301);
 Route::redirect('/contact-us', '/contact', 301);
 Route::redirect('/terms-conditions', '/terms-and-conditions', 301);
 
+// Raw WordPress archive URLs from the old site map to the matching inner page (301), else to the nearest hub.
+$legacy = function (string $section, string $slug) {
+    $slug = preg_replace('/^(city_|by_traveler-|travel_styles-|signature_locations?-|signature_loactions-)/', '', $slug);
+    $slug = ['first-time-visitors' => 'first-time-traveler'][$slug] ?? $slug;
+    $slug = ['solo' => 'solo-travelers', 'cornwall-and-lands-end' => 'cornwall-lands-end', 'eryri' => 'eryri-snowdonia-national-park', 'pembrokeshire-coast' => 'pembrokeshire-coast', 'the-lake-district' => 'the-lake-district'][$slug] ?? $slug;
+    $has = fn (string $s) => \App\Models\ContentPage::where('slug', $s)->exists();
+    return match ($section) {
+        'cities' => collect(['england/', 'wales/'])->map(fn ($c) => $c.$slug)->first($has) ?? 'destinations',
+        'by_traveler-list' => $has('by-traveler/'.$slug) ? 'by-traveler/'.$slug : 'by-traveler',
+        'travel-styles-collections' => $has('travel-styles/'.$slug) ? 'travel-styles/'.$slug : ($slug === 'first-time-traveler' && $has('travel-styles/first-time-visitors') ? 'travel-styles/first-time-visitors' : 'travel-styles'),
+        default => (\App\Models\ContentPage::where('slug', 'like', 'signature-locations/%')->pluck('slug')->first(fn ($s) => str_contains($s, $slug) && $slug !== '') ?? 'signature-locations'),
+    };
+};
+Route::get('/{section}/{slug}', fn (string $section, string $slug) => redirect('/'.$legacy($section, $slug), 301))
+    ->where('section', 'cities|by_traveler-list|travel-styles-collections|signature_locations-lists|signature-collections')->where('slug', '[A-Za-z0-9_-]+');
+Route::redirect('/countries/{slug}', '/{slug}', 301)->whereIn('slug', ['england', 'wales']);
+Route::redirect('/category/blog', '/blog', 301);
+
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 

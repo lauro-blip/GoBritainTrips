@@ -21,7 +21,7 @@ class HomeItemsSeeder extends Seeder
 
         // Featured places: [title, grid ref, image, map, meta]
         $places = [
-            ['London', 'TQ 30 80', 'gbt-place-london', 'gbt-map-london', [['County', 'Greater London'], ['Best season', 'May – September'], ['Signature experience', 'Windermere Private Cruise'], ['Region', 'Southeast England']], 'St Paul\'s Cathedral beyond the Millennium Bridge at sunset'],
+            ['London', 'TQ 30 80', 'gbt-place-london', 'gbt-map-london', [['County', 'Greater London'], ['Best season', 'April – October'], ['Signature experience', 'Private Royal London & Thames Cruise'], ['Region', 'Southeast England']], 'St Paul\'s Cathedral beyond the Millennium Bridge at sunset'],
             ['Bath', 'ST 75 64', 'gbt-place-bath', 'gbt-map-bath', [['County', 'Somerset'], ['Best season', 'April – October'], ['Signature experience', 'Thermae Bath Spa Visit'], ['Region', 'Southeast England']], 'A couple walking in front of the Royal Crescent in Bath'],
             ['The Cotswolds', 'SP 12 34', 'gbt-place-cotswolds', 'gbt-map-cotswolds', [['County', 'Gloucestershire & Oxfordshire'], ['Best season', 'May – September'], ['Signature experience', 'Private Country Estate Visit'], ['Region', 'Southeast England']], 'A stone bridge and weeping willow in a Cotswold village'],
             ['The Lake District', 'NY 39 00', 'gbt-place-lakes', 'gbt-map-lakes', [['County', 'Cumbria'], ['Best season', 'May – September'], ['Signature experience', 'Private Windermere Cruise'], ['Region', 'Northwest England']], 'A steam launch on a misty Lake District lake'],
