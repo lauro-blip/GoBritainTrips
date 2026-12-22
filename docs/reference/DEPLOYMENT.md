@@ -71,3 +71,10 @@ No scheduled tasks are defined yet. If you add some later, add: `* * * * * php /
 
 ## 9. Post-deploy checks
 Run through `SEO_CHECKLIST.md`. Submit a test enquiry from a phone and confirm: it appears in admin, the staff email arrives, the GHL contact is created with UTM fields (open the site with `?utm_source=test&utm_campaign=test&gclid=test`), and the Thank You page fires the GTM event.
+
+## Production (gobritaintrips.com) - live since 2026-12-22
+- Hostinger account `u514035692` (shared with other sites). App in `~/domains/gobritaintrips.com/laravel_app`; `public_html` is a symlink to `laravel_app/public`. PHP 8.2, no `exec` (so `php artisan storage:link` fails: the `public/storage` symlink was created by hand with `ln -s`). No composer on the server: `vendor/` is uploaded (built with `composer install --no-dev`), and `route:cache` must NOT be used (route closures).
+- `.env` is on the server only (APP_ENV=production, APP_DEBUG=false, own DB `u514035692_britaintripsai`). reCAPTCHA keys: set real ones in admin > Trust & tracking (the `.env` still has Google's public test keys until then).
+- The old WordPress site was moved to `public_html_wp_backup_20261222` (its `wp-content/uploads` is symlinked at `/wp-content/uploads` so old image URLs keep working). Backups: `~/backups/gobritaintrips-wp-files-20261222.tgz` and `gobritaintrips-wp-db-20261222.sql.gz`.
+- **Rollback to WordPress**: `cd ~/domains/gobritaintrips.com && rm public_html && mv public_html_wp_backup_20261222 public_html` (takes effect immediately; the Laravel app and its database stay in place).
+- GoHighLevel: token + Location ID were copied from the old `ghl.php` into admin > GoHighLevel; all custom fields the site writes exist (the existing GHL field is named `Special request`, lower-case r).
