@@ -101,26 +101,33 @@
                 @endforeach
             </ul>
         @else
-            <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <ul class="grid gap-6 sm:grid-cols-2 sm:gap-y-0 lg:grid-cols-3">
                 @foreach($g['cards'] as $c)
                     @php($child = $children->get($c['href'] ?? ''))
-                    <li class="flex flex-col bg-white shadow-card">
+                    <li class="flex flex-col bg-brand text-white on-dark max-sm:mb-0 sm:mb-6 sm:row-span-3 sm:grid sm:grid-rows-subgrid sm:gap-y-0">
                         <a href="{{ url('/'.($c['href'] ?? '')) }}" tabindex="-1" aria-hidden="true" class="block overflow-hidden">
-                            <x-picture :src="($c['image'] ?? null) ?: ($child?->tile() ?: 'img/gbt-hero.webp')" :alt="$title($c)" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" class="aspect-[16/10] w-full object-cover transition-transform duration-500 hover:scale-105" />
+                            <x-picture :src="($c['image'] ?? null) ?: ($child?->tile() ?: 'img/gbt-hero.webp')" :alt="$title($c)" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" class="aspect-[2/1] w-full object-cover transition-transform duration-500 hover:scale-105" />
                         </a>
-                        <div class="flex flex-1 flex-col p-6">
-                            <h3 class="text-2xl"><a href="{{ url('/'.($c['href'] ?? '')) }}" class="hover:text-cta">{{ $title($c) }}</a></h3>
-                            @if(! empty($c['blurb']))<p class="mt-3 text-sm leading-relaxed">{{ $c['blurb'] }}</p>@endif
-                            @if(! empty($c['meta']))
-                                <dl class="mt-4 grid grid-cols-2 gap-4 border-t border-accent/40 pt-4">
-                                    @foreach($c['meta'] as [$k, $v])
-                                        <div><dt class="font-display text-[11px] font-semibold uppercase tracking-[0.15em] text-accent-ink">{{ $k }}</dt><dd class="mt-1 text-sm font-semibold uppercase text-brand">{{ $v }}</dd></div>
-                                    @endforeach
-                                </dl>
-                            @endif
-                            <div class="mt-auto flex items-center justify-between gap-3 pt-6">
-                                <a href="{{ url('/'.($c['href'] ?? '')) }}" class="btn-link">More info<span class="sr-only"> about {{ $title($c) }}</span> <x-icon name="arrow-right" class="h-3.5 w-3.5" /></a>
-                                <button type="button" class="btn btn-primary !px-4 !py-2.5 !text-[12px]" data-enquiry data-topic="I would like a quote for: {{ $title($c) }}">Get quote</button>
+                        <div class="px-7 pt-7">
+                            <h3 class="!text-3xl !text-white"><a href="{{ url('/'.($c['href'] ?? '')) }}" class="hover:text-highlight">{{ $title($c) }}</a></h3>
+                            @if(! empty($c['blurb']))<p class="mt-3 leading-relaxed text-white">{{ $c['blurb'] }}</p>@endif
+                        </div>
+                        <div class="flex flex-col justify-end px-7 pb-7">
+                            <div class="mt-auto">
+                                @if(! empty($c['meta']))
+                                    <dl class="mt-6 border-t border-accent/50">
+                                        @foreach($c['meta'] as [$k, $v])
+                                            <div class="flex min-h-[3.25rem] items-center justify-between gap-4 border-b border-accent/50 py-2">
+                                                <dt class="whitespace-nowrap font-display text-[11px] font-semibold uppercase tracking-[0.15em] text-accent">{{ $k }}</dt>
+                                                <dd class="text-right font-display text-[11px] font-bold uppercase leading-snug tracking-[0.12em]">{{ $v }}</dd>
+                                            </div>
+                                        @endforeach
+                                    </dl>
+                                @endif
+                                <div class="flex items-center justify-between gap-3 pt-6">
+                                    <button type="button" class="btn btn-primary !px-5 !py-3 !text-[12px]" data-enquiry data-topic="I would like a quote for: {{ $title($c) }}">Get quote</button>
+                                    <a href="{{ url('/'.($c['href'] ?? '')) }}" class="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-wider hover:text-highlight">More info<span class="sr-only"> about {{ $title($c) }}</span> <x-icon name="arrow-right" class="h-4 w-4" /></a>
+                                </div>
                             </div>
                         </div>
                     </li>
