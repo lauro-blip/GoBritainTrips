@@ -77,7 +77,7 @@ class ContentPagesTest extends TestCase
             'package_slugs' => $slug,
         ])->assertRedirect();
 
-        $this->get('/england/bradford')->assertOk()->assertSee('Bradford Edited')->assertSee('Edited heading');
+        $this->get('/england/bradford')->assertOk()->assertSee('Bradford')->assertSee('Edited')->assertSee('Edited heading');
         $this->assertSame([$slug], $page->fresh()->packages->pluck('slug')->all());
 
         $this->put('/admin/content-pages/'.$page->id, ['slug' => 'england/london', 'section' => 'city', 'name' => 'B', 'title' => 'B'])->assertSessionHasErrors('slug');   // duplicate address

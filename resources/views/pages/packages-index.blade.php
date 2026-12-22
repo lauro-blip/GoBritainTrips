@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<x-page-hero eyebrow="Vacations &amp; Experiences" title="England &amp; Wales Tour Packages" text="Choose a trip below, or tell us what you have in mind and we will tailor one for you." image="img/gbt-gal-coast.webp" />
+<x-page-hero eyebrow="Vacations & Experiences" title="England & Wales Tour Packages" text="Choose a trip below, or tell us what you have in mind and we will tailor one for you." image="img/gbt-gal-coast.webp" />
 
 <section class="bg-surface py-8">
     <div class="container-x">

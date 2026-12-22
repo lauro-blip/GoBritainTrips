@@ -4,6 +4,10 @@
     $hubs = collect($cp->groups ?? []);
     $isTeam = $cp->slug === 'meet-our-team';
     $title = fn ($c) => $children->get($c['href'] ?? '')?->name ?? \Illuminate\Support\Str::title(mb_strtolower($c['title']));
+    $tw = preg_split('/\s+/', trim($cp->title));
+    $em = count($tw) <= 2 ? 1 : (count($tw) <= 5 ? 2 : 3);
+    $titlePlain = count($tw) > 1 ? implode(' ', array_slice($tw, 0, -$em)) : '';
+    $titleEm = implode(' ', array_slice($tw, -$em));
     $quoteTopic = 'I am interested in '.$cp->name.'.';
 @endphp
 
@@ -15,7 +19,7 @@
     <div class="container-x grid items-center gap-6 py-[45px] md:py-[90px] lg:grid-cols-2 lg:gap-10">
         <div class="hero-copy text-center lg:text-left">
             @if($cp->eyebrow)<p class="eyebrow !text-white">{{ $cp->eyebrow }}</p>@endif
-            <h1 id="page-title" class="!text-white"><span class="hero-em">{{ $cp->title }}</span></h1>
+            <h1 id="page-title" class="!text-white">@if($titlePlain){{ $titlePlain }} @endif<span class="hero-em">{{ $titleEm }}</span></h1>
             @if($cp->text)<p class="mx-auto mt-6 hidden max-w-xl text-lg lg:mx-0 leading-relaxed text-white/95 md:block">{{ $cp->text }}</p>@endif
             <p class="mt-8 hidden items-center gap-3 text-sm md:inline-flex">
                 <x-icon name="google" class="h-5 w-5" /><span class="h-5 w-px bg-white/30" aria-hidden="true"></span>

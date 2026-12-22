@@ -24,7 +24,7 @@
             <span class="flex shrink-0 text-highlight" role="img" aria-label="5 stars">@for($i = 0; $i < 5; $i++)<x-icon name="star-fill" class="h-3 w-3 sm:h-3.5 sm:w-3.5" />@endfor</span>
             <span class="whitespace-nowrap"><strong>{{ setting('rating_score', '4.9/5') }}</strong> Traveler Rating</span>
         </p>
-        <h2 class="mt-4 !font-serif !text-2xl !leading-tight !text-white sm:!text-3xl">{{ $qHeading }}</h2>
+        <h2 class="mt-4 text-balance !font-serif !text-2xl !leading-tight !text-white sm:!text-3xl">{{ $qHeading }}</h2>
     </div>
 
     <div class="p-5 sm:p-6">
