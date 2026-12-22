@@ -30,7 +30,7 @@
     <div class="p-5 sm:p-6">
     <div class="quiz-steps" x-show="!final">
         @foreach($steps as $i => $step)
-            <fieldset x-show="step === {{ $i }}" x-cloak class="fade-up">
+            <fieldset x-show="step === {{ $i }}" @if($i) x-cloak @endif class="fade-up">
                 <legend class="mb-4 w-full text-center font-serif text-xl font-semibold text-brand sm:text-2xl">
                     <span data-step-heading tabindex="-1" class="outline-none">{{ $step->question }}</span>
                 </legend>
