@@ -38,7 +38,7 @@ Lists existing contact custom fields, skips any that exist (matched by **exact n
 **Tags**: brand name, `website enquiry`, form name, package name (if any), `source: <utm_source>` (if any).
 
 **Custom fields**
-- Preferred Travel Date, Second Quote Preference, Special Request, Package, Form Name
+- Preferred Travel Date, Second Quote Preference, Special request, Package, Form Name
 - Quiz - Destination, Quiz - Time Of Year, Quiz - Travel Style, Quiz - Group Size, Quiz - Nights, Quiz - Flights Booked, Quiz - Budget, Quiz - Likelihood (one per active quiz step: `Quiz - <Step Key Headline>`), and **Quiz - All Answers** (full text)
 - Consent Given (Yes), Consent Timestamp, Consent Text Version
 - **Tracking, sent from EVERY form** (hero quiz, modal, package quote/question, contact), as First and Last pairs:

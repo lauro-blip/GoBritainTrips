@@ -31,7 +31,7 @@ class GhlFields
 
     public const PREFERRED_TRAVEL_DATE = 'Preferred Travel Date';
     public const SECOND_QUOTE = 'Second Quote Preference';
-    public const SPECIAL_REQUEST = 'Special Request';
+    public const SPECIAL_REQUEST = 'Special request';
     public const PACKAGE = 'Package';
     public const FORM_NAME = 'Form Name';
     public const QUIZ_ALL = 'Quiz - All Answers';
