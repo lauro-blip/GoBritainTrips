@@ -50,7 +50,7 @@
         @if($package->summary)<p class="mt-4 text-lg leading-relaxed">{{ $package->summary }}</p>@endif
         @if($stops)
             <ol class="mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm font-medium text-brand" aria-label="Route">
-                @foreach($stops as $stop)<li class="flex items-center gap-2">{{ $stop }}@unless($loop->last)<span class="text-accent" aria-hidden="true">&mdash; &bull;</span>@endunless</li>@endforeach
+                @foreach($stops as $stop)<li class="flex items-center gap-2">{{ $stop }}@unless($loop->last)<span class="text-accent-ink" aria-hidden="true">&mdash; &bull;</span>@endunless</li>@endforeach
             </ol>
         @endif
         @if($showDescription)<div class="prose-content mt-6 text-left">{!! $package->description !!}</div>@endif

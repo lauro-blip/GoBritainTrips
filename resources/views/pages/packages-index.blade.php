@@ -28,6 +28,7 @@
 
 <section class="section">
     <div class="container-x">
+        <h2 class="sr-only">Tour packages</h2>
         @if($packages->isEmpty())
             <p class="text-lg">No packages match those filters yet. <a class="link" href="{{ route('contact') }}">Tell us what you want</a> and we will plan it for you.</p>
         @else

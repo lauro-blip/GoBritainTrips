@@ -78,7 +78,7 @@
 
 {{-- ============ HUB CARD GROUPS ============ --}}
 @foreach($hubs as $gi => $g)
-<section class="section cv-auto {{ $loop->odd ? '' : 'bg-surface' }}" aria-labelledby="grp-{{ $gi }}">
+<section class="section {{ $loop->odd ? '' : 'bg-surface' }}" aria-labelledby="grp-{{ $gi }}">
     <div class="container-x">
         <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
             <div class="max-w-3xl">
