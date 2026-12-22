@@ -290,7 +290,9 @@ async function loadList(url, push) {
     try {
         const res = await fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' }, cache: 'no-store', credentials: 'same-origin' });
         if (!res.ok) throw new Error(res.status);
-        box.innerHTML = await res.text();
+        const html = await res.text();
+        if (/<html[\s>]|<!doctype/i.test(html.slice(0, 300))) throw new Error('not a list fragment'); // a cached or challenge page: do a normal load instead
+        box.innerHTML = html;
         if (push) history.pushState({}, '', url);
         const top = (box.closest('section') || box).getBoundingClientRect().top + window.scrollY - 90;
         window.scrollTo({ top: Math.max(top, 0), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
