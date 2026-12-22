@@ -44,7 +44,7 @@
     </dl>
 </section>
 
-<section class="pt-[45px] md:pt-[90px]" aria-labelledby="pkg-itinerary-title">
+<section class="cv-auto pt-[45px] md:pt-[90px]" aria-labelledby="pkg-itinerary-title">
     <div class="container-x max-w-5xl text-center">
         <h2 id="pkg-itinerary-title">Package Itinerary</h2>
         @if($package->summary)<p class="mt-4 text-lg leading-relaxed">{{ $package->summary }}</p>@endif
@@ -140,7 +140,7 @@
 @endif
 
 @if(! empty($package->faqs))
-<section class="container-x max-w-3xl pb-[45px] md:pb-[90px]" aria-labelledby="pfaq"><h2 id="pfaq" class="!text-3xl">Questions about this trip</h2>
+<section class="cv-auto container-x max-w-3xl pb-[45px] md:pb-[90px]" aria-labelledby="pfaq"><h2 id="pfaq" class="!text-3xl">Questions about this trip</h2>
     @foreach($package->faqs as $f)<x-faq-item :question="$f['question'] ?? ''">{{ $f['answer'] ?? '' }}</x-faq-item>@endforeach
 </section>
 @endif
@@ -149,7 +149,7 @@
 @include('partials.home-testimonials')
 
 @if($related->isNotEmpty())
-<section class="section bg-surface"><div class="container-x">
+<section class="section cv-auto bg-surface"><div class="container-x">
     <x-section-heading title="You might also like" />
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">@foreach($related as $p)<x-package-card :package="$p" />@endforeach</div>
 </div></section>

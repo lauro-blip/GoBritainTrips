@@ -61,13 +61,13 @@
             @endforeach
         </nav>
 
-        <button type="button" class="inline-flex h-11 w-11 items-center justify-center text-white lg:hidden" @click="open = !open; section = null" :aria-expanded="open" aria-controls="mobile-nav" aria-label="Menu">
+        <button type="button" class="inline-flex h-11 w-11 items-center justify-center text-white lg:hidden" @click="gbtInit($el.closest('header').querySelector('[data-mnav]')); open = !open; section = null" :aria-expanded="open" aria-controls="mobile-nav" aria-label="Menu">
             <x-icon name="menu" x-show="!open" /><x-icon name="close" x-show="open" x-cloak />
         </button>
     </div>
 
     {{-- ================= MEGA MENUS (desktop) ================= --}}
-    <div class="hidden lg:block">
+    <div class="hidden lg:block" data-mega x-ignore>
         {{-- Destinations: countries, then their cities (Popular Destinations by default) --}}
         <div x-show="menu === 'dest'" x-cloak class="absolute inset-x-0 top-full bg-cream text-ink shadow-xl" @mouseleave="city = null">
             <div class="container-x grid grid-cols-[18rem_1fr_16rem] gap-10 py-8">

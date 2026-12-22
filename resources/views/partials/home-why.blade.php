@@ -4,7 +4,7 @@
 {{-- ============ WHY CHOOSE US ============
      Centred heading, four white cards with a navy icon badge straddling the top edge, stat strip at the bottom,
      then a navy banner with the rating and the quote button. Phones: the cards are a carousel. --}}
-<section class="section bg-cream" aria-labelledby="why-title">
+<section class="section bg-cream cv-auto" aria-labelledby="why-title">
     <div class="container-x">
         <x-section-heading id="why-title" :eyebrow="$page->text('why_eyebrow', 'Our Difference')" :title="$page->text('why_title', 'Why Choose Britain Trips')" :subtitle="$page->text('why_text')" />
 

@@ -23,7 +23,7 @@
     $tel = setting('phone_tel');
     $email = setting('email');
 @endphp
-<nav id="mobile-nav" x-show="open" x-cloak x-transition.opacity.duration.200ms class="flex min-h-0 flex-1 flex-col border-t border-white/10 bg-brand-dark text-white lg:hidden" aria-label="Mobile">
+<nav id="mobile-nav" data-mnav x-ignore x-show="open" x-cloak x-transition.opacity.duration.200ms class="flex min-h-0 flex-1 flex-col border-t border-white/10 bg-brand-dark text-white lg:hidden" aria-label="Mobile">
     <ul class="min-h-0 flex-1 divide-y divide-white/10 overflow-y-auto overscroll-contain px-[15px] md:px-[60px]">
         @foreach($menuItems as $it)
             @php

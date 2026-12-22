@@ -59,7 +59,7 @@
 
 {{-- ============ CURATED PACKAGES ============ --}}
 @if($cp->packages_block)
-<section class="section bg-surface" aria-labelledby="pk-title">
+<section class="section bg-surface cv-auto" aria-labelledby="pk-title">
     <div class="container-x">
         <x-section-heading id="pk-title" :eyebrow="$cp->packages_block['eyebrow'] ?? null" :title="$cp->packages_block['heading'] ?? 'Curated journeys'" :subtitle="$cp->packages_block['text'] ?? null" />
         @if($packages->isEmpty())
@@ -78,7 +78,7 @@
 
 {{-- ============ HUB CARD GROUPS ============ --}}
 @foreach($hubs as $gi => $g)
-<section class="section {{ $loop->odd ? '' : 'bg-surface' }}" aria-labelledby="grp-{{ $gi }}">
+<section class="section cv-auto {{ $loop->odd ? '' : 'bg-surface' }}" aria-labelledby="grp-{{ $gi }}">
     <div class="container-x">
         <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
             <div class="max-w-3xl">

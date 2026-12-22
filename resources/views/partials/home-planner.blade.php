@@ -5,7 +5,7 @@
     $pRole = $clean(setting('planner_role')); $pPhoto = $clean(setting('planner_photo'));
 @endphp
 @if($pName !== '' && $pBio !== '')
-<section class="section bg-cream" aria-labelledby="planner-title">
+<section class="section bg-cream cv-auto" aria-labelledby="planner-title">
     <div class="container-x grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         @if($pPhoto !== '')<x-picture :src="$pPhoto" :alt="$pName" sizes="(min-width:1024px) 40vw, 100vw" class="mx-auto aspect-[4/5] w-full max-w-sm object-cover" />@endif
         <div class="{{ $pPhoto === '' ? 'lg:col-span-2 mx-auto max-w-3xl text-center' : '' }}">

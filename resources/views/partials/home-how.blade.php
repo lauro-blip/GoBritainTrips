@@ -5,7 +5,7 @@
 {{-- ============ HOW IT WORKS ============
      Centred heading; three steps joined by a dashed line through the numbered circles (desktop); quote button underneath.
      Phones: the steps are a carousel (the line is hidden). --}}
-<section class="section" aria-labelledby="how-title">
+<section class="section cv-auto" aria-labelledby="how-title">
     <div class="container-x">
         <x-section-heading id="how-title" :eyebrow="$page->text('how_eyebrow', 'How It Works')" :title="$page->text('how_title', 'Your Britain Journey Starts Here')" :subtitle="$page->text('how_text')" />
 

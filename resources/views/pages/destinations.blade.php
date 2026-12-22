@@ -20,7 +20,7 @@
     </div>
 </section>
 
-<section class="section bg-surface" aria-labelledby="countries-title"><div class="container-x">
+<section class="section bg-surface cv-auto" aria-labelledby="countries-title"><div class="container-x">
     <x-section-heading id="countries-title" class="!mb-6" eyebrow="Across Britain" title="Explore Britain by Country" subtitle="Discover England and Wales, each offering its own iconic landmarks, rich heritage, and unforgettable landscapes." />
     <p class="mb-10 text-center"><button type="button" class="btn btn-primary" data-enquiry>Request a Free Quote</button></p>
     <div class="m-carousel grid gap-3 md:grid-cols-2">

@@ -227,18 +227,49 @@ Alpine.data('quiz', (keys, options, selectKeys = []) => ({
 }));
 
 document.documentElement.classList.add('js');
+/* Big hidden parts of the header (desktop mega menus, the phone menu panel) are marked x-ignore so Alpine does not
+ * scan them on every page load; they are started on demand (menu panel: first tap of the button; mega menus: when
+ * the screen is desktop width and the browser is idle). The links stay in the HTML either way. */
+window.gbtInit = (el) => {
+    if (!el || !el.hasAttribute('x-ignore')) return;
+    el.removeAttribute('x-ignore');
+    delete el._x_ignore;
+    Alpine.initTree(el);
+};
 Alpine.start();
+{
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const startMega = () => document.querySelectorAll('[data-mega]').forEach(window.gbtInit);
+    const whenIdle = (fn) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 1200));
+    const check = () => { if (desktop.matches) whenIdle(startMega); };
+    if (document.readyState === 'complete') check(); else addEventListener('load', check, { once: true });
+    desktop.addEventListener('change', check);
+    // a hover/focus on the main nav before the idle callback fires must still open a menu
+    document.addEventListener('pointerover', (e) => { if (e.target.closest && e.target.closest('header nav[aria-label="Main"]')) startMega(); }, { once: true, passive: true });
+}
 
-/* Mobile carousels (.m-carousel): thin progress bar under each, like the live site */
-document.querySelectorAll('.m-carousel').forEach((c) => {
-    const bar = document.createElement('div'); bar.className = 'm-progress'; bar.setAttribute('aria-hidden', 'true');
-    const fill = document.createElement('i'); bar.append(fill); c.after(bar);
-    const upd = () => {
-        const max = c.scrollWidth - c.clientWidth; const share = Math.max(max > 0 ? c.clientWidth / c.scrollWidth : 1, 0.15); const pos = max > 0 ? c.scrollLeft / max : 0;
-        fill.style.width = `${share * 100}%`; fill.style.transform = `translateX(${pos * (1 / share - 1) * 100}%)`;
+/* Mobile carousels (.m-carousel): thin progress bar under each, like the live site.
+ * Batched (insert every bar, then read all sizes once, then write) so the page is laid out once, not once per carousel. */
+{
+    const items = [...document.querySelectorAll('.m-carousel')].map((c) => {
+        const bar = document.createElement('div'); bar.className = 'm-progress'; bar.setAttribute('aria-hidden', 'true');
+        const fill = document.createElement('i'); bar.append(fill); c.after(bar);
+        return { c, fill };
+    });
+    const measure = (list) => {
+        const m = list.map(({ c }) => ({ cw: c.clientWidth, sw: c.scrollWidth, left: c.scrollLeft }));
+        list.forEach(({ fill }, i) => {
+            const { cw, sw, left } = m[i]; const max = sw - cw;
+            const share = Math.max(max > 0 ? cw / sw : 1, 0.15); const pos = max > 0 ? left / max : 0;
+            fill.style.width = `${share * 100}%`; fill.style.transform = `translateX(${pos * (1 / share - 1) * 100}%)`;
+        });
     };
-    c.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
-});
+    if (items.length) {
+        measure(items);
+        items.forEach((it) => it.c.addEventListener('scroll', () => measure([it]), { passive: true }));
+        window.addEventListener('resize', () => measure(items));
+    }
+}
 
 /* Package pagination without a reload: swap the list from the server's partial; plain links still work without JS. */
 document.addEventListener('click', (e) => {
