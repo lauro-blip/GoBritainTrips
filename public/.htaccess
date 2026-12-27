@@ -5,6 +5,10 @@
 
     RewriteEngine On
 
+    # Hostinger's LiteSpeed page cache must never store or serve the app's pages (forms, CSRF tokens, cookies).
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule .* - [E=Cache-Control:no-cache]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
