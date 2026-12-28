@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Faq;
 use App\Models\Page;
+use App\Support\LegalPages;
 use App\Models\Testimonial;
 use Illuminate\Database\Seeder;
 
@@ -105,29 +106,20 @@ class PagesSeeder extends Seeder
             'body' => '<p>Tell us about the trip you have in mind and a travel specialist will get back to you.</p>',
             'seo_title' => 'Contact Go Britain Trips', 'meta_description' => 'Contact Go Britain Trips to plan your England and Wales tour and request a free quote.']);
 
-        $notice = '<p><strong>STARTER TEMPLATE: not legal advice. Have a qualified professional review and adapt before launch.</strong> Replace every [CONFIRM] item. (The live site\'s Terms page is placeholder Lorem ipsum, so this is new starter text.)</p>';
-
         $this->page('terms', 'Terms and Conditions', [
             'content' => ['hero_title' => 'Clear Details, Confident Travel', 'hero_text' => 'Find the essential terms and conditions for booking with Go Britain Trips, including the details that help you plan your journey with clarity and confidence.'],
             'seo_title' => 'Terms and Conditions | Go Britain Trips', 'meta_description' => 'Terms and conditions for using this website and booking with Go Britain Trips.',
-            'body' => $notice.'<h2>1. About these terms</h2><p>These terms apply to your use of this website and to enquiries made to {company}. [CONFIRM: registered company details.]</p>
-<h2>2. Enquiries and quotes</h2><p>Submitting an enquiry does not create a booking. Quotes are subject to availability and the terms stated in the quote. [CONFIRM: validity period.]</p>
-<h2>3. Bookings, payments and cancellations</h2><p>[CONFIRM: deposit, balance, cancellation and amendment terms.]</p>
-<h2>4. SMS and phone contact</h2><p>If you give us your phone number you consent to receive SMS messages from {company} about your enquiry, booking updates, itinerary updates, reminders and customer support. Message and data rates may apply. Reply STOP to unsubscribe or HELP for assistance. Consent is not a condition of purchase.</p>
-<h2>5. Liability</h2><p>[CONFIRM: liability, travel insurance and force majeure wording.]</p>
-<h2>6. Governing law</h2><p>[CONFIRM: governing law and jurisdiction.]</p>
-<h2>7. Contact</h2><p>Questions about these terms: see the contact details in the footer of this website.</p>']);
+            'body' => LegalPages::terms()]);
 
         $this->page('privacy', 'Privacy Policy', [
             'content' => ['hero_title' => 'Your Information, Protected', 'hero_text' => 'Learn how Go Britain Trips collects, uses, and protects your personal information when you plan your journey with us.'],
             'seo_title' => 'Privacy Policy | Go Britain Trips', 'meta_description' => 'How Go Britain Trips collects, uses and protects your personal data.',
-            'body' => $notice.'<h2>1. Who we are</h2><p>{company} is responsible for your personal data. [CONFIRM: registered address and data protection contact.]</p>
-<h2>2. What we collect</h2><p>Name, email, phone number, travel preferences, and your enquiry answers; technical data such as IP address, browser and the page you submitted from; and marketing source data (UTM parameters and ad click IDs).</p>
-<h2>3. Why we use it</h2><p>To respond to your enquiry, prepare quotes, contact you about your trip (including by SMS where you consented), keep records of your consent, and measure our advertising.</p>
-<h2>4. Sharing</h2><p>We use service providers such as email, customer relationship management, analytics and advertising platforms. [CONFIRM: full processor list and any international transfers.]</p>
-<h2>5. Retention</h2><p>[CONFIRM: retention periods.]</p>
-<h2>6. Your rights</h2><p>[CONFIRM: access, correction, deletion and objection rights and how to exercise them.]</p>
-<h2>7. Cookies</h2><p>We use cookies to remember your first visit source and, where enabled, for analytics. [CONFIRM: cookie list and consent approach.]</p>']);
+            'body' => LegalPages::privacy()]);
+
+        $this->page('cookies', 'Cookie Policy', [
+            'content' => ['hero_title' => 'Your Cookie Choices', 'hero_text' => 'See which cookies Go Britain Trips uses, why, and how to change your choice at any time.'],
+            'seo_title' => 'Cookie Policy | Go Britain Trips', 'meta_description' => 'The cookies Go Britain Trips uses, why we use them and how to change your cookie choices.',
+            'body' => LegalPages::cookies()]);
     }
 
     private function page(string $key, string $title, array $data): void

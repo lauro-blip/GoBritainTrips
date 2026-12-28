@@ -16,7 +16,7 @@
         <div><label class="field-label" for="body">Page text</label>
             <input id="body" type="hidden" name="body" value="{{ old('body', $page->body) }}">
             <trix-editor input="body" class="trix-content field-input min-h-72 bg-white" aria-label="Page text"></trix-editor>
-            @if(in_array($page->key, ['terms', 'privacy']))<p class="mt-1 text-xs">Type <code>{company}</code> wherever the legal company name should appear. These are starter templates: have them reviewed by a qualified professional. If you change the wording materially, update the terms version in <code>config/gotour.php</code>.</p>@endif</div>
+            @if(in_array($page->key, ['terms', 'privacy', 'cookies']))<p class="mt-1 text-xs">Type <code>{company}</code> wherever the legal company name should appear. These are starter templates: have them reviewed by a qualified professional. If you change the wording materially, update the terms version in <code>config/gotour.php</code>.</p>@endif</div>
     @endif
 
     <fieldset class="grid gap-4 border-t border-brand/15 pt-5"><legend class="font-semibold text-brand">Search engines</legend>

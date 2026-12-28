@@ -13,7 +13,7 @@ class SeoController extends Controller
     public function sitemap()
     {
         $urls = [[url('/'), now()]];
-        foreach (['packages.index', 'about', 'contact', 'terms', 'privacy'] as $name) {
+        foreach (['packages.index', 'about', 'contact', 'terms', 'privacy', 'cookies'] as $name) {
             $key = $name === 'packages.index' ? null : $name;
             if ($key && Page::where('key', $key)->value('noindex')) {
                 continue;

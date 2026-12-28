@@ -44,7 +44,7 @@ class Menus
                 ['key' => 'destinations', 'title' => 'Destinations', 'hidden' => false, 'links' => []],
                 ['key' => 'contact', 'title' => 'Get In Touch', 'hidden' => false, 'links' => []],
             ],
-            'bottom_links' => [['label' => 'Terms & conditions', 'url' => '/terms-and-conditions'], ['label' => 'Privacy policy', 'url' => '/privacy-policy']],
+            'bottom_links' => [['label' => 'Terms & conditions', 'url' => '/terms-and-conditions'], ['label' => 'Privacy policy', 'url' => '/privacy-policy'], ['label' => 'Cookie policy', 'url' => '/cookie-policy']],
             'copyright' => '© {year} {brand}. All rights reserved',
         ];
     }
@@ -173,7 +173,7 @@ class Menus
     {
         $fixed = [
             ['Home', '/'], ['Destinations', '/destinations'], ['All packages', '/packages'], ['Travel guides', '/blog'], ['Testimonials', '/testimonials'],
-            ['FAQs', '/faqs'], ['About us', '/about'], ['Contact us', '/contact'], ['Terms & Conditions', '/terms-and-conditions'], ['Privacy Policy', '/privacy-policy'],
+            ['FAQs', '/faqs'], ['About us', '/about'], ['Contact us', '/contact'], ['Terms & Conditions', '/terms-and-conditions'], ['Privacy Policy', '/privacy-policy'], ['Cookie Policy', '/cookie-policy'],
         ];
         $pages = ContentPage::active()->orderBy('section')->orderBy('name')->get(['name', 'slug'])->map(fn ($p) => [$p->name, '/'.$p->slug])->all();
 

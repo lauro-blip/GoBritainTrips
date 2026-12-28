@@ -33,6 +33,7 @@ The site now mirrors **gobritaintrips.com**: text, packages, prices, images and 
 - Inner pages (cities, signature locations, by traveler, travel styles, hubs) were copied from the live site, so they carry its wording and errors: the Nature & Countryside page mentions "misty lochs" (Scotland); the "4 Nations Covered" and duplicate "Local UK expertise" cards repeat on every inner page; Hadrian's Wall, the Lake District, York and several cities have no packages on the live site (the page shows a quote prompt); the live package lists on city pages are generic (the same England journeys), not city-specific. **Meet Our Team** is placeholder text on the live site ("Lorem Ipsum"), so ours says `[CONFIRM: team members...]`. The live "Testimonials" menu card has no image and Cambridge has no page on the live site (its menu link is a dead `#`). Typo "Plany My Journey" fixed.
 
 ## Legal (starter templates only: not legal advice)
+- Terms, Privacy and Cookie Policy now carry GDPR, US-state and SMS wording (see `PRIVACY_COMPLIANCE.md`). Every `[CONFIRM]` left in them (company details, retention, processors and transfer safeguards, cancellation terms, governing law) needs the owner's answer and a solicitor's review.
 - Terms and Conditions and Privacy Policy are **starter templates** with `[CONFIRM]` gaps. Have a qualified professional review them.
 - The SMS consent wording was supplied by you. Confirm with your adviser that it meets the rules for your sending platform and target countries (e.g. US A2P 10DLC/TCPA).
 - Cookie / tracking-consent banner: not included.

@@ -122,9 +122,9 @@ if (! function_exists('filemtime_safe')) {
 }
 
 if (! function_exists('fill_company')) {
-    /** Replace the {company} token in editable legal text. */
+    /** Replace the {company}, {email} and {address} tokens in editable legal text. */
     function fill_company(?string $html): string
     {
-        return str_replace('{company}', e(company_name()), (string) $html);
+        return str_replace(['{company}', '{email}', '{address}'], [e(company_name()), e((string) setting('email')), e((string) setting('address'))], (string) $html);
     }
 }

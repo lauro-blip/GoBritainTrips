@@ -14,6 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        // The consent choice is written by JavaScript (plain JSON), so it is not an encrypted cookie.
+        $middleware->encryptCookies(except: ['gbt_consent']);
         $middleware->web(append: [SecurityHeaders::class, CaptureTracking::class]);
 
         // Guests hitting /admin go to the admin login; admins hitting login go to the dashboard.

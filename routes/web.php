@@ -14,6 +14,7 @@ Route::get('/about', [SiteController::class, 'about'])->name('about');
 Route::get('/contact', [SiteController::class, 'contact'])->name('contact');
 Route::get('/terms-and-conditions', [SiteController::class, 'terms'])->name('terms');
 Route::get('/privacy-policy', [SiteController::class, 'privacy'])->name('privacy');
+Route::get('/cookie-policy', [SiteController::class, 'cookies'])->name('cookies');
 Route::get('/thank-you', [SiteController::class, 'thankYou'])->name('thank-you');
 
 Route::get('/packages', [PackageController::class, 'index'])->name('packages.index');

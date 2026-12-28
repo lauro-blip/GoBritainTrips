@@ -7,7 +7,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 
 /**
- * Stores marketing attribution for 30 days:
+ * Stores marketing attribution for 30 days, but ONLY after the visitor accepted marketing cookies in the banner
+ * (cookie gbt_consent, m=1) and never when the browser sends Global Privacy Control. Without consent the cookies are
+ * not written, and existing ones are removed.
  *  - gt_first: written once, on the visitor's first touch (landing page + referrer + any UTM/click IDs)
  *  - gt_last:  rewritten whenever a request carries UTM params or a click ID (latest campaign touch)
  */
@@ -16,6 +18,16 @@ class CaptureTracking
     public function handle(Request $request, Closure $next)
     {
         if ($request->isMethod('GET') && ! $request->is('admin*') && ! $request->expectsJson()) {
+            if (! self::marketingAllowed($request)) {
+                foreach (['gt_first', 'gt_last'] as $name) {
+                    if ($request->cookies->has($name)) {
+                        Cookie::queue(Cookie::forget($name));
+                    }
+                }
+
+                return $next($request);
+            }
+
             $params = collect(config('gotour.tracking_params'))
                 ->mapWithKeys(fn ($k) => [$k => $this->clean($request->query($k))])
                 ->filter()->all();
@@ -41,6 +53,17 @@ class CaptureTracking
         }
 
         return $next($request);
+    }
+
+    /** True when the visitor chose "marketing" in the cookie banner (and GPC is not signalling an opt-out). */
+    public static function marketingAllowed(Request $request): bool
+    {
+        if ($request->headers->get('Sec-GPC') === '1') {
+            return false;
+        }
+        $c = json_decode((string) $request->cookies->get('gbt_consent'), true);
+
+        return is_array($c) && ! empty($c['m']);
     }
 
     private function clean(mixed $v): ?string

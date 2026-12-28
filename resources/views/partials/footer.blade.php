@@ -70,6 +70,7 @@
             <p>{{ \App\Support\Menus::fill($menu['copyright'], company_name()) }}</p>
             <p class="flex flex-wrap gap-x-5">
                 @foreach($menu['bottom_links'] as $l)<a class="inline-block py-1 hover:text-highlight" href="{{ \App\Support\Menus::href($l['url']) }}">{{ $l['label'] }}</a>@endforeach
+                <button type="button" class="inline-block py-1 hover:text-highlight" data-cookie-settings>Cookie settings</button>
             </p>
         </div>
     </div>

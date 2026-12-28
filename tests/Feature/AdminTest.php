@@ -177,7 +177,9 @@ class AdminTest extends TestCase
 
         $this->get('/')->assertOk()->assertSee('Planning Britain journeys since 2012')->assertSee('Fully Bonded')->assertSee('Rated 4.9 from 120 Google reviews')
             ->assertSee('Meet your planner')->assertSee('Jane Smith')->assertSee('A personal reply within 1 business day')
-            ->assertSee('googletagmanager.com/gtag/js?id=AW-123456789', false)->assertSee('fbevents.js', false)->assertSee('clarity.ms/tag/', false);
+            ->assertSee('window.gbtTracking', false)->assertSee('AW-123456789', false)->assertSee('123456789012', false)->assertSee('abc123xyz9', false)
+            // the tags themselves are injected by app.js only after cookie consent, never in the page source
+            ->assertDontSee('googletagmanager.com/gtag/js', false)->assertDontSee('fbevents.js', false)->assertDontSee('clarity.ms/tag/', false);
 
         // The site settings screen no longer carries (or wipes) the contact numbers.
         $this->put('/admin/settings', ['brand_name' => 'Go Britain Trips', 'company_name' => 'GoTour Ltd'])->assertSessionHasNoErrors();

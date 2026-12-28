@@ -164,11 +164,56 @@ class EnquiryTest extends TestCase
         $this->assertSame('zzz999', $e->tracking_last['gclid']);
     }
 
-    public function test_first_visit_sets_tracking_cookies(): void
+    public function test_tracking_cookies_are_only_set_after_marketing_consent(): void
     {
-        $res = $this->get('/?utm_source=google&gclid=abc123');
+        $none = $this->get('/?utm_source=google&gclid=abc123');
+        $names = array_map(fn ($c) => $c->getName(), $none->headers->getCookies());
+        $this->assertNotContains('gt_first', $names);
+        $this->assertNotContains('gt_last', $names);
+
+        $analyticsOnly = $this->withUnencryptedCookie('gbt_consent', json_encode(['v' => 1, 'a' => 1, 'm' => 0]))->get('/?utm_source=google');
+        $this->assertNotContains('gt_first', array_map(fn ($c) => $c->getName(), $analyticsOnly->headers->getCookies()));
+
+        $res = $this->withUnencryptedCookie('gbt_consent', json_encode(['v' => 1, 'a' => 1, 'm' => 1]))->get('/?utm_source=google&gclid=abc123');
         $names = array_map(fn ($c) => $c->getName(), $res->headers->getCookies());
         $this->assertContains('gt_first', $names);
         $this->assertContains('gt_last', $names);
+    }
+
+    public function test_global_privacy_control_blocks_tracking_cookies(): void
+    {
+        $res = $this->withUnencryptedCookie('gbt_consent', json_encode(['v' => 1, 'a' => 1, 'm' => 1]))
+            ->get('/?utm_source=google', ['Sec-GPC' => '1']);
+        $this->assertNotContains('gt_first', array_map(fn ($c) => $c->getName(), $res->headers->getCookies()));
+    }
+
+    public function test_campaign_params_come_from_the_page_url_when_there_are_no_cookies(): void
+    {
+        $request = \Illuminate\Http\Request::create('/enquiry', 'POST', [], [], [], ['HTTP_REFERER' => 'https://example.test/?utm_source=google&utm_campaign=spring&gclid=zz1']);
+        $e = app(\App\Services\EnquiryService::class)->create($request, $this->payload());
+
+        $this->assertSame('google', $e->tracking_first['utm_source']);
+        $this->assertSame('spring', $e->tracking_last['utm_campaign']);
+        $this->assertSame('zz1', $e->tracking_last['gclid']);
+    }
+
+    public function test_tracking_scripts_are_not_in_the_page_source_and_banner_is_present(): void
+    {
+        \App\Models\Setting::query()->updateOrCreate(['key' => 'gtm_id'], ['value' => 'GTM-TEST123']);
+        $html = $this->get('/')->getContent();
+        $this->assertStringNotContainsString('googletagmanager.com/gtm.js', $html);
+        $this->assertStringNotContainsString('<iframe src="https://www.googletagmanager.com', $html);
+        $this->assertStringContainsString('GTM-TEST123', $html);
+        $this->assertStringContainsString('id="cookie-banner"', $html);
+    }
+
+    public function test_legal_pages_exist_with_the_cookie_policy_and_footer_link(): void
+    {
+        foreach (['/terms-and-conditions' => 'Terms', '/privacy-policy' => 'Privacy', '/cookie-policy' => 'Cookie'] as $url => $word) {
+            $this->get($url)->assertOk()->assertSee($word);
+        }
+        $this->get('/privacy-policy')->assertSee('Data Protection Commission')->assertSee('Global Privacy Control');
+        $this->get('/cookie-policy')->assertSee('gbt_consent');
+        $this->get('/')->assertSee('Cookie settings')->assertSee('/cookie-policy', false);
     }
 }

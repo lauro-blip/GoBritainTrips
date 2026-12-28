@@ -49,8 +49,9 @@ class EnquiryService
             'user_agent' => mb_substr((string) $request->userAgent(), 0, 1000),
             'page_url' => mb_substr((string) ($request->headers->get('referer') ?: $request->fullUrl()), 0, 1000),
 
-            'tracking_first' => $this->cookieJson($request, 'gt_first'),
-            'tracking_last' => $this->cookieJson($request, 'gt_last') ?: $this->cookieJson($request, 'gt_first'),
+            // Cookies exist only after marketing consent; otherwise fall back to the campaign parameters in the URL of the page the form was sent from.
+            'tracking_first' => $this->cookieJson($request, 'gt_first') ?: $this->urlTracking($request),
+            'tracking_last' => $this->cookieJson($request, 'gt_last') ?: $this->cookieJson($request, 'gt_first') ?: $this->urlTracking($request),
 
             'status' => 'new',
             'ghl_status' => SyncEnquiryToGhl::isEnabled() ? 'pending' : 'disabled',
@@ -81,6 +82,20 @@ class EnquiryService
         }
 
         return $out;
+    }
+
+    /** Campaign parameters from the page URL the visitor submitted from (no cookie needed). */
+    private function urlTracking(Request $request): ?array
+    {
+        parse_str((string) parse_url((string) $request->headers->get('referer'), PHP_URL_QUERY), $q);
+        $params = [];
+        foreach (config('gotour.tracking_params') as $k) {
+            if (isset($q[$k]) && is_string($q[$k]) && $q[$k] !== '') {
+                $params[$k] = mb_substr(strip_tags($q[$k]), 0, 255);
+            }
+        }
+
+        return $params ? $params + ['landing_page' => mb_substr((string) $request->headers->get('referer'), 0, 500)] : null;
     }
 
     private function cookieJson(Request $request, string $name): ?array

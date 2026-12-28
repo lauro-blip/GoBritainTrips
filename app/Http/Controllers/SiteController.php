@@ -80,6 +80,11 @@ class SiteController extends Controller
         return $this->simple('terms', 'Terms and Conditions', 'pages.legal');
     }
 
+    public function cookies()
+    {
+        return $this->simple('cookies', 'Cookie Policy', 'pages.legal');
+    }
+
     public function privacy()
     {
         return $this->simple('privacy', 'Privacy Policy', 'pages.legal');

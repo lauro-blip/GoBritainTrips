@@ -322,3 +322,83 @@ if (counters.length && 'IntersectionObserver' in window && !matchMedia('(prefers
     }), { threshold: 0.5 });
     counters.forEach((c) => io.observe(c));
 }
+
+/* Cookie consent. Nothing that tracks loads before the visitor chooses: GTM, Google Ads, Meta Pixel and Clarity are
+ * injected here only for the categories accepted (a = analytics, m = marketing). The choice lives in the gbt_consent
+ * cookie (read server-side by CaptureTracking). Global Privacy Control keeps marketing off. Google Consent Mode v2
+ * is updated to match. Withdrawing a category removes its cookies and reloads the page. */
+{
+    const NAME = 'gbt_consent', VERSION = 1;
+    const cfg = window.gbtTracking || {};
+    const gpc = navigator.globalPrivacyControl === true;
+    const box = document.getElementById('cookie-banner');
+    const loaded = {};
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    const read = () => {
+        try {
+            const m = document.cookie.match(new RegExp('(?:^|; )' + NAME + '=([^;]*)'));
+            const c = m ? JSON.parse(decodeURIComponent(m[1])) : null;
+            return c && c.v === VERSION ? c : null;
+        } catch (e) { return null; }
+    };
+    const write = (a, m) => {
+        const c = { v: VERSION, a: a ? 1 : 0, m: m && !gpc ? 1 : 0, t: Math.floor(Date.now() / 1000) };
+        document.cookie = `${NAME}=${encodeURIComponent(JSON.stringify(c))}; max-age=${182 * 86400}; path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
+        return c;
+    };
+    const inject = (src) => { const s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); };
+    const purge = () => {
+        const host = location.hostname.split('.');
+        const domains = ['', location.hostname, '.' + location.hostname, '.' + host.slice(-2).join('.')];
+        document.cookie.split('; ').map((p) => p.split('=')[0]).filter((n) => /^(_ga|_gid|_gat|_gcl|_fbp|_fbc|_clck|_clsk|CLID|ANONCHK|MR|MUID|SM|_uet|gt_first|gt_last)/.test(n)).forEach((n) => {
+            domains.forEach((d) => { document.cookie = `${n}=; max-age=0; path=/${d ? '; domain=' + d : ''}`; });
+        });
+    };
+    function apply(c) {
+        const a = !!c.a, m = !!c.m && !gpc;
+        gtag('consent', 'update', { analytics_storage: a ? 'granted' : 'denied', ad_storage: m ? 'granted' : 'denied', ad_user_data: m ? 'granted' : 'denied', ad_personalization: m ? 'granted' : 'denied' });
+        if ((a || m) && cfg.gtm && !loaded.gtm) { loaded.gtm = 1; window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); inject('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(cfg.gtm)); }
+        if (m && cfg.ads && !loaded.ads) { loaded.ads = 1; inject('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(cfg.ads)); gtag('js', new Date()); gtag('config', cfg.ads); }
+        if (m && cfg.pixel && !loaded.pixel) {
+            loaded.pixel = 1;
+            !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+            window.fbq('init', cfg.pixel); window.fbq('track', 'PageView');
+        }
+        if (a && cfg.clarity && !loaded.clarity) {
+            loaded.clarity = 1;
+            (function (c, l, a2, r, i, t, y) { c[a2] = c[a2] || function () { (c[a2].q = c[a2].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', cfg.clarity);
+        }
+    }
+    gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    let current = read();
+    if (current) apply(current);
+
+    if (box) {
+        const panel = box.querySelector('[data-cc-panel]'), custom = box.querySelector('[data-cc="custom"]'), save = box.querySelector('[data-cc="save"]');
+        const boxA = box.querySelector('[data-cc-a]'), boxM = box.querySelector('[data-cc-m]');
+        if (gpc) { boxM.disabled = true; boxM.checked = false; box.querySelector('[data-cc-gpc]').hidden = false; }
+        const open = (focus) => {
+            boxA.checked = !!(current && current.a); boxM.checked = !gpc && !!(current && current.m);
+            box.hidden = false;
+            if (focus) { panel.hidden = false; custom.hidden = true; save.hidden = false; box.querySelector('[data-cc-title]').focus(); }
+        };
+        const choose = (a, m) => {
+            const was = current || {};
+            current = write(a, m);
+            const withdrew = (loaded.gtm && !current.a && !current.m) || (loaded.clarity && !current.a) || ((loaded.ads || loaded.pixel) && !current.m) || (was.m && !current.m && /(^|; )(gt_first|gt_last)=/.test(document.cookie));
+            if (withdrew) { purge(); location.reload(); return; }
+            apply(current); box.hidden = true;
+        };
+        if (!current) open(false);
+        box.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-cc]'); if (!b) return;
+            const k = b.dataset.cc;
+            if (k === 'accept') choose(true, true);
+            else if (k === 'reject') choose(false, false);
+            else if (k === 'custom') { panel.hidden = false; custom.hidden = true; save.hidden = false; boxA.focus(); }
+            else if (k === 'save') choose(boxA.checked, boxM.checked);
+        });
+        document.addEventListener('click', (e) => { if (e.target.closest('[data-cookie-settings]')) { e.preventDefault(); open(true); } });
+    }
+}
