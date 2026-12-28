@@ -11,6 +11,8 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\GhlSyncFailed;
 use Throwable;
 
 /** Upserts the enquiry's contact in GoHighLevel. Retries with backoff; never affects the enquiry itself. */
@@ -85,6 +87,21 @@ class SyncEnquiryToGhl implements ShouldQueue
     {
         Log::error('GHL sync failed for enquiry '.$this->enquiryId.': '.$this->scrub($e->getMessage()));
         Enquiry::whereKey($this->enquiryId)->update(['ghl_status' => 'failed', 'ghl_error' => mb_substr($this->scrub($e->getMessage()), 0, 1000)]);
+        $this->alertStaff($this->scrub($e->getMessage()));
+    }
+
+    /** After the last retry: tell the team that this lead is NOT in GHL (it is still saved and visible in the admin). */
+    private function alertStaff(string $error): void
+    {
+        $to = array_filter(array_map('trim', explode(',', (string) setting('notification_emails', ''))));
+        if (! $to) {
+            return;
+        }
+        try {
+            Mail::to($to)->send(new GhlSyncFailed($this->enquiryId, mb_substr($error, 0, 300)));
+        } catch (Throwable $m) {
+            Log::error('GHL failure alert could not be sent: '.$m->getMessage());
+        }
     }
 
     private function scrub(string $msg): string

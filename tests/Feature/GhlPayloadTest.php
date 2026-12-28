@@ -27,7 +27,7 @@ class GhlPayloadTest extends TestCase
         $this->seed(DatabaseSeeder::class);
         Http::fake();
 
-        $first = ['utm_source' => 'google', 'utm_medium' => 'cpc', 'utm_campaign' => 'first-camp', 'utm_term' => 't1', 'utm_content' => 'c1', 'gclid' => 'G1', 'gbraid' => 'GB1', 'wbraid' => 'WB1', 'referrer' => 'https://google.com', 'landing_page' => 'https://s.test/?a=1'];
+        $first = ['utm_source' => 'google', 'utm_medium' => 'cpc', 'utm_campaign' => 'first-camp', 'utm_term' => 't1', 'utm_content' => 'c1', 'gclid' => 'G1', 'gbraid' => 'GB1', 'wbraid' => 'WB1', 'msclkid' => 'MS1', 'fbclid' => 'FB1', 'referrer' => 'https://google.com', 'landing_page' => 'https://s.test/?a=1'];
         $last = ['utm_source' => 'facebook', 'utm_campaign' => 'last-camp', 'gclid' => 'G2'] + $first;
 
         $e = Enquiry::create([

@@ -199,6 +199,7 @@ class EnquiryTest extends TestCase
 
     public function test_tracking_scripts_are_not_in_the_page_source_and_banner_is_present(): void
     {
+        config(['gotour.tracking_envs' => ['testing']]);
         \App\Models\Setting::query()->updateOrCreate(['key' => 'gtm_id'], ['value' => 'GTM-TEST123']);
         $html = $this->get('/')->getContent();
         $this->assertStringNotContainsString('googletagmanager.com/gtm.js', $html);

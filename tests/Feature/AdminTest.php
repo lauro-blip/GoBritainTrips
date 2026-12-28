@@ -175,6 +175,7 @@ class AdminTest extends TestCase
             'google_ads_id' => 'AW-123456789', 'google_ads_conversion_label' => 'AbC-D_efG', 'meta_pixel_id' => '123456789012', 'clarity_id' => 'abc123xyz9',
         ])->assertSessionHasNoErrors();
 
+        config(['gotour.tracking_envs' => ['testing']]);
         $this->get('/')->assertOk()->assertSee('Planning Britain journeys since 2012')->assertSee('Fully Bonded')->assertSee('Rated 4.9 from 120 Google reviews')
             ->assertSee('Meet your planner')->assertSee('Jane Smith')->assertSee('A personal reply within 1 business day')
             ->assertSee('window.gbtTracking', false)->assertSee('AW-123456789', false)->assertSee('123456789012', false)->assertSee('abc123xyz9', false)

@@ -78,3 +78,11 @@ Run through `SEO_CHECKLIST.md`. Submit a test enquiry from a phone and confirm: 
 - The old WordPress site was moved to `public_html_wp_backup_20261222` (its `wp-content/uploads` is symlinked at `/wp-content/uploads` so old image URLs keep working). Backups: `~/backups/gobritaintrips-wp-files-20261222.tgz` and `gobritaintrips-wp-db-20261222.sql.gz`.
 - **Rollback to WordPress**: `cd ~/domains/gobritaintrips.com && rm public_html && mv public_html_wp_backup_20261222 public_html` (takes effect immediately; the Laravel app and its database stay in place).
 - GoHighLevel: token + Location ID were copied from the old `ghl.php` into admin > GoHighLevel; all custom fields the site writes exist (the existing GHL field is named `Special request`, lower-case r).
+
+## Ad tracking settings (added Dec 2026)
+
+* `.env`: `GTM_ID=` (only used when no ID is saved in Admin > Trust & tracking) and `TRACKING_ENVS=production` (tracking tags are emitted only when `APP_ENV` is in this list; set it to include `staging` if you want tags on a staging copy).
+* After deploying: `php artisan migrate --force` (updates the cookie policy to 90 days), then `config:clear`, `config:cache`, `view:clear`.
+* Admin > GoHighLevel > **Create missing fields** once, so `MSCLKID` and `FBCLID` (First and Last) exist in GHL.
+* Admin > Site settings > notification emails: also receives the "did not reach GoHighLevel" alert. Production mail is `log` until SMTP is set up in `.env`.
+* Hostinger cron (only if `QUEUE_CONNECTION=database`; with `sync` no cron is needed): `* * * * * /usr/bin/php /home/u514035692/domains/gobritaintrips.com/laravel_app/artisan queue:work --stop-when-empty --max-time=55 >> /dev/null 2>&1` (check the PHP path in hPanel > Advanced > PHP).

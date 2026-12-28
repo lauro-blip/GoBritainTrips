@@ -118,7 +118,7 @@ HTML;
 <table>
 <thead><tr><th>Name</th><th>Provider</th><th>Purpose</th><th>Lasts</th></tr></thead>
 <tbody>
-<tr><td>gt_first, gt_last</td><td>This site</td><td>Remember which advert or site brought you here, so we can tell which marketing works and attach it to your enquiry</td><td>30 days</td></tr>
+<tr><td>gt_first, gt_last</td><td>This site</td><td>Remember which advert or site brought you here, so we can tell which marketing works and attach it to your enquiry</td><td>90 days</td></tr>
 <tr><td>_gcl_au, _gcl_aw, IDE and similar</td><td>Google Ads</td><td>Measure ad clicks and conversions [CONFIRM: only if Google Ads is switched on]</td><td>Up to 13 months</td></tr>
 <tr><td>_fbp, _fbc</td><td>Meta (Facebook)</td><td>Measure Facebook and Instagram adverts [CONFIRM: only if the Meta Pixel is switched on]</td><td>Up to 3 months</td></tr>
 </tbody></table>

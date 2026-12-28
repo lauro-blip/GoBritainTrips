@@ -18,6 +18,12 @@
     RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
 
     # Redirect Trailing Slashes If Not A Folder...
+    # Old WordPress addresses are left alone here: the app redirects them straight to the new page in ONE 301
+    # (stripping the slash first would add a second hop). The query string is kept by both.
+    RewriteCond %{REQUEST_URI} !^/(contact-us|about-us|terms-conditions)/$
+    RewriteCond %{REQUEST_URI} !^/(package|countries|category|cities|by_traveler-list|travel-styles-collections|signature_locations-lists|signature-collections)/[^/]+/$
+    RewriteCond %{REQUEST_URI} !^/destinations/(england|wales)/$
+    RewriteCond %{REQUEST_URI} !^/(by-traveler/history-buffsby|signature-locations/castles-heritage)/$
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_URI} (.+)/$
     RewriteRule ^ %1 [L,R=301]

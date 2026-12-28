@@ -28,13 +28,18 @@ Route::get('/testimonials', [SiteController::class, 'testimonials'])->name('test
 // Every 301 below keeps the query string, so old ad links keep their UTMs, gclid, fbclid, msclkid...
 $moved = fn (string $to) => redirect($to.(($qs = request()->getQueryString()) ? '?'.$qs : ''), 301);
 
+// Old links that never had a page here (typo / retired pages): send them to the closest useful page.
+Route::get('/by-traveler/history-buffsby', fn () => $moved('/travel-styles/history-buffs'));
+Route::get('/signature-locations/castles-heritage', fn () => $moved('/signature-locations'));
+
 Route::get('/destinations/{slug}', fn (string $slug) => $moved('/'.$slug))->whereIn('slug', ['england', 'wales'])->name('destinations.show');
 Route::get('/{section}/{slug?}', [ContentPageController::class, 'show'])
     ->where('section', 'england|wales|vacations-experiences|signature-locations|by-traveler|travel-styles|meet-our-team')
     ->where('slug', '[a-z0-9-]+')->name('content.show');
 
 // Old WordPress URLs keep working (301).
-Route::get('/package/{slug}', fn (string $slug) => $moved('/packages/'.$slug));
+// A retired package (for example the old Portugal trips) goes to the package list, not to a 404.
+Route::get('/package/{slug}', fn (string $slug) => $moved(\App\Models\Package::published()->where('slug', $slug)->exists() ? '/packages/'.$slug : '/packages'));
 Route::get('/about-us', fn () => $moved('/about'));
 Route::get('/contact-us', fn () => $moved('/contact'));
 Route::get('/terms-conditions', fn () => $moved('/terms-and-conditions'));

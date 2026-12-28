@@ -25,6 +25,8 @@ class GhlFields
         'gclid' => 'GCLID',
         'gbraid' => 'GBRAID',
         'wbraid' => 'WBRAID',
+        'msclkid' => 'MSCLKID',
+        'fbclid' => 'FBCLID',
         'referrer' => 'Referrer',
         'landing_page' => 'Landing Page URL',
     ];

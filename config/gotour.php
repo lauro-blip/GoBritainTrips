@@ -18,13 +18,17 @@ return [
     'consent_text' => 'I agree to the {terms} and {privacy} provided by [Company Name]. By providing my phone number, I consent to receive SMS messages from [Company Name] regarding my enquiry, booking updates, itinerary updates, reminders, and customer support. Message and data rates may apply. Reply STOP to unsubscribe or HELP for assistance. Consent is not a condition of purchase.',
 
     // Bump when the consent wording or legal pages change materially.
-    'terms_version' => '2026-12-28.1',
+    'terms_version' => '2026-12-29.1',
 
     // Tracking params captured on first touch and kept for this many days.
-    'tracking_days' => 30,
+    // Tracking tags (GTM, Ads, Pixel, Clarity) are emitted only when APP_ENV is in this list (comma separated in .env).
+    'tracking_envs' => array_filter(array_map('trim', explode(',', (string) env('TRACKING_ENVS', 'production')))),
+    // Fallback Tag Manager ID when none is saved in Admin > Trust & tracking.
+    'gtm_id' => env('GTM_ID'),
+    'tracking_days' => 90,
     'tracking_params' => [
         'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
-        'gclid', 'gbraid', 'wbraid',
+        'gclid', 'gbraid', 'wbraid', 'msclkid', 'fbclid',
     ],
 
     // Enquiries per IP per minute.
