@@ -34,8 +34,16 @@ class ContentPageController extends Controller
         }
         $crumbs[] = ['name' => $cp->name, 'url' => $cp->url()];
 
+        // City titles copied from the live site are just "London | Brand": say what the page is about.
+        // A title an admin has written (anything other than that default) is left alone.
+        $brand = setting('brand_name');
+        $title = $cp->seo_title ?: $cp->name.' | '.$brand;
+        if ($cp->section === 'city' && $title === $cp->name.' | '.$brand) {
+            $title = $cp->name.' Tours & Itineraries | '.$brand;
+        }
+
         $seo = Seo::make(
-            $cp->seo_title ?: $cp->name.' | '.setting('brand_name'),
+            $title,
             $cp->meta_description ?: \Illuminate\Support\Str::limit((string) $cp->text, 155),
             ['image' => $cp->hero_image, 'preload' => $cp->hero_image, 'noindex' => $cp->noindex, 'breadcrumbs' => $crumbs]
         );

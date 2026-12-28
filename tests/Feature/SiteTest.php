@@ -16,6 +16,24 @@ class SiteTest extends TestCase
         $this->seed(DatabaseSeeder::class);
     }
 
+    public function test_unconfirmed_faq_answers_stay_out_of_structured_data_and_city_titles_say_tours(): void
+    {
+        $html = $this->get('/')->getContent();
+        preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $m);
+        $this->assertStringNotContainsString('[CONFIRM', implode('', $m[1]));
+
+        $this->get('/england/london')->assertSee('<title>London Tours &amp; Itineraries | ', false);
+    }
+
+    public function test_form_uses_a_date_picker_and_dropdowns_for_group_size_and_nights(): void
+    {
+        $html = $this->get('/contact')->getContent();
+        $this->assertMatchesRegularExpression('#<input id="contact_page-travel_date"[^>]*type="date"[^>]*min="\d{4}-\d{2}-\d{2}"#', $html);
+        $this->assertMatchesRegularExpression('#<select id="contact_page-group_size".*?<option value="26\+"#s', $html);
+        $this->assertMatchesRegularExpression('#<select id="contact_page-nights".*?<option value="7"#s', $html);
+        $this->assertStringNotContainsString('placeholder="e.g. 7"', $html);
+    }
+
     public function test_admin_requires_login(): void
     {
         $this->get('/admin')->assertRedirect('/admin/login');

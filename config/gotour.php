@@ -59,6 +59,10 @@ return [
     ],
     'default_country' => 'US',
 
+    // Dropdown choices for the optional "group size" and "nights" fields (value = label shown and sent on).
+    'group_size_options' => ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11-15', '16-25', '26+'],
+    'nights_options' => ['3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15-21', '22+'],
+
     'second_quote_options' => [
         'yes' => 'Yes, please send me a second quote from a partner',
         'no' => 'No, thank you',

@@ -34,7 +34,7 @@ class SiteController extends Controller
                 'image' => $page->og_image ?: null,
                 'noindex' => (bool) $page->noindex,
                 'preload' => 'img/gbt-hero.webp',
-                'schemas' => [$this->faqSchema($faqs)],
+                'schemas' => array_filter([$this->faqSchema($faqs)]),
             ]
         );
 
@@ -97,7 +97,7 @@ class SiteController extends Controller
         return view('pages.faqs', [
             'faqs' => $faqs,
             'seo' => Seo::make('FAQs | '.setting('brand_name'), 'Answers to common questions about planning your Britain trip: tailor-made itineraries, travel styles, bookings and practical details.', [
-                'schemas' => [$this->faqSchema($faqs)],
+                'schemas' => array_filter([$this->faqSchema($faqs)]),
                 'breadcrumbs' => [['name' => 'Home', 'url' => url('/')], ['name' => 'FAQs', 'url' => route('faqs')]],
             ]),
         ]);
@@ -152,9 +152,15 @@ class SiteController extends Controller
 
     private function faqSchema($faqs): array
     {
+        $faqs = $faqs->reject(fn ($f) => str_contains((string) $f->answer, '[CONFIRM'));
+        if ($faqs->isEmpty()) {
+            return [];
+        }
+
         return [
             '@context' => 'https://schema.org',
             '@type' => 'FAQPage',
+            // Unconfirmed placeholder answers must never reach Google.
             'mainEntity' => $faqs->map(fn ($f) => [
                 '@type' => 'Question', 'name' => $f->question,
                 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f->answer],

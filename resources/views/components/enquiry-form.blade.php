@@ -89,7 +89,7 @@
             <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-sm font-semibold text-brand"><span>Add more details <span class="font-normal text-ink">(optional)</span></span><x-icon name="chevron-down" class="h-4 w-4 transition group-open:rotate-180" /></summary>
             <div class="space-y-4 px-3 pb-4 pt-2">
                 <div class="grid gap-4 sm:grid-cols-2">
-                    <x-field name="travel_date" label="Preferred travel date (approx.)" :form="$form" placeholder="e.g. June 2027" :old="$submitted" />
+                    <x-field name="travel_date" type="date" :min="now()->toDateString()" label="Preferred travel date (approx.)" :form="$form" :old="$submitted" />
                     <x-field name="second_quote" type="select" label="Would you like a second quote from a partner?" :form="$form"
                              :options="['' => 'Select…'] + config('gotour.second_quote_options')" :old="$submitted" />
                 </div>
@@ -98,8 +98,10 @@
                     <div class="grid gap-4 sm:grid-cols-3">
                         <x-field name="time_of_year" type="select" label="Time of year" :form="$form" :old="$submitted"
                                  :options="['' => 'Select', 'Spring' => 'Spring', 'Summer' => 'Summer', 'Autumn' => 'Autumn', 'Winter' => 'Winter']" />
-                        <x-field name="group_size" label="Group size" :form="$form" placeholder="e.g. 2" :old="$submitted" />
-                        <x-field name="nights" label="Nights" :form="$form" placeholder="e.g. 7" :old="$submitted" />
+                        <x-field name="group_size" type="select" label="Group size" :form="$form" :old="$submitted"
+                                 :options="['' => 'Select'] + array_combine(config('gotour.group_size_options'), config('gotour.group_size_options'))" />
+                        <x-field name="nights" type="select" label="Nights" :form="$form" :old="$submitted"
+                                 :options="['' => 'Select'] + array_combine(config('gotour.nights_options'), config('gotour.nights_options'))" />
                     </div>
                 @endif
 
@@ -109,8 +111,8 @@
         </details>
         @else
         @if($compact)<p class="form-group-title !mt-5">Your trip</p>@endif
-        <div class="grid gap-4 {{ $compact ? 'grid-cols-1 sm:grid-cols-2 !gap-3' : 'sm:grid-cols-2' }}">
-            <x-field name="travel_date" icon="calendar" :label="$compact ? 'Travel date (approx.)' : 'Preferred travel date (approx.)'" :form="$form" placeholder="e.g. June 2027" :old="$submitted" :compact="$compact" />
+        <div class="grid items-end gap-4 {{ $compact ? 'grid-cols-1 sm:grid-cols-2 !gap-3' : 'sm:grid-cols-2' }}">
+            <x-field name="travel_date" type="date" :min="now()->toDateString()" :label="$compact ? 'Travel date (approx.)' : 'Preferred travel date (approx.)'" :form="$form" :old="$submitted" :compact="$compact" />
             <x-field name="second_quote" icon="users" type="select" label="Would you like a second quote from a partner?" :form="$form" :compact="$compact"
                      :options="['' => $compact ? 'Second partner quote?' : 'Select…'] + config('gotour.second_quote_options')" :old="$submitted" />
         </div>
@@ -119,8 +121,10 @@
             <div class="grid gap-4 {{ $compact ? 'grid-cols-2 sm:grid-cols-3 !gap-3' : 'sm:grid-cols-3' }}">
                 <x-field name="time_of_year" type="select" label="Time of year" :form="$form" :old="$submitted" :compact="$compact" class="{{ $compact ? 'col-span-2 sm:col-span-1' : '' }}"
                          :options="['' => $compact ? 'Time of year' : 'Select', 'Spring' => 'Spring', 'Summer' => 'Summer', 'Autumn' => 'Autumn', 'Winter' => 'Winter']" />
-                <x-field name="group_size" label="Group size" :form="$form" placeholder="e.g. 2" :old="$submitted" :compact="$compact" />
-                <x-field name="nights" label="Nights" :form="$form" placeholder="e.g. 7" :old="$submitted" :compact="$compact" />
+                <x-field name="group_size" type="select" label="Group size" :form="$form" :old="$submitted" :compact="$compact"
+                         :options="['' => $compact ? 'Group size' : 'Select'] + array_combine(config('gotour.group_size_options'), config('gotour.group_size_options'))" />
+                <x-field name="nights" type="select" label="Nights" :form="$form" :old="$submitted" :compact="$compact"
+                         :options="['' => $compact ? 'Nights' : 'Select'] + array_combine(config('gotour.nights_options'), config('gotour.nights_options'))" />
             </div>
         @endif
 
