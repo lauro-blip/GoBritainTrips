@@ -1,6 +1,6 @@
 # Admin guide (plain English)
 
-Log in at **/admin** (for example https://gobritaintrips.com/admin) with the email and password created when the site was set up. Five wrong attempts in a minute locks the login for a minute. Change your password under **Admin users**.
+Log in at **/admin** (for example https://gobritaintrips.com/admin) with your **email or username** and password. Five wrong attempts in a minute locks that login for a minute. Change your password under **Users & roles**.
 
 The menu on the left has everything. Changes go live immediately.
 
@@ -57,8 +57,17 @@ Upload images and copy their web address.
 - Logo, favicon and the default sharing image.
 - GoHighLevel shows ON or OFF. The token itself is never entered here (see GHL_INTEGRATION.md).
 
-## Admin users
-Add people (password at least 10 characters). You cannot delete yourself or the last admin.
+## Users & roles
+Add people with an email, an optional username (to sign in with instead of the email), a role and a password (at least 10 characters).
+
+| Role | Can do |
+|---|---|
+| Admin | Everything, including settings, integrations, design and users |
+| Editor | Website content only: pages, home blocks, inner pages, menus, media, tours, quiz, blog, testimonials, FAQs |
+| Sales | Dashboard and enquiries: change status, add notes, retry GHL/Sheet sync, export CSV (no delete) |
+| Viewer | Dashboard and enquiries, read-only |
+
+You cannot delete yourself, and the last Admin can be neither deleted nor demoted. On a server without a browser session, create or reset an account with `php artisan admin:create someone@example.com --name="Name" --username="user" --role=admin` (it asks for the password).
 
 ## Things that are not in the admin
 The GoHighLevel token, database details and mail settings live in the server's `.env` file and are changed by a developer.

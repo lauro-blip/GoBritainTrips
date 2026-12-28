@@ -26,17 +26,80 @@ class AdminTest extends TestCase
     public function test_seeded_admin_can_log_in_and_password_is_hashed(): void
     {
         $this->assertNotSame('test-password-123', $this->admin->password);
-        $this->post('/admin/login', ['email' => 'admin@test.local', 'password' => 'test-password-123'])->assertRedirect('/admin');
+        $this->post('/admin/login', ['login' => 'admin@test.local', 'password' => 'test-password-123'])->assertRedirect('/admin');
         $this->post('/admin/logout')->assertRedirect('/admin/login');
-        $this->post('/admin/login', ['email' => 'admin@test.local', 'password' => 'wrong'])->assertSessionHasErrors('email');
+        $this->post('/admin/login', ['login' => 'admin@test.local', 'password' => 'wrong'])->assertSessionHasErrors('login');
     }
 
     public function test_login_is_throttled(): void
     {
         for ($i = 0; $i < 5; $i++) {
-            $this->post('/admin/login', ['email' => 'admin@test.local', 'password' => 'bad']);
+            $this->post('/admin/login', ['login' => 'admin@test.local', 'password' => 'bad']);
         }
-        $this->post('/admin/login', ['email' => 'admin@test.local', 'password' => 'bad'])->assertStatus(429);
+        $this->post('/admin/login', ['login' => 'admin@test.local', 'password' => 'bad'])->assertStatus(429)->assertSee('Too many sign-in attempts');
+    }
+
+    public function test_login_works_with_email_or_username_in_any_letter_case(): void
+    {
+        AdminUser::create(['name' => 'Lauro', 'email' => 'lauro@test.local', 'username' => 'DG Lauro', 'password' => 'a-long-password-1', 'role' => 'editor']);
+
+        $this->post('/admin/login', ['login' => 'dg lauro', 'password' => 'a-long-password-1'])->assertRedirect('/admin/pages');
+        $this->post('/admin/logout');
+        $this->post('/admin/login', ['login' => 'LAURO@test.local', 'password' => 'a-long-password-1'])->assertRedirect('/admin/pages');
+        $this->post('/admin/logout');
+        $this->post('/admin/login', ['login' => 'DG Lauro', 'password' => 'nope'])->assertSessionHasErrors('login');
+        $this->post('/admin/login', ['login' => 'nobody', 'password' => 'a-long-password-1'])->assertSessionHasErrors('login');
+        $this->assertNotNull(AdminUser::where('email', 'lauro@test.local')->first()->last_login_at);
+    }
+
+    public function test_roles_limit_what_each_user_can_open(): void
+    {
+        $mk = fn (string $role) => AdminUser::create(['name' => $role, 'email' => "$role@test.local", 'password' => 'a-long-password-1', 'role' => $role]);
+        $enquiry = Enquiry::create(['form_name' => 'hero_quiz', 'first_name' => 'Ann', 'last_name' => 'B', 'email' => 'a@b.com', 'phone_country_code' => '+1', 'phone_national' => '5551234567', 'phone_e164' => '+15551234567',
+            'consent_given' => true, 'consent_text' => 'x', 'terms_version' => 'v1', 'consented_at' => now()]);
+
+        // Editor: content yes; enquiries, settings, design, users no (sent back to their home with a message)
+        $this->actingAs($mk('editor'), 'admin');
+        $this->get('/admin/packages')->assertOk();
+        $this->get('/admin/media')->assertOk();
+        foreach (['/admin', '/admin/enquiries', '/admin/settings', '/admin/ghl', '/admin/trust', '/admin/design', '/admin/users'] as $url) {
+            $this->get($url)->assertRedirect('/admin/pages')->assertSessionHas('error');
+        }
+        $this->get('/admin/pages')->assertOk()->assertDontSee('Enquiries')->assertDontSee('GoHighLevel')->assertSee('Packages');
+
+        // Sales: dashboard + enquiries (can change them), no content or settings
+        $this->actingAs($mk('sales'), 'admin');
+        $this->get('/admin')->assertOk();
+        $this->get('/admin/enquiries/'.$enquiry->id)->assertOk()->assertSee('Retry sync')->assertDontSee('Delete enquiry');
+        $this->post('/admin/enquiries/'.$enquiry->id.'/status', ['status' => 'contacted'])->assertRedirect();
+        $this->assertSame('contacted', $enquiry->fresh()->status);
+        $this->get('/admin/packages')->assertRedirect('/admin')->assertSessionHas('error');
+        $this->delete('/admin/enquiries/'.$enquiry->id)->assertRedirect('/admin');
+        $this->assertDatabaseHas('enquiries', ['id' => $enquiry->id]);
+
+        // Viewer: read only
+        $this->actingAs($mk('viewer'), 'admin');
+        $this->get('/admin/enquiries')->assertOk()->assertDontSee('Export CSV');
+        $this->get('/admin/enquiries/'.$enquiry->id)->assertOk()->assertDontSee('Retry sync');
+        $this->post('/admin/enquiries/'.$enquiry->id.'/status', ['status' => 'won'])->assertRedirect('/admin');
+        $this->assertSame('contacted', $enquiry->fresh()->status);
+        $this->get('/admin/enquiries/export')->assertRedirect('/admin');
+    }
+
+    public function test_user_management_validates_username_role_and_protects_the_last_admin(): void
+    {
+        $this->actingAs($this->admin, 'admin');
+        $base = ['name' => 'N', 'email' => 'n@test.local', 'password' => 'a-long-password-1', 'role' => 'editor'];
+
+        $this->post('/admin/users', $base + ['username' => 'DG Lauro'])->assertRedirect('/admin/users');
+        $this->assertDatabaseHas('admin_users', ['email' => 'n@test.local', 'username' => 'DG Lauro', 'role' => 'editor']);
+        $this->post('/admin/users', ['email' => 'm@test.local', 'username' => 'dg lauro'] + $base)->assertSessionHasErrors('username');   // taken, case-insensitive
+        $this->post('/admin/users', ['email' => 'm@test.local', 'username' => '<b>x'] + $base)->assertSessionHasErrors('username');
+        $this->post('/admin/users', ['email' => 'm@test.local', 'role' => 'superuser'] + $base)->assertSessionHasErrors('role');
+
+        // The only Admin cannot be demoted or deleted
+        $this->put('/admin/users/'.$this->admin->id, ['name' => 'A', 'email' => $this->admin->email, 'role' => 'editor'])->assertSessionHasErrors('role');
+        $this->assertSame('admin', $this->admin->fresh()->role);
     }
 
     public function test_every_admin_screen_loads_for_a_logged_in_admin(): void

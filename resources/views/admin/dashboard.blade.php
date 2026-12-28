@@ -22,7 +22,7 @@
                 <a href="{{ route('admin.dashboard', ['range' => $r]) }}" class="px-4 py-2 {{ $range === $r ? 'bg-brand text-white' : 'text-brand hover:bg-surface-alt' }}" @if($range === $r) aria-current="true" @endif>{{ $r }} days</a>
             @endforeach
         </div>
-        <a class="btn btn-outline" href="{{ route('admin.enquiries.export') }}">Export enquiries (CSV)</a>
+        @if(auth('admin')->user()->hasAbility('enquiries.manage'))<a class="btn btn-outline" href="{{ route('admin.enquiries.export') }}">Export enquiries (CSV)</a>@endif
     </div>
 </div>
 

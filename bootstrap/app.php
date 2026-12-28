@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\AdminAbility;
 use App\Http\Middleware\CaptureTracking;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
@@ -17,7 +18,8 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Guests hitting /admin go to the admin login; admins hitting login go to the dashboard.
         $middleware->redirectGuestsTo(fn () => route('admin.login'));
-        $middleware->redirectUsersTo(fn () => route('admin.dashboard'));
+        $middleware->redirectUsersTo(fn () => route(\App\Support\AdminRoles::homeRoute(auth('admin')->user())));
+        $middleware->alias(['ability' => AdminAbility::class]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

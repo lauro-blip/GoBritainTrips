@@ -3,8 +3,12 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\AdminUser;
+use App\Support\AdminRoles;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
 
 class AuthController extends Controller
 {
@@ -13,18 +17,38 @@ class AuthController extends Controller
         return view('admin.login');
     }
 
-    /** Throttled by the "admin-login" rate limiter (5 attempts/minute per email + IP). */
+    /** Sign in with email OR username. 5 failed attempts per minute per login + IP (limiter "admin-login"). */
     public function login(Request $request)
     {
-        $credentials = $request->validate(['email' => ['required', 'email'], 'password' => ['required']]);
+        $data = $request->validate(['login' => ['required', 'string', 'max:255'], 'password' => ['required', 'string']], [
+            'login.required' => 'Enter your email or username.',
+            'password.required' => 'Enter your password.',
+        ]);
 
-        if (! Auth::guard('admin')->attempt($credentials, $request->boolean('remember'))) {
-            return back()->withErrors(['email' => 'These details do not match our records.'])->onlyInput('email');
+        $key = 'admin-login:'.mb_strtolower(trim($data['login'])).'|'.$request->ip();
+        if (RateLimiter::tooManyAttempts($key, 5)) {
+            $wait = RateLimiter::availableIn($key);
+
+            // Rendered (not redirected) so the 429 status reaches the browser and the form keeps what was typed.
+            return response()->view('admin.login', [
+                'throttled' => 'Too many sign-in attempts. Try again in '.($wait > 60 ? ceil($wait / 60).' minutes' : $wait.' seconds').'.',
+                'login' => $data['login'],
+            ], 429);
         }
 
-        $request->session()->regenerate();
+        $user = AdminUser::findByLogin($data['login']);
+        if (! $user || ! Hash::check($data['password'], $user->password)) {
+            RateLimiter::hit($key, 60);
 
-        return redirect()->intended(route('admin.dashboard'));
+            return back()->withErrors(['login' => 'These details do not match our records.'])->onlyInput('login');
+        }
+
+        RateLimiter::clear($key);
+        Auth::guard('admin')->login($user, $request->boolean('remember'));
+        $request->session()->regenerate();
+        $user->forceFill(['last_login_at' => now()])->saveQuietly();
+
+        return redirect()->intended(route(AdminRoles::homeRoute($user)));
     }
 
     public function logout(Request $request)

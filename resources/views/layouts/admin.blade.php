@@ -17,9 +17,19 @@
         'website' => ['Website', [['admin.pages.index', 'Pages'], ['admin.home-items.index', 'Home blocks'], ['admin.content-pages.index', 'Inner pages'], ['admin.menus.edit', 'Menus'], ['admin.design.edit', 'Design'], ['admin.media.index', 'Media']]],
         'tours' => ['Tours', [['admin.packages.index', 'Packages'], ['admin.tour-types.index', 'Tour types'], ['admin.destinations.index', 'Destinations'], ['admin.quiz.index', 'Quiz']]],
         'stories' => ['Stories', [['admin.blog.index', 'Blog'], ['admin.testimonials.index', 'Testimonials'], ['admin.faqs.index', 'FAQs']]],
-        'settings' => ['Settings', [['admin.settings.edit', 'Site settings'], ['admin.trust.edit', 'Trust & tracking'], ['admin.ghl.edit', 'GoHighLevel'], ['admin.sheets.edit', 'Google Sheet'], ['admin.users.index', 'Admin users']]],
+        'settings' => ['Settings', [['admin.settings.edit', 'Site settings'], ['admin.trust.edit', 'Trust & tracking'], ['admin.ghl.edit', 'GoHighLevel'], ['admin.sheets.edit', 'Google Sheet'], ['admin.users.index', 'Users & roles']]],
     ];
     $me = auth('admin')->user();
+    // Roles: show only the screens this user may open (see App\Support\AdminRoles).
+    $linkAbility = fn (string $r) => match (true) {
+        $r === 'admin.dashboard' => 'dashboard',
+        $r === 'admin.enquiries.index' => 'enquiries.view',
+        $r === 'admin.design.edit' => 'design',
+        in_array($r, ['admin.settings.edit', 'admin.trust.edit', 'admin.ghl.edit', 'admin.sheets.edit'], true) => 'settings',
+        $r === 'admin.users.index' => 'users',
+        default => 'content',
+    };
+    $groups = collect($groups)->map(fn ($g) => [$g[0], array_values(array_filter($g[1], fn ($l) => $me?->hasAbility($linkAbility($l[0]))))])->filter(fn ($g) => $g[1])->all();
     $isOn = fn (string $r) => request()->routeIs($r === 'admin.dashboard' ? $r : Str::beforeLast($r, '.').'*');
     // Thin-line sidebar icons (24px grid, 1.25 stroke), one per screen.
     $navIco = [
@@ -51,7 +61,7 @@
 <div class="min-h-screen lg:flex" x-data="{ nav: false }">
     <aside class="sticky top-0 z-40 bg-brand-dark text-white lg:static lg:min-h-screen lg:w-60 lg:shrink-0">
         <div class="flex items-center justify-between px-4 py-2.5 lg:block lg:py-3">
-            <a href="{{ route('admin.dashboard') }}" class="font-serif text-2xl">Admin</a>
+            <a href="{{ route(\App\Support\AdminRoles::homeRoute($me)) }}" class="font-serif text-2xl">Admin</a>
             <button type="button" class="grid size-11 place-items-center rounded-lg hover:bg-white/10 lg:hidden" @click="nav = !nav" :aria-expanded="nav" aria-controls="admin-nav" aria-label="Menu"><x-icon name="menu" /></button>
         </div>
         <nav id="admin-nav" class="hidden px-2 pb-4 max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:max-h-[calc(100vh-4rem)] max-lg:overflow-y-auto max-lg:bg-brand-dark max-lg:shadow-2xl lg:block" :class="{ '!block': nav }" aria-label="Admin">
@@ -75,7 +85,7 @@
             @endforeach
             <div class="mt-3 border-t border-white/10 pt-2"></div>
             <a href="{{ route('home') }}" target="_blank" rel="noopener" class="group flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-white/85 hover:bg-white/10 lg:py-2"><span class="text-white/60 group-hover:text-white">{!! $ico('site') !!}</span>View site</a>
-            @if($me)<p class="mt-3 border-t border-white/10 px-3 pt-3 text-xs text-white/70">{{ $me->name }}<span class="block truncate text-white/50">{{ $me->email }}</span></p>@endif
+            @if($me)<p class="mt-3 border-t border-white/10 px-3 pt-3 text-xs text-white/70">{{ $me->name }} <span class="ml-1 rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">{{ $me->roleLabel() }}</span><span class="block truncate text-white/50">{{ $me->email }}</span></p>@endif
             <form method="POST" action="{{ route('admin.logout') }}">@csrf<button class="group mt-1 flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm text-white/85 hover:bg-white/10 lg:py-2"><span class="text-white/60 group-hover:text-white">{!! $ico('logout') !!}</span>Log out</button></form>
         </nav>
     </aside>

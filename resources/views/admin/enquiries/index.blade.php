@@ -4,7 +4,7 @@
 @section('content')
 <div class="flex flex-wrap items-center justify-between gap-3">
     <h1 class="!text-3xl">Enquiries</h1>
-    <a class="btn btn-outline" href="{{ route('admin.enquiries.export', request()->query()) }}">Export CSV</a>
+    @if(auth('admin')->user()->hasAbility('enquiries.manage'))<a class="btn btn-outline" href="{{ route('admin.enquiries.export', request()->query()) }}">Export CSV</a>@endif
 </div>
 
 <form method="GET" class="card mt-6 grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-6" aria-label="Filter enquiries">

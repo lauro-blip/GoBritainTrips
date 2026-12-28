@@ -21,8 +21,8 @@ class AppServiceProvider extends ServiceProvider
         // Enquiries: limit per IP (config/gotour.php).
         RateLimiter::for('enquiries', fn (Request $r) => Limit::perMinute(config('gotour.rate_limit_per_minute'))->by($r->ip()));
 
-        // Admin login: 5 attempts per minute per email+IP.
-        RateLimiter::for('admin-login', fn (Request $r) => Limit::perMinute(5)->by(strtolower((string) $r->input('email')).'|'.$r->ip()));
+        // Admin login: 5 failed attempts per minute per email-or-username + IP (used by AuthController).
+        RateLimiter::for('admin-login', fn (Request $r) => Limit::perMinute(5)->by(mb_strtolower(trim((string) $r->input('login'))).'|'.$r->ip()));
 
         // Production never auto-uses a development app URL for generated links.
         View::composer(['layouts.app', 'partials.*', 'components.*'], function ($view) {
