@@ -13,7 +13,7 @@
         <div class="relative m-auto w-full max-w-2xl overflow-hidden bg-white shadow-card" x-trap.noscroll="open"
              x-transition:enter="transition duration-200 ease-out" x-transition:enter-start="translate-y-3 opacity-0" x-transition:enter-end="translate-y-0 opacity-100">
             {{-- Navy header band --}}
-            <div class="on-dark relative border-b-4 border-accent bg-brand px-6 pb-5 pt-6 text-center text-white sm:px-8">
+            <div class="on-dark relative border-b-4 border-accent bg-brand px-6 pb-5 pt-6 text-center text-white max-[360px]:pt-12 sm:px-8">
                 <button type="button" class="absolute right-2 top-2 inline-flex h-11 w-11 items-center justify-center text-white/80 transition hover:bg-white/10 hover:text-white" @click="open = false" aria-label="Close">
                     <x-icon name="close" />
                 </button>
