@@ -56,7 +56,7 @@ class CountVisit
 
     private function countable(Request $request, Response $response): bool
     {
-        if (! $request->isMethod('GET') || $response->getStatusCode() !== 200 || $request->ajax() || $request->expectsJson() || $request->is('admin*', 'build/*', 'up')) {
+        if (! $request->isMethod('GET') || $request->headers->has('X-Gbt-Capture') || $response->getStatusCode() !== 200 || $request->ajax() || $request->expectsJson() || $request->is('admin*', 'build/*', 'up')) {
             return false;
         }
         if (! str_contains((string) $response->headers->get('Content-Type'), 'text/html')) {

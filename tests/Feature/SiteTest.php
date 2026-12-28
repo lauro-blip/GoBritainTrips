@@ -34,6 +34,33 @@ class SiteTest extends TestCase
         $this->assertStringNotContainsString('placeholder="e.g. 7"', $html);
     }
 
+    public function test_old_urls_redirect_and_keep_utm_and_click_id_parameters(): void
+    {
+        $q = 'utm_source=google&utm_medium=cpc&utm_campaign=Brand&gclid=ABC123&fbclid=FB1';
+        $cases = ['/about-us' => '/about', '/contact-us' => '/contact', '/terms-conditions' => '/terms-and-conditions',
+            '/destinations/england' => '/england', '/countries/wales' => '/wales', '/category/blog' => '/blog',
+            '/cities/city_london' => '/england/london', '/by_traveler-list/couples' => '/by-traveler/couples'];
+        foreach ($cases as $from => $to) {
+            $r = $this->get($from.'?'.$q)->assertStatus(301);
+            $loc = $r->headers->get('Location');
+            $this->assertStringContainsString($to.'?', $loc, $from);
+            parse_str((string) parse_url($loc, PHP_URL_QUERY), $got);
+            parse_str($q, $want);
+            $this->assertEquals($want, $got, $from);
+        }
+        $this->get('/about-us')->assertRedirect('/about');   // no query: no stray "?"
+    }
+
+    public function test_late_capture_request_writes_attribution_cookies_and_is_not_counted_as_a_visit(): void
+    {
+        $consent = json_encode(['v' => 1, 'a' => 0, 'm' => 1, 't' => 1]);
+        $r = $this->withUnencryptedCookie('gbt_consent', $consent)
+            ->withHeaders(['X-Gbt-Capture' => '1', 'X-Gbt-Referrer' => 'https://www.google.com/'])
+            ->get('/?utm_source=google&utm_medium=cpc&gclid=ZZ');
+        $r->assertOk()->assertCookie('gt_last')->assertCookie('gt_first');
+        $this->assertSame(0, \DB::table('page_views_daily')->count());
+    }
+
     public function test_admin_requires_login(): void
     {
         $this->get('/admin')->assertRedirect('/admin/login');

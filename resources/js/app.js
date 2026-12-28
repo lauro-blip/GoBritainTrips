@@ -389,6 +389,9 @@ if (counters.length && 'IntersectionObserver' in window && !matchMedia('(prefers
             const withdrew = (loaded.gtm && !current.a && !current.m) || (loaded.clarity && !current.a) || ((loaded.ads || loaded.pixel) && !current.m) || (was.m && !current.m && /(^|; )(gt_first|gt_last)=/.test(document.cookie));
             if (withdrew) { purge(); location.reload(); return; }
             apply(current); box.hidden = true;
+            // The landing request happened before this choice, so nothing was stored. Ask the server for this same URL
+            // once, now that marketing is allowed, so it writes gt_first / gt_last with the UTMs / click IDs still in the URL.
+            if (current.m && !was.m) fetch(location.href, { credentials: 'same-origin', keepalive: true, headers: { 'X-Gbt-Capture': '1', 'X-Gbt-Referrer': document.referrer || '' } }).catch(() => {});
         };
         if (!current) open(false);
         box.addEventListener('click', (e) => {

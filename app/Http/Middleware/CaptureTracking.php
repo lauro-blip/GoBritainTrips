@@ -74,7 +74,8 @@ class CaptureTracking
     /** External referrers only (ignore our own host). */
     private function referrer(Request $request): ?string
     {
-        $ref = $request->headers->get('referer');
+        // The late capture request (sent when the visitor accepts the banner) carries the page's real referrer.
+        $ref = $request->headers->get('X-Gbt-Referrer') ?: $request->headers->get('referer');
         if (! $ref || parse_url($ref, PHP_URL_HOST) === $request->getHost()) {
             return null;
         }

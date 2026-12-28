@@ -25,16 +25,19 @@ Route::get('/faqs', [SiteController::class, 'faqs'])->name('faqs');
 Route::get('/testimonials', [SiteController::class, 'testimonials'])->name('testimonials');
 
 // Inner pages copied from the live site (countries, cities, signature locations, travellers, travel styles + hubs).
-Route::get('/destinations/{slug}', fn (string $slug) => redirect('/'.$slug, 301))->whereIn('slug', ['england', 'wales'])->name('destinations.show');
+// Every 301 below keeps the query string, so old ad links keep their UTMs, gclid, fbclid, msclkid...
+$moved = fn (string $to) => redirect($to.(($qs = request()->getQueryString()) ? '?'.$qs : ''), 301);
+
+Route::get('/destinations/{slug}', fn (string $slug) => $moved('/'.$slug))->whereIn('slug', ['england', 'wales'])->name('destinations.show');
 Route::get('/{section}/{slug?}', [ContentPageController::class, 'show'])
     ->where('section', 'england|wales|vacations-experiences|signature-locations|by-traveler|travel-styles|meet-our-team')
     ->where('slug', '[a-z0-9-]+')->name('content.show');
 
 // Old WordPress URLs keep working (301).
-Route::redirect('/package/{slug}', '/packages/{slug}', 301);
-Route::redirect('/about-us', '/about', 301);
-Route::redirect('/contact-us', '/contact', 301);
-Route::redirect('/terms-conditions', '/terms-and-conditions', 301);
+Route::get('/package/{slug}', fn (string $slug) => $moved('/packages/'.$slug));
+Route::get('/about-us', fn () => $moved('/about'));
+Route::get('/contact-us', fn () => $moved('/contact'));
+Route::get('/terms-conditions', fn () => $moved('/terms-and-conditions'));
 
 // Raw WordPress archive URLs from the old site map to the matching inner page (301), else to the nearest hub.
 $legacy = function (string $section, string $slug) {
@@ -49,10 +52,10 @@ $legacy = function (string $section, string $slug) {
         default => (\App\Models\ContentPage::where('slug', 'like', 'signature-locations/%')->pluck('slug')->first(fn ($s) => str_contains($s, $slug) && $slug !== '') ?? 'signature-locations'),
     };
 };
-Route::get('/{section}/{slug}', fn (string $section, string $slug) => redirect('/'.$legacy($section, $slug), 301))
+Route::get('/{section}/{slug}', fn (string $section, string $slug) => $moved('/'.$legacy($section, $slug)))
     ->where('section', 'cities|by_traveler-list|travel-styles-collections|signature_locations-lists|signature-collections')->where('slug', '[A-Za-z0-9_-]+');
-Route::redirect('/countries/{slug}', '/{slug}', 301)->whereIn('slug', ['england', 'wales']);
-Route::redirect('/category/blog', '/blog', 301);
+Route::get('/countries/{slug}', fn (string $slug) => $moved('/'.$slug))->whereIn('slug', ['england', 'wales']);
+Route::get('/category/blog', fn () => $moved('/blog'));
 
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
