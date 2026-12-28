@@ -43,6 +43,10 @@
             <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="remember" value="1" class="size-4 accent-brand"> Keep me signed in on this device</label>
             <button class="btn btn-dark w-full">Sign in</button>
         </form>
+        @if(\App\Support\GoogleSignIn::enabled())
+            <p class="mt-4 text-center text-xs uppercase tracking-wider text-ink/60">or</p>
+            <a href="{{ route('admin.google.redirect') }}" class="btn btn-outline mt-3 w-full">Sign in with Google</a>
+        @endif
     </div>
     <p class="mt-5 text-center text-sm"><a href="{{ route('home') }}" class="text-white/80 underline underline-offset-4 hover:text-white">&larr; Back to {{ setting('brand_name') }}</a></p>
 </main>

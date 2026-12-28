@@ -4,6 +4,10 @@ Log in at **/admin** (for example https://gobritaintrips.com/admin) with your **
 
 The menu on the left has everything. Changes go live immediately.
 
+## Security and visitor numbers
+- **Security** (Admin only): set how many idle minutes before automatic sign-out, and turn on *Sign in with Google* by pasting a Google Cloud OAuth client ID and secret (redirect URI is shown on the screen). Only people who already have a user here, with the same verified Google email, can use it. Passwords keep working.
+- **Dashboard > Website visitors**: unique visitors, page views, top pages and the last six months, counted without cookies. Bots and visitors who send Do Not Track or Global Privacy Control are not counted, so the numbers are lower than Google Analytics.
+
 ## Enquiries (your inbox)
 Every form submission lands here. Click a name to open it.
 - **Status**: New, Contacted, Quoted, Won, Lost. Change it and press Save.

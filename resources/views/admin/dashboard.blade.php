@@ -60,6 +60,43 @@
     </div>
 </div>
 
+{{-- Website visitors: first-party, cookie-less counts (App\Http\Middleware\CountVisit). Excludes bots and visitors with Do Not Track / Global Privacy Control. --}}
+@php
+$chg = fn ($now, $before) => $before ? (($now >= $before ? '+' : '').round(($now - $before) / $before * 100).'% vs previous '.$range.' days') : 'No data for the previous period';
+@endphp
+<h2 class="mt-8 !text-xl">Website visitors</h2>
+<div class="mt-3 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+    <div class="card p-4 sm:p-5">
+        <p class="text-sm text-ink/70">Unique visitors, last {{ $range }} days</p>
+        <p class="font-serif text-4xl text-brand sm:text-5xl">{{ number_format($visitors) }}</p>
+        <p class="mt-1 text-sm text-ink/70">{{ $chg($visitors, $prevVisitors) }}</p>
+    </div>
+    <div class="card p-4 sm:p-5">
+        <p class="text-sm text-ink/70">Page views</p>
+        <p class="font-serif text-4xl text-brand sm:text-5xl">{{ number_format($pageViews) }}</p>
+        <p class="mt-1 text-sm text-ink/70">{{ $chg($pageViews, $prevPageViews) }}</p>
+    </div>
+    <div class="card p-4 sm:p-5">
+        <p class="text-sm text-ink/70">Visitors who enquired</p>
+        <p class="font-serif text-4xl text-brand sm:text-5xl">{{ $visitRate !== null ? $visitRate.'%' : '–' }}</p>
+        <p class="mt-1 text-sm text-ink/70">Enquiries per unique visitor</p>
+    </div>
+    <div class="card p-4 sm:p-5">
+        <p class="text-sm text-ink/70">Top pages</p>
+        <ul class="mt-1 space-y-0.5 text-sm">
+            @forelse($topPages as $path => $v)<li class="flex justify-between gap-2"><span class="truncate">{{ $path }}</span><span class="text-ink/70">{{ number_format($v) }}</span></li>@empty<li class="text-ink/70">No visits recorded yet.</li>@endforelse
+        </ul>
+    </div>
+</div>
+<div class="card mt-4 overflow-x-auto p-4 sm:p-5">
+    <table class="w-full text-left text-sm">
+        <caption class="mb-2 text-left text-sm font-semibold">Monthly visitors</caption>
+        <thead><tr><th scope="col" class="py-1 pr-4">Month</th><th scope="col" class="py-1 pr-4 text-right">Unique visitors</th><th scope="col" class="py-1 text-right">Page views</th></tr></thead>
+        <tbody>@foreach($monthly as $m)<tr class="border-t border-line"><th scope="row" class="py-1 pr-4 font-normal">{{ $m['label'] }}</th><td class="py-1 pr-4 text-right">{{ number_format($m['unique']) }}</td><td class="py-1 text-right">{{ number_format($m['views']) }}</td></tr>@endforeach</tbody>
+    </table>
+    <p class="mt-3 text-xs text-ink/70">Counted without cookies; no IP address is stored. A visitor who returns in a later month counts again in that month. Bots and people sending Do Not Track or Global Privacy Control are not counted. Counting started when this feature went live.</p>
+</div>
+
 {{-- chart + pipeline --}}
 <div class="mt-6 grid gap-6 lg:grid-cols-3">
     <section class="card min-w-0 p-4 sm:p-5 lg:col-span-2" aria-labelledby="chart-h">

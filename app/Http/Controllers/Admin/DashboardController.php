@@ -8,6 +8,7 @@ use App\Models\Enquiry;
 use App\Models\Setting;
 use App\Services\Ghl\GhlClient;
 use App\Support\SheetRow;
+use App\Support\VisitorStats;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 
@@ -43,7 +44,18 @@ class DashboardController extends Controller
         $placeholders = collect(Setting::everything())->filter(fn ($v) => is_string($v) && str_contains($v, '[CONFIRM'))->count();
         $phone = trim((string) Setting::get('phone', ''));
 
+        $to = now()->endOfDay();
+        $prevTo = $from->copy()->subDay()->endOfDay();
+        $visitors = VisitorStats::unique($from, $to);
+
         return view('admin.dashboard', [
+            'visitors' => $visitors,
+            'prevVisitors' => VisitorStats::unique($prevFrom, $prevTo),
+            'pageViews' => VisitorStats::pageViews($from, $to),
+            'prevPageViews' => VisitorStats::pageViews($prevFrom, $prevTo),
+            'topPages' => VisitorStats::topPages($from, $to),
+            'monthly' => VisitorStats::monthly(6),
+            'visitRate' => $visitors ? round($cur->count() / $visitors * 100, 1) : null,
             'range' => $range,
             'ranges' => self::RANGES,
             'total' => $cur->count(),

@@ -49,6 +49,7 @@ HTML;
 <li><strong>Proof of consent:</strong> the exact consent wording you saw, the date and time, the terms version, your IP address, browser (user agent) and the page you sent the form from.</li>
 <li><strong>Marketing source:</strong> campaign details such as UTM parameters and advertising click IDs (for example gclid), the referring site and your first landing page. We store these with cookies only if you accept marketing cookies; otherwise we only record the campaign details in the address of the page you sent the form from.</li>
 <li><strong>Technical and cookie data:</strong> collected by cookies and similar tools according to your choices (see our <a href="/cookie-policy">Cookie Policy</a>).</li>
+<li><strong>Anonymous visit counts:</strong> page views and unique visitors, counted without cookies. We keep only a one-way hash of your IP address and browser that changes every month, never the IP address itself.</li>
 </ul>
 <h2>3. Why we use it and our legal basis</h2>
 <ul>
@@ -56,6 +57,7 @@ HTML;
 <li><strong>Phone calls and SMS about your enquiry, booking, itinerary and support:</strong> your consent (Article 6(1)(a)), which you can withdraw at any time by replying STOP or emailing us.</li>
 <li><strong>Keep a record of your consent and handle disputes:</strong> our legitimate interests in being able to prove consent (Article 6(1)(f)), and legal obligations.</li>
 <li><strong>Keep the website and forms secure and stop spam</strong> (Google reCAPTCHA, a hidden anti-spam field and rate limiting): our legitimate interests (Article 6(1)(f)).</li>
+<li><strong>Count visits to this website (page views and unique visitors):</strong> our legitimate interests in knowing how the site is used. No cookie is used, and the monthly hash is deleted after 25 months. We do not count visitors who send a Do Not Track or Global Privacy Control signal.</li>
 <li><strong>Analytics and advertising measurement:</strong> your consent, given in the cookie banner (Article 6(1)(a); regulation 5(3) of the ePrivacy Regulations).</li>
 <li><strong>Accounts, tax and legal records for bookings:</strong> legal obligation (Article 6(1)(c)).</li>
 </ul>

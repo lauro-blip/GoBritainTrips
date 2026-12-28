@@ -9,6 +9,8 @@ use App\Http\Controllers\Admin\DestinationController;
 use App\Http\Controllers\Admin\EnquiryController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\GhlController;
+use App\Http\Controllers\Admin\GoogleAuthController;
+use App\Http\Controllers\Admin\SecurityController;
 use App\Http\Controllers\Admin\HomeItemController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\MenuController;
@@ -27,10 +29,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
     // Guests only
     Route::middleware('guest:admin')->group(function () {
         Route::get('login', [AuthController::class, 'showLogin'])->name('login');
+        Route::get('google', [GoogleAuthController::class, 'redirect'])->middleware('throttle:20,1')->name('google.redirect');
+        Route::get('google/callback', [GoogleAuthController::class, 'callback'])->middleware('throttle:20,1')->name('google.callback');
         Route::post('login', [AuthController::class, 'login'])->name('login.attempt');   // throttled inside the controller (friendly message)
     });
 
-    Route::middleware('auth:admin')->group(function () {
+    Route::middleware(['auth:admin', 'idle'])->group(function () {
         Route::post('logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('/', DashboardController::class)->middleware('ability:dashboard')->name('dashboard');
 
@@ -141,6 +145,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Admin accounts and roles: Admin only
         Route::middleware('ability:users')->group(function () {
+            Route::get('security', [SecurityController::class, 'edit'])->name('security.edit');
+            Route::put('security', [SecurityController::class, 'update'])->name('security.update');
             Route::get('users', [AdminUserController::class, 'index'])->name('users.index');
             Route::get('users/create', [AdminUserController::class, 'create'])->name('users.create');
             Route::post('users', [AdminUserController::class, 'store'])->name('users.store');
