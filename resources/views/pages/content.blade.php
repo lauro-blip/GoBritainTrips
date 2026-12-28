@@ -130,7 +130,7 @@
                                 @endif
                                 <div class="flex items-center justify-between gap-3 pt-6">
                                     <button type="button" class="btn btn-primary !px-5 !py-3 !text-[12px]" data-enquiry data-topic="I would like a quote for: {{ $title($c) }}">Get quote</button>
-                                    <a href="{{ url('/'.($c['href'] ?? '')) }}" class="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-wider hover:text-highlight">More info<span class="sr-only"> about {{ $title($c) }}</span> <x-icon name="arrow-right" class="h-4 w-4" /></a>
+                                    <a href="{{ url('/'.($c['href'] ?? '')) }}" class="inline-flex min-h-6 items-center gap-2 font-display text-xs font-bold uppercase tracking-wider hover:text-highlight">More info<span class="sr-only"> about {{ $title($c) }}</span> <x-icon name="arrow-right" class="h-4 w-4" /></a>
                                 </div>
                             </div>
                         </div>

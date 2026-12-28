@@ -135,7 +135,7 @@
                                     <dd class="mt-1 font-display font-bold uppercase tracking-wide">@if(strcasecmp($row['label'], 'Reviews') === 0)<span class="inline-flex items-center gap-1"><x-icon name="star-fill" class="h-3.5 w-3.5 text-highlight" />{{ $row['value'] }}</span>@else{{ $row['value'] }}@endif</dd></div>
                             @endforeach
                         </dl>
-                        <button type="button" class="mt-4 inline-flex items-center gap-2 border-b border-highlight pb-0.5 font-display text-xs font-bold uppercase tracking-wider hover:text-highlight" data-enquiry data-topic="I am interested in: {{ ($e->title) }}.">Get quote <x-icon name="arrow-right" class="h-3.5 w-3.5" /></button>
+                        <button type="button" class="mt-4 inline-flex min-h-6 items-center gap-2 border-b border-highlight pb-0.5 font-display text-xs font-bold uppercase tracking-wider hover:text-highlight" data-enquiry data-topic="I am interested in: {{ ($e->title) }}.">Get quote <x-icon name="arrow-right" class="h-3.5 w-3.5" /></button>
                     </div>
                 </article>
             @endforeach

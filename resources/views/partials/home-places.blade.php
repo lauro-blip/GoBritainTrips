@@ -48,7 +48,7 @@
                                     @endforeach
                                 </dl>
                             @endif
-                            <button type="button" class="mt-5 inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-wider hover:text-highlight" data-enquiry data-topic="I would like to visit {{ ($pl->title) }}.">Discover this place <x-icon name="arrow-right" class="h-4 w-4" /></button>
+                            <button type="button" class="mt-5 inline-flex min-h-6 items-center gap-2 font-display text-xs font-bold uppercase tracking-wider hover:text-highlight" data-enquiry data-topic="I would like to visit {{ ($pl->title) }}.">Discover this place <x-icon name="arrow-right" class="h-4 w-4" /></button>
                         </div>
                     </article>
                 @endforeach

@@ -258,8 +258,10 @@ Alpine.start();
     });
     const measure = (list) => {
         const m = list.map(({ c }) => ({ cw: c.clientWidth, sw: c.scrollWidth, left: c.scrollLeft }));
-        list.forEach(({ fill }, i) => {
+        list.forEach(({ c, fill }, i) => {
             const { cw, sw, left } = m[i]; const max = sw - cw;
+            // keyboard users must be able to scroll a carousel that has nothing focusable inside it
+            if (max > 1 && !c.querySelector('a[href],button,input,select,textarea,[tabindex]')) c.setAttribute('tabindex', '0'); else if (c.getAttribute('tabindex') === '0' && !c.querySelector('a[href],button,input,select,textarea,[tabindex]')) c.removeAttribute('tabindex');
             const share = Math.max(max > 0 ? cw / sw : 1, 0.15); const pos = max > 0 ? left / max : 0;
             fill.style.width = `${share * 100}%`; fill.style.transform = `translateX(${pos * (1 / share - 1) * 100}%)`;
         });
