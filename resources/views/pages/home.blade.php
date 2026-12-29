@@ -235,4 +235,13 @@
     </div>
 </section>
 @endif
+
+{{-- ============ Free guides (opens the same enquiry popup) ============ --}}
+<section class="section cv-auto bg-brand text-center text-white on-dark" aria-labelledby="guides-title">
+    <div class="container-x max-w-3xl">
+        <p class="eyebrow">Free Guides</p>
+        <h2 id="guides-title">{{ $page->text('guides_title', 'Download Free Guides') }}</h2>
+        <p class="mt-9"><button type="button" class="btn btn-primary btn-lg" data-enquiry data-topic="I would like to receive your free Britain travel guides.">Get Now</button></p>
+    </div>
+</section>
 @endsection
